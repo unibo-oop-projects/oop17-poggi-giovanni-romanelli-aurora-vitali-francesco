@@ -5,7 +5,7 @@ public interface GameObject {
 
 }
 =======
-package Game;
+package game;
 
 public interface GameObject {
 
