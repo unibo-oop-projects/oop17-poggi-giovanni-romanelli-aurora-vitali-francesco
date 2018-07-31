@@ -9,6 +9,8 @@ import util.Resource;
 
 public class EnemiesManager {
 	
+	//+++DA FINIRE, MANCA LA PARTE CON IL PG PRINCIPALE E LA VIEW+++
+	
 	private BufferedImage cactus1;	//image of a type of cactus
 	private BufferedImage cactus2;	//image of an another type of cactus
 	private Random rand;
