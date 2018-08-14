@@ -1,13 +1,14 @@
-<<<<<<< HEAD
-package Game;
+//<<<<<<< HEAD
+package game;
 
 public interface GameObject {
-
+	
 }
 =======
-package game;
+/*package game;
 
 public interface GameObject {
 
 }
 >>>>>>> enviroment
+*/
