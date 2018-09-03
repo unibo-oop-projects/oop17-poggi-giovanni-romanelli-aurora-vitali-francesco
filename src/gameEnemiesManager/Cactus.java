@@ -36,6 +36,7 @@ public class Cactus extends Enemy {
 	}
 	
 	/* Control if the Cactus if Out of the Screen */
+	
 	@Override
 	public boolean isOutOfScreen() {
 		if(positionX < -image.getWidth()) {
