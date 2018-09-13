@@ -9,19 +9,18 @@ import util.Resource;
 
 public class EnemiesManager {
 	
-	//+++DA FINIRE, MANCA LA PARTE CON IL PG PRINCIPALE E LA VIEW+++
-	
 	private BufferedImage cactus1;	//image of a type of cactus
 	private BufferedImage cactus2;	//image of an another type of cactus
 	private Random rand;
 	private List<Enemy> enemies;	//list with a enemies
+	private MainCharacter mainCharacter;
 	
 	public EnemiesManager() {
 		rand = new Random();
 		cactus1 = Resource.getResouceImage("res/cactus1.png");	//upload image of cactus
 		cactus2 = Resource.getResouceImage("res/cactus2.png");	//upload image of cactus
 		enemies = new ArrayList<Enemy>();
-		//this.mainCharacter = mainCharacter;
+		this.mainCharacter = mainCharacter;
 		enemies.add(createEnemy());								//upload an enemies
 	}
 	
@@ -29,18 +28,18 @@ public class EnemiesManager {
 	private Enemy createEnemy() {
 		int type = rand.nextInt(2);		//two different type of image of cactus-enemy
 		if(type == 0) {
-			//return new Cactus(mainCharacter, 800, cactus1.getWidth() - 10, cactus1.getHeight() - 10, cactus1);
+			return new Cactus(mainCharacter, 800, cactus1.getWidth() - 10, cactus1.getHeight() - 10, cactus1);
 		} else {
-			//return new Cactus(mainCharacter, 800, cactus2.getWidth() - 10, cactus2.getHeight() - 10, cactus2);
+			return new Cactus(mainCharacter, 800, cactus2.getWidth() - 10, cactus2.getHeight() - 10, cactus2);
 		}
 	}
 	
 	/* Manage Collision with Enemies */
 	public boolean isCollision() {
 		for(Enemy e : enemies) {										//control collision with all enemies
-			//if (mainCharacter.getBound().intersects(e.getBound())) {
-			//	return true;
-			//}
+			if (mainCharacter.getBound().intersects(e.getBound())) {
+				return true;
+			}
 		}
 		return false;
 	}
@@ -57,7 +56,7 @@ public class EnemiesManager {
 		}
 		Enemy enemy = enemies.get(0);
 		if(enemy.isOutOfScreen()) {
-			//mainCharacter.upScore();
+			mainCharacter.upScore();
 			enemies.clear();
 			enemies.add(createEnemy());
 		}

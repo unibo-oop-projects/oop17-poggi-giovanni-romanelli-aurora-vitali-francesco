@@ -12,8 +12,7 @@ public class Cactus extends Enemy {
 	private int height;								//height of rectangle of cactus
 	private BufferedImage image;					//place to uplad one of the two images of cactus	
 	private Rectangle rectangle;					//rectangle where put cactus
-	
-	//++++ADD MAINCHAR HERE AND IN THE PUBLIC LAND++++ 
+	private MainCharacter mainCharacter;
 	
 	/* Set Cactus of the Land */
 	public Cactus(int positionX, int width, int height, BufferedImage image) {
@@ -21,6 +20,7 @@ public class Cactus extends Enemy {
 		this.width = width;				//set width of cactus
 		this.height = height;			//set height of cactus
 		this.image = image;				//set one of the two images of the cactus
+		this.mainCharacter = mainCharacter;
 		rectangle = new Rectangle();	//create a rectangle for the cactus
 	}
 	
@@ -48,7 +48,7 @@ public class Cactus extends Enemy {
 	/* Update Environment */
 	@Override
 	public void update() {
-		//positionX -= mainCharacter.getSpeedX();
+		positionX -= mainCharacter.getSpeedX();
 	}
 	
 	/* Draw Environment */

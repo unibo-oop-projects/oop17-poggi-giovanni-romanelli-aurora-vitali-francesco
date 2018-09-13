@@ -16,10 +16,11 @@ public class Land extends Ambientation {
 	private BufferedImage secondSpriteOfLand;	//second type of land
 	private BufferedImage thirdSpriteOfLand;	//third type of land
 
-	//++++ADD MAINCHAR HERE AND IN THE PUBLIC LAND++++ 
+	private MainCharacter mainCharacter;
 	
 	/* Set Environment of Land */
 	public Land(int width) {
+		this.mainCharacter = mainCharacter;
 		firstSpriteOfLand = Resource.getResouceImage("res/land1.png");	//load first type of land
 		secondSpriteOfLand = Resource.getResouceImage("res/land2.png");	//load second type of land
 		thirdSpriteOfLand = Resource.getResouceImage("res/land3.png");	//load third type of land
@@ -74,9 +75,7 @@ public class Land extends Ambientation {
 	public void update() {
 		Iterator<ImageLand> itr = listOfAllLand.iterator();							//create an iterator of all lands
 		ImageLand firstElement = itr.next();										//first land to print
-		//+++REMOVE COMMENT WHEN CREATE MAIN CHAR+++
-		//firstElement.Xposition -= mainCharacter.getSpeedX();						//move the pos of land
-		//+++REMOVE COMMENT WHEN CREATE MAIN CHAR+++
+		firstElement.Xposition -= mainCharacter.getSpeedX();						//move the pos of land
 		float previousPosX = firstElement.positionX;								//save previous pos
 		while(itr.hasNext()) {														//set all new position of land
 			ImageLand anotherLand = itr.next();
