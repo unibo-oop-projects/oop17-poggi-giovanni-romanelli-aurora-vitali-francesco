@@ -6,7 +6,6 @@ import gameEnemiesManager.EnemiesManager;
 import gameEnemiesManager.Enemy;
 
 /**
- * 
  * @author Aurora
  * 
  */
