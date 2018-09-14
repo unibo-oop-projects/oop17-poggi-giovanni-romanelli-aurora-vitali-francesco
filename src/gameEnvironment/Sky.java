@@ -7,14 +7,26 @@ import java.util.Iterator;
 import java.util.List;
 import util.Resource;
 
+/**
+ * @author Poggi Giovanni
+ * 
+ * This class create and manage all element in the "Sky" of the game.
+ */
 public class Sky extends Ambientation {
 	
+	/**
+	 * The following fields, in order of declaration, are used to save a list of all type of cloud,
+	 * to save the image of cloud, to save the main character.
+	 */
 	private List<ImageCloud> listOfCloud;	//list of all type of cloud
 	private BufferedImage cloud;			//image of cloud
-	
 	private MainCharacter mainCharacter;
 
-	/* Create all Cloud */
+	/**
+	 * Prepare all object "Cloud" to use
+	 * 
+	 * @param width of the game
+	 */
 	public Sky(int width) {
 		cloud = Resource.getResouceImage("res/cloud.PNG");	//load image of cloud
 		listOfCloud = new ArrayList<ImageCloud>();			
@@ -46,6 +58,11 @@ public class Sky extends Ambientation {
 	}
 	
 	/* Structure of Cloud */
+	/**
+	 * @author Poggi Giovanni
+	 *
+	 * This class describe how is made the object of imagecloud in the game.
+	 */
 	private class ImageCloud {
 		float positionX;		//x pos in the environment of cloud
 		int positionY;			//y pos in the environment of cloud

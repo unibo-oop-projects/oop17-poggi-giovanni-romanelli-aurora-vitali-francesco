@@ -8,18 +8,32 @@ import java.util.List;
 import java.util.Random;
 import util.Resource;
 
+/**
+ * @author Poggi Giovanni
+ * 
+ * This class create and manage all type of land in the game.
+ */
 public class Land extends Ambientation {
 	
+	/**
+	 * The following fields, in order of declaration, are used to save the vertical postion of the land,
+	 * to save in a list all type of game's land, to save the first, second and third sprite of land and
+	 * to save the main character. 
+	 */
 	private static final int POSY_OF_LAND = 103;//vertical position of land, it is the best value after tried tons of values
 	private List<ImageLand> listOfAllLand;		//array with all of the kind of image of land
 	private BufferedImage firstSpriteOfLand;	//first type of land
 	private BufferedImage secondSpriteOfLand;	//second type of land
 	private BufferedImage thirdSpriteOfLand;	//third type of land
-
 	private MainCharacter mainCharacter;
 	
-	/* Set Environment of Land */
-	public Land(int width) {
+	/**
+	 * Prepare the fields to use and set the all type of images' land.
+	 * 
+	 * @param mainCharacter of the game
+	 * @param width of the game
+	 */
+	public Land(MainCharacter mainCharacter, int width) {
 		this.mainCharacter = mainCharacter;
 		firstSpriteOfLand = Resource.getResouceImage("res/land1.png");	//load first type of land
 		secondSpriteOfLand = Resource.getResouceImage("res/land2.png");	//load second type of land
@@ -34,7 +48,11 @@ public class Land extends Ambientation {
 		}
 	}
 	
-	/* Choose Randomly what type of Land to Insert */
+	/**
+	 * This method choose randomly what type of land to insert.
+	 * 
+	 * @return number of the type of land
+	 */
 	private int getTypeOfLand() {
 		Random rand = new Random();			//create a random variable
 		int landToChoose = rand.nextInt(3);	//choose randomly 0, 1 or 2, type of image of land
@@ -42,13 +60,17 @@ public class Land extends Ambientation {
 		case 0: 
 			return 1;
 		case 1: 
-			return 3;
+			return 2;
 		default:
-			return 1;
+			return 3;
 		}
 	}
-	
-	/* Set one of the all Type of Lands in the Environment */
+
+	/**
+	 * This method set one of the all type of lands in the environment.
+	 * 
+	 * @param imgLand to use in the game
+	 */
 	private void setLand(ImageLand imgLand) {
 		int type = getTypeOfLand();
 		switch (type) {
@@ -63,14 +85,17 @@ public class Land extends Ambientation {
 			break;
 		}
 	}
-	
-	/* Class that Set Environment of Game */
+
+	/**
+	 * @author Poggi Giovanni
+	 * 
+	 * This class describe how is made the object of imageland in the game.
+	 */
 	private class ImageLand {
 		float positionX;		//position of the image of land
 		BufferedImage image;	//image of land to display
 	}
 
-	/* Update Environment */
 	@Override
 	public void update() {
 		Iterator<ImageLand> itr = listOfAllLand.iterator();							//create an iterator of all lands
@@ -90,7 +115,6 @@ public class Land extends Ambientation {
 		}
 	}
 	
-	/* Print Environment */
 	@Override
 	public void drawEnvironment(Graphics env) {
 		for(ImageLand imgLand : listOfAllLand) {										//take all image of land...
