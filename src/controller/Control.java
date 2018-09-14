@@ -1,20 +1,33 @@
 package controller;
 
-import game.ScoreGame;
+import game.Speed;
+import game.SpeedManage;
+import gameEnemiesManager.EnemiesManager;
+import gameEnemiesManager.Enemy;
 
+/**
+ * 
+ * @author Aurora
+ * 
+ */
 public class Control implements Controller {
-	public final ScoreGame score = new ScoreGame();
 
-	@Override
-	public void restart() {
-		score.start();
+  public final Speed score = new SpeedManage();
+  public EnemiesManager enemy = new EnemiesManager();
 
-	}
+ 
+  @Override
+public void start() {
+    score.start();
 
-	@Override
-	public void dead() {
-		score.reset();
 
-	}
+  }
+
+  @Override
+public void gameOver() {
+    score.reset();
+    enemy.reset();
+
+  }
 
 }

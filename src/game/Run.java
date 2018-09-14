@@ -1,5 +1,11 @@
 package game;
 
+/**
+ * 
+ * 
+ * @author Aurora
+ *
+ */
 public class Run implements Runnable {
 	private Thread thread;
 	private boolean isRunning = false; //
@@ -13,6 +19,10 @@ public class Run implements Runnable {
 	//Spostare!?
 	//__STOP__
 	
+	/**
+	 * 
+	 * 
+	 */
 	public void stopGame() {
 		try {
 			thread.join();
@@ -69,12 +79,15 @@ public class Run implements Runnable {
 			}
 			lastTime = System.nanoTime();
 		}
-	
-		
 	}
-public static void main(String arg[]) {
-		new Run();
-	}
-	
+
+  /**
+   * The main methods that launches the game.
+   * 
+   * @param arg is unused
+   */
+  public static void main(String[] arg) {
+    new Run();
+  }
 
 }
