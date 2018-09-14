@@ -6,6 +6,8 @@ import gameEnemiesManager.EnemiesManager;
 import gameEnemiesManager.Enemy;
 
 /**
+ * Implementation of Controller interface.
+ * 
  * @author Aurora
  * 
  */
