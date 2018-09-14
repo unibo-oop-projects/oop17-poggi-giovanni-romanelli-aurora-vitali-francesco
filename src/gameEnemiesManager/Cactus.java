@@ -4,18 +4,10 @@ import java.awt.Graphics;
 import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
 
-/**
- * @author Giovanni
- *
-*/
+
 public class Cactus extends Enemy {
 
-	/**
-	 * CIao poggi
-	 * 
-	 * 
-	 * 
-	 */
+
 	private static final int POSY_IN_THE_LAND = 125;//vertical position of cactus, it change if the pos of land change
 	private int positionX;							//x position
 	private int width;								//width of rectangle of cactus
