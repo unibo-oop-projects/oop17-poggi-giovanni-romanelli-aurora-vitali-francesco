@@ -10,7 +10,7 @@ import mainCharacter.MainCharacter;
 import util.Resource;
 
 /**
- * @author Giovanni Poggi
+ * @author Giovanni Poggi 
  * 
  * This class manage the enemy of the game, it will create, delete and draw an enemy. 
  */

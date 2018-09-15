@@ -11,7 +11,7 @@ import util.Resource;
 
 /**
  * @author Poggi Giovanni
- * 
+ *
  * This class create and manage all type of lands in the game.
  */
 public class Land extends Ambientation {

@@ -7,7 +7,7 @@ import java.awt.image.BufferedImage;
 import mainCharacter.MainCharacter;
 
 /**
- * @author Poggi Giovanni
+ * @author Poggi Giovanni 
  *
  * This class manage the obstacles named "Cactus" and refresh the element in the game every time something call
  * the method update. It also do the creation and the delete of the cactus in the game.   

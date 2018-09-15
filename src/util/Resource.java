@@ -7,7 +7,7 @@ import javax.imageio.ImageIO;
 
 /**
  * @author Poggi Giovanni
- * 
+ *
  * This class manage all images in the "res" folder and prepare it to use in the game.
  */
 public class Resource {

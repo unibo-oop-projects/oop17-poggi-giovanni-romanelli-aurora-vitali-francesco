@@ -11,7 +11,7 @@ import util.Resource;
 
 /**
  * @author Poggi Giovanni
- * 
+ *
  * This class create and manage all elements in the "Sky" of the game.
  */
 public class Sky extends Ambientation {

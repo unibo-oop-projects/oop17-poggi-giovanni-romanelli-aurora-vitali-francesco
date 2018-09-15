@@ -5,7 +5,7 @@ import java.awt.Rectangle;
 
 /**
  * @author Poggi Giovanni
- * 
+ *
  * This class is abstract because, if we want to add some new different enemies, we can use this class to implement
  * some general methods.
  */
