@@ -5,27 +5,30 @@ import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+
+import mainCharacter.MainCharacter;
 import util.Resource;
 
 /**
  * @author Poggi Giovanni
  * 
- * This class create and manage all element in the "Sky" of the game.
+ * This class create and manage all elements in the "Sky" of the game.
  */
 public class Sky extends Ambientation {
 	
 	/**
-	 * The following fields, in order of declaration, are used to save a list of all type of cloud,
+	 * The following fields, in order of declaration, are used to save a list of all type of clouds of the game,
 	 * to save the image of cloud, to save the main character.
 	 */
-	private List<ImageCloud> listOfCloud;	//list of all type of cloud
-	private BufferedImage cloud;			//image of cloud
+	private List<ImageCloud> listOfCloud;
+	private BufferedImage cloud;
 	private MainCharacter mainCharacter;
 
 	/**
-	 * Prepare all object "Cloud" to use
+	 * Prepare all object "Cloud" to use in the game and set their position in the sky.
 	 * 
-	 * @param width of the game
+	 * @param width
+	 * 				width of the game
 	 */
 	public Sky(int width) {
 		cloud = Resource.getResouceImage("res/cloud.PNG");	//load image of cloud
@@ -36,39 +39,37 @@ public class Sky extends Ambientation {
 		imageCloud.positionY = 30;							//set y pos
 		listOfCloud.add(imageCloud);						//put image in the array
 		
-		imageCloud = new ImageCloud();						//create a cloud
-		imageCloud.positionX = 150;							//set x pos
-		imageCloud.positionY = 40;							//set y pos
-		listOfCloud.add(imageCloud);						//put image in the array
+		imageCloud = new ImageCloud();
+		imageCloud.positionX = 150;
+		imageCloud.positionY = 40;
+		listOfCloud.add(imageCloud);
 		
-		imageCloud = new ImageCloud();						//create a cloud
-		imageCloud.positionX = 300;							//set x pos
-		imageCloud.positionY = 500;							//set y pos
-		listOfCloud.add(imageCloud);						//put image in the array
+		imageCloud = new ImageCloud();
+		imageCloud.positionX = 300;
+		imageCloud.positionY = 500;
+		listOfCloud.add(imageCloud);
 		
-		imageCloud = new ImageCloud();						//create a cloud
-		imageCloud.positionX = 450;							//set x pos
-		imageCloud.positionY = 20;							//set y pos
-		listOfCloud.add(imageCloud);						//put image in the array
+		imageCloud = new ImageCloud();
+		imageCloud.positionX = 450;
+		imageCloud.positionY = 20;
+		listOfCloud.add(imageCloud);
 		
-		imageCloud = new ImageCloud();						//create a cloud
-		imageCloud.positionX = 600;							//set x pos
-		imageCloud.positionY = 60;							//set y pos
-		listOfCloud.add(imageCloud);						//put image in the array
+		imageCloud = new ImageCloud();
+		imageCloud.positionX = 600;
+		imageCloud.positionY = 60;
+		listOfCloud.add(imageCloud);
 	}
 	
-	/* Structure of Cloud */
 	/**
 	 * @author Poggi Giovanni
 	 *
-	 * This class describe how is made the object of imagecloud in the game.
+	 * This class describe how is made the object "Cloud" in the game.
 	 */
 	private class ImageCloud {
-		float positionX;		//x pos in the environment of cloud
-		int positionY;			//y pos in the environment of cloud
+		float positionX;
+		int positionY;
 	}
 
-	/* Update Environment */
 	@Override
 	public void update() {
 		Iterator<ImageCloud> itr = listOfCloud.iterator();			//take all cloud from array
@@ -85,7 +86,6 @@ public class Sky extends Ambientation {
 		}		
 	}
 
-	/* Print Environment */
 	@Override
 	public void drawEnvironment(Graphics env) {
 		for(ImageCloud imgLand : listOfCloud) {										//take all image of cloud...
