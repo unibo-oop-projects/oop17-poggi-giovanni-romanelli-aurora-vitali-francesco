@@ -1,9 +1,9 @@
 package game;
 
 /**
+ * This class contains the main method and manage game engine
  * 
- * 
- * @author Aurora
+ * @author Romanelli Aurora
  *
  */
 public class Run implements Runnable {
@@ -32,7 +32,7 @@ public class Run implements Runnable {
 		}
 		
 	}
-	/*
+	/**
 	 * Method for updating all elements
 	 */
 	public void gameUpdate() {
@@ -61,7 +61,7 @@ public class Run implements Runnable {
 		//long endProcessGame;
 		//long lag = 0;
 
-		while (true) {
+		while (true) {//isRunning
 			gameUpdate();
 			//repaint();
 			//endProcessGame = System.nanoTime();
@@ -87,7 +87,7 @@ public class Run implements Runnable {
    * @param arg is unused
    */
   public static void main(String[] arg) {
-    new Run();
+    (new Run()).startGame();
   }
 
 }
