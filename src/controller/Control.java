@@ -1,9 +1,12 @@
 package controller;
 
 import game.Speed;
-import game.SpeedManage;
+import game.SpeedManager;
 import gameEnemiesManager.EnemiesManager;
 import gameEnemiesManager.Enemy;
+import gameEnvironment.Land;
+import gameEnvironment.Sky;
+import mainCharacter.MainCharacter;
 
 /**
  * Implementation of Controller interface.
@@ -13,8 +16,10 @@ import gameEnemiesManager.Enemy;
  */
 public class Control implements Controller {
 
-  public final Speed score = new SpeedManage();
-  public EnemiesManager enemy = new EnemiesManager();
+  public final Speed score = new SpeedManager();
+  public Sky clouds = new Sky();
+  public Land land = new Land();
+  public EnemiesManager enemy = new EnemiesManager(new MainCharacter());
 
  
   @Override
@@ -31,4 +36,11 @@ public void gameOver() {
 
   }
 
+  @Override
+public void update() {
+    clouds.update();
+    land.update();
+    //MainCharacter.update();	
+  }
+ 
 }

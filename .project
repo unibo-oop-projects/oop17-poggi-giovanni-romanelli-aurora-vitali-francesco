@@ -20,11 +20,4 @@
 		<nature>org.eclipse.jdt.core.javanature</nature>
 		<nature>net.sf.eclipsecs.core.CheckstyleNature</nature>
 	</natures>
-	<linkedResources>
-		<link>
-			<name>res/sprites.png</name>
-			<type>1</type>
-			<location>C:/Users/Francesco Vitali/Desktop/progetto/dinorepository/res/sprites.png</location>
-		</link>
-	</linkedResources>
 </projectDescription>

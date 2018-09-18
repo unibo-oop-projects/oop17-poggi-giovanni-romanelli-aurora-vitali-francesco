@@ -6,7 +6,7 @@ import java.lang.Math;
  * @author Romanelli Aurora
  *
  */
-public class SpeedManage implements Speed {
+public class SpeedManager implements Speed {
 	/*
 	 * idea di fare due costruttori il primo senza parametri da richiamare per la modalità
 	 *  normale e uno con il parametro della difficoltà per inserire semplice/interm/diff
@@ -16,9 +16,9 @@ public class SpeedManage implements Speed {
   private static final float MAX_SPEED =  8;
 
   private Integer score;
-  private float speedX;
-  private float speedY; //final se inteso solo come ampiezza del salto
-  private double currentSpeed;
+ // private float speedX;
+  //private float speedY; //final se inteso solo come ampiezza del salto
+  private double speed;
   private double acceleration;
   private float x;
   
@@ -33,24 +33,24 @@ public class SpeedManage implements Speed {
    * 
    */
 
-  public SpeedManage() {
+  public SpeedManager() {
     this.score = 0;
-    this.speedX = START_SPEED;
-    this.currentSpeed = START_SPEED;
+    //this.speedX = START_SPEED;
+    this.speed = START_SPEED;
     this.acceleration = 0;
     this.x = 0;
   }
 
-public SpeedManage(String difficulty) {
+public SpeedManager(String difficulty) {
     this.score = 0;
     switch (difficulty) {
-	case "EASY": this.currentSpeed = 4;
+	case "EASY": this.speed = 4;
 		break;
 
-	case "INTER": this.currentSpeed = 7;
+	case "INTER": this.speed = 7;
 		break;
 		
-	case "HARD": this.currentSpeed = 9;
+	case "HARD": this.speed = 9;
 	break;	
 	}
   }
@@ -60,35 +60,31 @@ public SpeedManage(String difficulty) {
   }
 
   @Override
-    public float getSpeedX() {
-      return speedX;
+    public double getSpeed() {
+	    calculateSpeed(); //?
+      return speed;
   }
 
-	@Override
+/*	@Override
 	public float getSpeedY() {
 		return speedY;
 	}
-	
+	*/
   @Override
     public void setSpeedX(float difficulty) {
   }
 
-  public double getCurrentSpeed() {
-    calculateSpeed(); //?
-    return currentSpeed;
-  }
-
-  /*private setCurrentSpeed(double currentSpeed) {//?
-      this.currentSpeed = currentSpeed;
+  /*private setspeed(double speed) {//?
+      this.speed = speed;
     }*/
 
 	    
 	private void calculateSpeed() {
-      if (currentSpeed < MAX_SPEED) {
-	    currentSpeed += incAcceleration();
+      if (speed < MAX_SPEED) {
+	    speed += incAcceleration();
 	  }
-	   else  if (currentSpeed >= MAX_SPEED) {
-	     currentSpeed = MAX_SPEED;
+	   else  if (speed >= MAX_SPEED) {
+	     speed = MAX_SPEED;
 	   }
 	  } 
 	     
@@ -100,8 +96,8 @@ public SpeedManage(String difficulty) {
   @Override
     public void reset() {
     this.score = 0;
-    this.speedX = START_SPEED;
-    this.currentSpeed = START_SPEED;
+    //this.speedX = START_SPEED;
+    this.speed = START_SPEED;
     this.acceleration = 0;
     this.x = 0;
   }

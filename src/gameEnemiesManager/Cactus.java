@@ -71,7 +71,7 @@ public class Cactus extends Enemy {
 	
 	@Override
 	public void update() {
-		positionX -= mainCharacter.getSpeedX();
+		//positionX -= mainCharacter.getSpeedX();
 	}
 	
 	@Override

@@ -19,13 +19,13 @@ public interface Speed {
   /** 
    * @return Speed X
    */
-  public  float getSpeedX();
+  public double getSpeed();
 
   /**
    * @return Speed Y
    */
   
-  public  float getSpeedY();
+  //public  float getSpeedY();
   /**
    * @return Player's score
    */

@@ -59,11 +59,11 @@ public class EnemiesManager {
 	 * @return true if there's a collision, false otherwise.
 	 */
 	public boolean isCollision() {
-		for(Enemy e : enemies) {
+		/*for(Enemy e : enemies) {
 			if (mainCharacter.getBound().intersects(e.getBound())) {
 				return true;
 			}
-		}
+		}*/
 		return false;
 	}
 	
@@ -85,7 +85,7 @@ public class EnemiesManager {
 		}
 		Enemy enemy = enemies.get(0);
 		if(enemy.isOutOfScreen()) {
-			mainCharacter.upScore();
+			//mainCharacter.upScore();
 			enemies.clear();
 			enemies.add(createEnemy());
 		}

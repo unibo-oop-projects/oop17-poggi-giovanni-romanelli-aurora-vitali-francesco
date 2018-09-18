@@ -1,5 +1,9 @@
 package game;
 
+import java.awt.Graphics;
+
+import controller.*;
+
 /**
  * This class contains the main method and manage game engine
  * 
@@ -9,9 +13,11 @@ package game;
 public class Run implements Runnable {
 	private Thread thread;
 	private boolean isRunning = false; //
+	private Controller control = new Control();
 	
 	//__START__
 	public void startGame() {
+		//System.out.println("pippo");
 		thread = new Thread(this);
 		thread.start();
 		isRunning = true;
@@ -27,6 +33,7 @@ public class Run implements Runnable {
 		try {
 			thread.join();
 			isRunning = false;
+			//control.reset();
 		} catch (InterruptedException e) {
 			e.printStackTrace();
 		}
@@ -36,6 +43,7 @@ public class Run implements Runnable {
 	 * Method for updating all elements
 	 */
 	public void gameUpdate() {
+		control.update();
 		/*if (gameState == GAME_PLAYING_STATE) {
 			clouds.update();
 			land.update();
@@ -48,6 +56,7 @@ public class Run implements Runnable {
 			}
 		}*/
 	}
+	
 	@Override
 	public void run() {
 		int fps = 100;
@@ -60,7 +69,7 @@ public class Run implements Runnable {
 
 		//long endProcessGame;
 		//long lag = 0;
-
+		int i=0;
 		while (true) {//isRunning
 			gameUpdate();
 			//repaint();
@@ -77,6 +86,13 @@ public class Run implements Runnable {
 			} catch (InterruptedException e) {
 				e.printStackTrace();
 			}
+			try {
+				Thread.sleep(1000);
+			} catch (InterruptedException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+			System.out.println(i++);
 			lastTime = System.nanoTime();
 		}
 	}

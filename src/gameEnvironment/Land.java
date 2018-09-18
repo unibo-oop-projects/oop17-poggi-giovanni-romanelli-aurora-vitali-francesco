@@ -104,7 +104,7 @@ public class Land extends Ambientation {
 	public void update() {
 		Iterator<ImageLand> itr = listOfAllLand.iterator();							//create an iterator of all lands
 		ImageLand firstElement = itr.next();										//first land to print
-		firstElement.positionX -= mainCharacter.getSpeedX();						//move the pos of land
+		//firstElement.positionX -= mainCharacter.getSpeedX();						//move the pos of land
 		float previousPosX = firstElement.positionX;								//save previous pos
 		while(itr.hasNext()) {														//set all new position of land
 			ImageLand anotherLand = itr.next();
