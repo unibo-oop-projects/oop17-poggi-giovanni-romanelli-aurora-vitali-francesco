@@ -40,7 +40,7 @@ public void gameOver() {
 public void update() {
     clouds.update();
     land.update();
-    //MainCharacter.update();	
+    //MainCharacter.update();
   }
  
 }
