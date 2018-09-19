@@ -4,6 +4,7 @@ import java.awt.Graphics;
 import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
 
+import game.SpeedManager;
 import mainCharacter.MainCharacter;
 
 /**
@@ -71,7 +72,7 @@ public class Cactus extends Enemy {
 	
 	@Override
 	public void update() {
-		//positionX -= mainCharacter.getSpeedX();
+		positionX -= SpeedManager.getSpeed();
 	}
 	
 	@Override

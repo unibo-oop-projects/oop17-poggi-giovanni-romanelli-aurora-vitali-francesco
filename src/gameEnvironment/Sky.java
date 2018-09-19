@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
+import game.SpeedManager;
 import mainCharacter.MainCharacter;
 import util.Resource;
 
@@ -74,10 +75,10 @@ public class Sky extends Ambientation {
 	public void update() {
 		Iterator<ImageCloud> itr = listOfCloud.iterator();			//take all cloud from array
 		ImageCloud firstElement = itr.next();
-		//firstElement.positionX -= mainCharacter.getSpeedX()/8;	
+		firstElement.positionX -= SpeedManager.getSpeed()/8;	
 		while(itr.hasNext()) {										//update all position of cloud 
 			ImageCloud element = itr.next();
-			//element.positionX -= mainCharacter.getSpeedX()/8;
+			element.positionX -= SpeedManager.getSpeed()/8;
 		}
 		if(firstElement.positionX < -cloud.getWidth()) {			//if the cloud is out of screen...
 			listOfCloud.remove(firstElement);						//...remove it

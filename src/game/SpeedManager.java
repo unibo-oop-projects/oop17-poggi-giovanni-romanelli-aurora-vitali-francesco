@@ -20,7 +20,7 @@ public class SpeedManager implements Speed {
   private Integer score;
  // private float speedX;
   //private float speedY; //final se inteso solo come ampiezza del salto
-  private double speed;
+  private static double speed;
   private double acceleration;
   private float x;
   //private bool mode;//?
@@ -62,9 +62,8 @@ public SpeedManager(String difficulty) {
       return score;
   }
 
-  @Override
-    public double getSpeed() {
-	    calculateSpeed(); //?
+  public static double getSpeed() {
+	    //calculateSpeed(); //?
       return speed;
   }
 

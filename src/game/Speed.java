@@ -19,7 +19,7 @@ public interface Speed {
   /** 
    * @return Speed X
    */
-  public double getSpeed();
+  //public double getSpeed();
 
   /**
    * @return Speed Y
