@@ -12,15 +12,18 @@ public class SpeedManager implements Speed {
 	 *  normale e uno con il parametro della difficoltà per inserire semplice/interm/diff
 	 */
 
-  public static final float START_SPEED =  4.0f;
-  private static final float MAX_SPEED =  8;
+  public static final double START_SPEED =  4;
+  private static final double MAX_SPEED =  8;
+  private static final double INC =  0.005;
 
+  
   private Integer score;
  // private float speedX;
   //private float speedY; //final se inteso solo come ampiezza del salto
   private double speed;
   private double acceleration;
   private float x;
+  //private bool mode;//?
   
 
   /**
@@ -81,18 +84,26 @@ public SpeedManager(String difficulty) {
 	    
 	private void calculateSpeed() {
       if (speed < MAX_SPEED) {
-	    speed += incAcceleration();
+	    speed = START_SPEED + incAcceleration();
 	  }
 	   else  if (speed >= MAX_SPEED) {
 	     speed = MAX_SPEED;
 	   }
+      System.out.println(speed);
 	  } 
 	     
 	private double incAcceleration() {
-		//acceleration = Math.log(x+1)/Math.log(2);
-		return  Math.log(x+1)/Math.log(2);
+		increaseX();
+        acceleration = ((Math.log(x + 1)) / (Math.log(2)));
+        System.out.println("acc "+acceleration);
+		return  acceleration;
 	}
 
+	private double increaseX () {
+		x +=INC; 
+		return x;
+		
+	}
   @Override
     public void reset() {
     this.score = 0;

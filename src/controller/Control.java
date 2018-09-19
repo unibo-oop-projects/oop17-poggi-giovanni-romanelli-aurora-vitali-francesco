@@ -17,8 +17,8 @@ import mainCharacter.MainCharacter;
 public class Control implements Controller {
 
   public final Speed score = new SpeedManager();
-  public Sky clouds = new Sky();
-  public Land land = new Land();
+  //public Sky clouds = new Sky();
+  //public Land land = new Land();
   public EnemiesManager enemy = new EnemiesManager(new MainCharacter());
 
  
@@ -38,8 +38,9 @@ public void gameOver() {
 
   @Override
 public void update() {
-    clouds.update();
-    land.update();
+    //clouds.update();
+    //land.update();
+    enemy.update();
     //MainCharacter.update();
   }
  

@@ -5,7 +5,7 @@ import java.awt.Graphics;
 import controller.*;
 
 /**
- * This class contains the main method and manage game engine
+ * This class contains the main method and manage game engine.
  * 
  * @author Romanelli Aurora
  *
@@ -14,13 +14,14 @@ public class Run implements Runnable {
 	private Thread thread;
 	private boolean isRunning = false; //
 	private Controller control = new Control();
-	
+	private SpeedManager speed = new SpeedManager();
 	//__START__
 	public void startGame() {
 		//System.out.println("pippo");
 		thread = new Thread(this);
 		thread.start();
 		isRunning = true;
+		//control.start();
 	}
 	//Spostare!?
 	//__STOP__
@@ -44,6 +45,7 @@ public class Run implements Runnable {
 	 */
 	public void gameUpdate() {
 		control.update();
+		speed.getSpeed();
 		/*if (gameState == GAME_PLAYING_STATE) {
 			clouds.update();
 			land.update();
@@ -87,7 +89,7 @@ public class Run implements Runnable {
 				e.printStackTrace();
 			}
 			try {
-				Thread.sleep(1000);
+				Thread.sleep(100, nanoSleep);
 			} catch (InterruptedException e) {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
