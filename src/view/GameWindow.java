@@ -3,7 +3,12 @@ package view;
 import javax.swing.JFrame;
 import view.GameScreen;
 
-public class GameWindow extends JFrame {
+/**
+ * @author Poggi Giovanni, Francesco Vitali
+ *
+ * This class create, manage and run the window of the game.   
+ */
+public class GameWindow extends JFrame implements View {
 	
 	/**
 	 * 
@@ -12,6 +17,9 @@ public class GameWindow extends JFrame {
 	public static final int SCREEN_WIDTH = 600;
 	private GameScreen gameScreen;
 	
+	/**
+	 * 
+	 */
 	public GameWindow() {
 		super("Dino Runner Game");
 		setSize(SCREEN_WIDTH, 175);
@@ -23,6 +31,7 @@ public class GameWindow extends JFrame {
 		add(gameScreen);
 	}
 	
+	@Override
 	public void startGame() {
 		setVisible(true);
 		gameScreen.startGame();

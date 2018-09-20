@@ -13,7 +13,12 @@ import gameMainCharacter.MainCharacter;
 import util.Resource;
 import view.GameWindow;
 
-public class GameScreen extends JPanel implements Runnable, KeyListener {
+/**
+ * @author Poggi Giovanni, Francesco Vitali
+ *
+ * This class    
+ */
+public class GameScreen extends JPanel implements Runnable, KeyListener, View {
 	
 	/**
 	 * 
@@ -32,6 +37,9 @@ public class GameScreen extends JPanel implements Runnable, KeyListener {
 	private BufferedImage replayButtonImage;
 	private BufferedImage gameOverButtonImage;
 
+	/**
+	 * 
+	 */
 	public GameScreen() {
 		mainCharacter = new MainCharacter();
 		land = new Land(GameWindow.SCREEN_WIDTH);
@@ -42,11 +50,15 @@ public class GameScreen extends JPanel implements Runnable, KeyListener {
 		clouds = new Sky(GameWindow.SCREEN_WIDTH);
 	}
 	
+	@Override
 	public void startGame() {
 		thread = new Thread(this);
 		thread.start();
 	}
 
+	/**
+	 * 
+	 */
 	public void gameUpdate() {
 		if (gameState == GAME_PLAYING_STATE) {
 			clouds.update();
@@ -156,6 +168,9 @@ public class GameScreen extends JPanel implements Runnable, KeyListener {
 	@Override
 	public void keyTyped(KeyEvent e) {}
 
+	/**
+	 * 
+	 */
 	private void resetGame() {
 		enemiesManager.reset();
 		mainCharacter.dead(false);
