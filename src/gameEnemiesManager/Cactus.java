@@ -5,7 +5,6 @@ import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
 
 import game.SpeedManager;
-import mainCharacter.MainCharacter;
 
 /**
  * @author Poggi Giovanni 
@@ -19,7 +18,7 @@ public class Cactus extends Enemy {
 	 * The following fields, in order of declaration, are used to save the vertical position
 	 * of the cactus in the game, to save the x position of the obstacle, to save the width and the
 	 * height of the cactus, to save one of the two different image of cactus, to create the rectangle
-	 * to put the cactus, to save the main character position. 
+	 * to put the cactus. 
 	 */
 	private static final int POSY_IN_THE_LAND = 125;
 	private int positionX;
@@ -27,7 +26,6 @@ public class Cactus extends Enemy {
 	private int height;
 	private BufferedImage image;	
 	private Rectangle rectangle;
-	private MainCharacter mainCharacter;
 	
 	/**
 	 * Prepare the fields to use.
@@ -40,15 +38,12 @@ public class Cactus extends Enemy {
 	 * 				set the height of cactus
 	 * @param image
 	 * 				set one of the two images of the cactus
-	 * @param mainCharacter
-	 * 				save the main character
 	 */
-	public Cactus(MainCharacter mainCharacter, int positionX, int width, int height, BufferedImage image) {
+	public Cactus(int positionX, int width, int height, BufferedImage image) {
 		this.positionX = positionX;
 		this.width = width;
 		this.height = height;
 		this.image = image;
-		this.mainCharacter = mainCharacter;
 		rectangle = new Rectangle();
 	}
 	

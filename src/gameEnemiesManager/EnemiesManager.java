@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-import mainCharacter.MainCharacter;
+import gameMainCharacter.MainCharacter;
 import util.Resource;
 
 /**
@@ -47,9 +47,9 @@ public class EnemiesManager {
 	private Enemy createEnemy() {
 		int type = rand.nextInt(2);
 		if(type == 0) {
-			return new Cactus(mainCharacter, 800, cactus1.getWidth() - 10, cactus1.getHeight() - 10, cactus1);
+			return new Cactus(800, cactus1.getWidth() - 10, cactus1.getHeight() - 10, cactus1);
 		} else {
-			return new Cactus(mainCharacter, 800, cactus2.getWidth() - 10, cactus2.getHeight() - 10, cactus2);
+			return new Cactus(800, cactus2.getWidth() - 10, cactus2.getHeight() - 10, cactus2);
 		}
 	}
 	
@@ -59,11 +59,11 @@ public class EnemiesManager {
 	 * @return true if there's a collision, false otherwise.
 	 */
 	public boolean isCollision() {
-		/*for(Enemy e : enemies) {
+		for(Enemy e : enemies) {
 			if (mainCharacter.getBound().intersects(e.getBound())) {
 				return true;
 			}
-		}*/
+		}
 		return false;
 	}
 	
@@ -85,7 +85,6 @@ public class EnemiesManager {
 		}
 		Enemy enemy = enemies.get(0);
 		if(enemy.isOutOfScreen()) {
-			//mainCharacter.upScore();
 			enemies.clear();
 			enemies.add(createEnemy());
 		}

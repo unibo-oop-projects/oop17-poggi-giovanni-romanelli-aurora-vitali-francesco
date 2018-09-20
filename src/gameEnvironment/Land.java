@@ -8,7 +8,6 @@ import java.util.List;
 import java.util.Random;
 
 import game.SpeedManager;
-import mainCharacter.MainCharacter;
 import util.Resource;
 
 /**
@@ -20,26 +19,21 @@ public class Land extends Ambientation {
 	
 	/**
 	 * The following fields, in order of declaration, are used to save the vertical position of the land,
-	 * to save in a list all type of game's land, to save the first, second and third sprite of land and
-	 * to save the main character. 
+	 * to save in a list all type of game's land, to save the first, second and third sprite of land. 
 	 */
 	private static final int POSY_OF_LAND = 103;
 	private List<ImageLand> listOfAllLand;
 	private BufferedImage firstSpriteOfLand;
 	private BufferedImage secondSpriteOfLand;
 	private BufferedImage thirdSpriteOfLand;
-	private MainCharacter mainCharacter;
 	
 	/**
 	 * Prepare the fields to use and set the all type of images' land.
 	 * 
-	 * @param mainCharacter
-	 * 					main character of the game.
 	 * @param width 
 	 * 				the width of the game.
 	 */
-	public Land(MainCharacter mainCharacter, int width) {
-		this.mainCharacter = mainCharacter;
+	public Land(int width) {
 		firstSpriteOfLand = Resource.getResouceImage("res/land1.png");	//load first type of land
 		secondSpriteOfLand = Resource.getResouceImage("res/land2.png");	//load second type of land
 		thirdSpriteOfLand = Resource.getResouceImage("res/land3.png");	//load third type of land

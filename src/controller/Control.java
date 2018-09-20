@@ -6,7 +6,7 @@ import gameEnemiesManager.EnemiesManager;
 import gameEnemiesManager.Enemy;
 import gameEnvironment.Land;
 import gameEnvironment.Sky;
-import mainCharacter.MainCharacter;
+import gameMainCharacter.MainCharacter;
 
 /**
  * Implementation of Controller interface.
