@@ -1,9 +1,10 @@
+//CLASSE INUILE?
+
 package game;
 
 import java.awt.Graphics;
 
 import controller.*;
-import view.GameScreen;
 
 /**
  * This class contains the main method and manage game engine.
@@ -14,7 +15,7 @@ import view.GameScreen;
 public class Run implements Runnable {
 	private Thread thread;
 	private boolean isRunning = false; //
-	private Controller control = new Control();
+	//private Controller control = new Control();
 	private SpeedManager speed = new SpeedManager();
 	//__START__
 	public void startGame() {
@@ -45,8 +46,8 @@ public class Run implements Runnable {
 	 * Method for updating all elements
 	 */
 	public void gameUpdate() {
-		control.update();
-		speed.getSpeed();
+		//control.update();
+		//speed.getSpeed();
 		/*if (gameState == GAME_PLAYING_STATE) {
 			clouds.update();
 			land.update();

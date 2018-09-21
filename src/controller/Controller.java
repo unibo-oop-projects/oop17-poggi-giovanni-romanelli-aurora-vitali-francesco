@@ -10,7 +10,7 @@ public interface Controller {
   /**
    * Methods that include all restart (enemies, main character, score ...).
    */
-  public void start();
+  public void startGame();
 
   /**
    * Methods that include all reset (enemies, main character, score ...).
@@ -20,6 +20,6 @@ public interface Controller {
   /**
    * Methods that include all update (enemies, main character, score ...).
    */
-  public void update();
+  public void gameUpdate();
 
 }

@@ -1,7 +1,8 @@
 package view;
 
 import javax.swing.JFrame;
-import view.GameScreen;
+
+import controller.Control;
 
 /**
  * @author Poggi Giovanni, Francesco Vitali
@@ -11,14 +12,19 @@ import view.GameScreen;
 public class GameWindow extends JFrame implements View {
 	
 	/**
-	 * 
+	 * Serial version UID o the class GameWindow.
 	 */
 	private static final long serialVersionUID = 1L;
+	/**
+	 * The following fields, in order of declaration, are used to save the width of the screen and the
+	 * field gamescreen of control class.
+	 * 
+	 */
 	public static final int SCREEN_WIDTH = 600;
-	private GameScreen gameScreen;
+	private Control gameScreen;
 	
 	/**
- 	 * 
+ 	 * Create and manage the window of the game.
 	 */
 	public GameWindow() {
 		super("Dino Runner Game");
@@ -26,7 +32,7 @@ public class GameWindow extends JFrame implements View {
 		setLocation(400, 200);
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setResizable(false);
-		gameScreen = new GameScreen();
+		gameScreen = new Control();
 		addKeyListener(gameScreen);
 		add(gameScreen);
 	}
@@ -37,6 +43,11 @@ public class GameWindow extends JFrame implements View {
 		gameScreen.startGame();
 	}
 	
+	/**
+	 * The main that start the game.
+	 * 
+	 * @param args
+	 */
 	public static void main(String args[]) {
 		(new GameWindow()).startGame();
 	}

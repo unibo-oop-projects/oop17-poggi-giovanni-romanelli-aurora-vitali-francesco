@@ -13,7 +13,7 @@ public class Animation {
 	
 	/**
 	 * The following fields, in order of declaration, are used to save in a list all frame of the main character,
-	 * to save the time to wait before change the frame of th main character, to save the current frame that the
+	 * to save the time to wait before change the frame of the main character, to save the current frame that the
 	 * game use, to save the previous time of the running game.
 	 */
 	private List<BufferedImage> list;
