@@ -6,6 +6,8 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.image.BufferedImage;
 import javax.swing.JPanel;
+
+import game.SpeedManager;
 import gameEnvironment.Sky;
 import gameEnemiesManager.EnemiesManager;
 import gameEnvironment.Land;
@@ -17,7 +19,7 @@ import view.GameWindow;
 /**
  * @author Poggi Giovanni, Francesco Vitali
  *
- * This class    
+ * This class
  */
 public class GameScreen extends JPanel implements Runnable, KeyListener, View {
 	
@@ -89,7 +91,7 @@ public class GameScreen extends JPanel implements Runnable, KeyListener, View {
 			enemiesManager.drawEnvironment(g);
 			mainCharacter.draw(g);
 			g.setColor(Color.BLACK);
-			g.drawString("HI " + mainCharacter.score, 500, 20);
+			g.drawString(" " + SpeedManager.getScore(), 500, 20);
 			if (gameState == GAME_OVER_STATE) {
 				g.drawImage(gameOverButtonImage, 200, 30, null);
 				g.drawImage(replayButtonImage, 283, 50, null);

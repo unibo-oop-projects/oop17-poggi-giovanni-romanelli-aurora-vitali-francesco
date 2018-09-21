@@ -8,8 +8,8 @@ import java.lang.Math;
  */
 public class SpeedManager implements Speed {
 	/*
-	 * idea di fare due costruttori il primo senza parametri da richiamare per la modalità
-	 *  normale e uno con il parametro della difficoltà per inserire semplice/interm/diff
+	 * idea di fare due costruttori il primo senza parametri da richiamare per la modalitï¿½
+	 *  normale e uno con il parametro della difficoltï¿½ per inserire semplice/interm/diff
 	 */
 
   public static final double START_SPEED =  4;
