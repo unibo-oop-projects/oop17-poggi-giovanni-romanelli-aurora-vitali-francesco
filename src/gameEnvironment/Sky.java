@@ -7,8 +7,8 @@ import java.util.Iterator;
 import java.util.List;
 
 import game.SpeedManager;
-import mainCharacter.MainCharacter;
 import util.Resource;
+import view.GameWindow;
 
 /**
  * @author Poggi Giovanni
@@ -19,11 +19,10 @@ public class Sky extends Ambientation {
 	
 	/**
 	 * The following fields, in order of declaration, are used to save a list of all type of clouds of the game,
-	 * to save the image of cloud, to save the main character.
+	 * to save the image of cloud.
 	 */
 	private List<ImageCloud> listOfCloud;
 	private BufferedImage cloud;
-	private MainCharacter mainCharacter;
 
 	/**
 	 * Prepare all object "Cloud" to use in the game and set their position in the sky.
@@ -82,7 +81,7 @@ public class Sky extends Ambientation {
 		}
 		if(firstElement.positionX < -cloud.getWidth()) {			//if the cloud is out of screen...
 			listOfCloud.remove(firstElement);						//...remove it
-			//firstElement.positionX = GameWindow.SCREEN_WIDTH;
+			firstElement.positionX = GameWindow.SCREEN_WIDTH;
 			listOfCloud.add(firstElement);							//add new cloud
 		}		
 	}

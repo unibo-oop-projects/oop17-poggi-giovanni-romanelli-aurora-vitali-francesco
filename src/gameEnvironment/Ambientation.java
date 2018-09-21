@@ -5,7 +5,7 @@ import java.awt.Graphics;
 /**
  * @author Poggi Giovanni
  *
- * This class is abstract because, if we want to add some different objects in the sky f the game, we can use 
+ * This class is abstract because, if we want to add some different objects in the sky of the game, we can use 
  * this class to implements some general methods.
  */
 public abstract class Ambientation {
