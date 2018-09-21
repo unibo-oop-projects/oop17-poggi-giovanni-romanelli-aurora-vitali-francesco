@@ -30,13 +30,13 @@ public interface Speed {
    * @return Player's score
    */
   
-  public Integer getScore();
+  //public Integer getScore();
 
   /**
    * Speed to a specific value of 3 available.
    * 
    * @param difficulty to set speed
    */
-  public  void setSpeedX(float difficulty);//Opzionale
+  ///public  void setSpeedX(int difficulty);//Opzionale
 
 }

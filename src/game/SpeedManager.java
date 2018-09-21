@@ -17,7 +17,7 @@ public class SpeedManager implements Speed {
   private static final double INC =  0.005;
 
   
-  private Integer score;
+  private static Integer score = 0;
  // private float speedX;
   //private float speedY; //final se inteso solo come ampiezza del salto
   private static double speed;
@@ -58,11 +58,14 @@ public SpeedManager(String difficulty) {
 	}
   }
     
-    public Integer getScore() {
+    public static Integer getScore() {
       return score;
   }
 
-  public static double getSpeed() {
+  /**
+ * @return
+ */
+public static double getSpeed() {
 	    //calculateSpeed(); //?
       return speed;
   }
@@ -72,8 +75,7 @@ public SpeedManager(String difficulty) {
 		return speedY;
 	}
 	*/
-  @Override
-    public void setSpeedX(float difficulty) {
+public static void setSpeedX(int difficulty) {
   }
 
   /*private setspeed(double speed) {//?

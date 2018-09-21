@@ -31,7 +31,7 @@ public class GameScreen extends JPanel implements Runnable, KeyListener, View {
 	private static final int GAME_PLAYING_STATE = 1;
 	private static final int GAME_OVER_STATE = 2;
 	private Land land;
-	private MainCharacter mainCharacter;
+	private Trex mainCharacter;
 	private EnemiesManager enemiesManager;
 	private Sky clouds;
 	private Thread thread;
@@ -46,7 +46,7 @@ public class GameScreen extends JPanel implements Runnable, KeyListener, View {
 	public GameScreen() {
 		mainCharacter = new Trex();
 		land = new Land(GameWindow.SCREEN_WIDTH);
-		mainCharacter.setSpeedX(4);
+		SpeedManager.setSpeedX(4);
 		replayButtonImage = Resource.getResouceImage("res/replay_button.png");
 		gameOverButtonImage = Resource.getResouceImage("res/gameover_text.png");
 		enemiesManager = new EnemiesManager(mainCharacter);
@@ -91,7 +91,7 @@ public class GameScreen extends JPanel implements Runnable, KeyListener, View {
 			enemiesManager.drawEnvironment(g);
 			mainCharacter.draw(g);
 			g.setColor(Color.BLACK);
-			g.drawString(" " + SpeedManager.getScore(), 500, 20);
+			g.drawString("Hi " + SpeedManager.getScore(), 500, 20);
 			if (gameState == GAME_OVER_STATE) {
 				g.drawImage(gameOverButtonImage, 200, 30, null);
 				g.drawImage(replayButtonImage, 283, 50, null);
