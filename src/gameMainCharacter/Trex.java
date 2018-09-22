@@ -161,6 +161,7 @@ public class Trex extends MainCharacter{
      */
     public void dead(boolean isDeath) {
         if(isDeath) {
+            deadSound.play();
             state = DEATH;
         } else {
             state = NORMAL_RUN;
@@ -174,11 +175,11 @@ public class Trex extends MainCharacter{
         posY = LAND_POSY;
     }
 
-    /**
-     * 
-     */
-    public void playDeadSound() {
-        deadSound.play();
-    }
+//    /**
+//     * 
+//     */
+//    public void playDeadSound() {
+//        deadSound.play();
+//    }
 
 }

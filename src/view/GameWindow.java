@@ -20,7 +20,7 @@ public class GameWindow extends JFrame implements View {
 	 * field gamescreen of control class.
 	 * 
 	 */
-	public static final int SCREEN_WIDTH = 600;
+	public static final int SCREEN_WIDTH = 575;
 	private Control gameScreen;
 	
 	/**

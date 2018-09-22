@@ -61,13 +61,14 @@ import game.SpeedManager;
 import gameEnvironment.Sky;
 import gameEnemiesManager.EnemiesManager;
 import gameEnvironment.Land;
+import gameMainCharacter.MainCharacter;
 import gameMainCharacter.Trex;
 import util.Resource;
 import view.GameWindow;
 import view.View;
 
 /**
- * @author 
+ * @author Aurora Romanelli, Francesco Vitali, Giovanni Poggi
  *
  */
 public class Control extends JPanel implements Runnable, KeyListener, View {
@@ -80,7 +81,7 @@ public class Control extends JPanel implements Runnable, KeyListener, View {
 	private static final int GAME_PLAYING_STATE = 1;
 	private static final int GAME_OVER_STATE = 2;
 	private Land land;
-	private Trex mainCharacter;
+	private MainCharacter mainCharacter;
 	private EnemiesManager enemiesManager;
 	private Sky clouds;
 	private Thread thread;
@@ -95,7 +96,7 @@ public class Control extends JPanel implements Runnable, KeyListener, View {
 	public Control() {
 		mainCharacter = new Trex();
 		land = new Land(GameWindow.SCREEN_WIDTH);
-		SpeedManager.setSpeedX(4);
+//		SpeedManager.setSpeedX(4);
 		replayButtonImage = Resource.getResouceImage("res/replay_button.png");
 		gameOverButtonImage = Resource.getResouceImage("res/gameover_text.png");
 		enemiesManager = new EnemiesManager(mainCharacter);
@@ -118,7 +119,7 @@ public class Control extends JPanel implements Runnable, KeyListener, View {
 			mainCharacter.update();
 			enemiesManager.update();
 			if (enemiesManager.isCollision()) {
-				mainCharacter.playDeadSound();
+//				mainCharacter.playDeadSound();
 				gameState = GAME_OVER_STATE;
 				mainCharacter.dead(true);
 			}
