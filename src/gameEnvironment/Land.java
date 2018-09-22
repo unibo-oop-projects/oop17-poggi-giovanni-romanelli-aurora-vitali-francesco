@@ -34,9 +34,9 @@ public class Land extends Ambientation {
 	 * 				the width of the game.
 	 */
 	public Land(int width) {
-		firstSpriteOfLand = Resource.getResouceImage("res/land1.png");	//load first type of land
-		secondSpriteOfLand = Resource.getResouceImage("res/land2.png");	//load second type of land
-		thirdSpriteOfLand = Resource.getResouceImage("res/land3.png");	//load third type of land
+		firstSpriteOfLand = Resource.getResouceImage("res/gameEnvironment/land1.png");	//load first type of land
+		secondSpriteOfLand = Resource.getResouceImage("res/gameEnvironment/land2.png");	//load second type of land
+		thirdSpriteOfLand = Resource.getResouceImage("res/gameEnvironment/land3.png");	//load third type of land
 		int numberOfLand = width / firstSpriteOfLand.getWidth(); 		//calculate how many lands to insert-AAA-try [...]+ 2; is it better or not?!
 		listOfAllLand = new ArrayList<ImageLand>();						//create an array to insert of all image of lands
 		for(int i = 0; i < numberOfLand; i++) {							//for to insert random lands on array

@@ -31,7 +31,7 @@ public class Sky extends Ambientation {
 	 * 				width of the game
 	 */
 	public Sky(int width) {
-		cloud = Resource.getResouceImage("res/cloud.PNG");	//load image of cloud
+		cloud = Resource.getResouceImage("res/gameEnvironment/cloud.PNG");	//load image of cloud
 		listOfCloud = new ArrayList<ImageCloud>();			
 		
 		ImageCloud imageCloud = new ImageCloud();			//create a cloud

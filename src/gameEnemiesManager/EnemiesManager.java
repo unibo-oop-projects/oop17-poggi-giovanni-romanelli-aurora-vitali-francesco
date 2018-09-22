@@ -32,8 +32,8 @@ public class EnemiesManager {
 	 */
 	public EnemiesManager(MainCharacter mainCharacter) {
 		rand = new Random();
-		cactus1 = Resource.getResouceImage("res/cactus1.png");
-		cactus2 = Resource.getResouceImage("res/cactus2.png");
+		cactus1 = Resource.getResouceImage("res/gameEnemiesManager/cactus1.png");
+		cactus2 = Resource.getResouceImage("res/gameEnemiesManager/cactus2.png");
 		enemies = new ArrayList<Enemy>();
 		this.mainCharacter = mainCharacter;
 		enemies.add(createEnemy());

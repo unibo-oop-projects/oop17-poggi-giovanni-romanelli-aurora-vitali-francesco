@@ -52,17 +52,17 @@ public class Trex extends MainCharacter{
         posY = LAND_POSY;
         rectBound = new Rectangle();
         normalRunAnim = new Animation(90);
-        normalRunAnim.addFrame(Resource.getResouceImage("res/trex_running1.png"));
-        normalRunAnim.addFrame(Resource.getResouceImage("res/trex_running2.png"));
-        jumpImage = Resource.getResouceImage("res/trex_waitANDjump.png");
+        normalRunAnim.addFrame(Resource.getResouceImage("res/gameMainCharacter/trex_running1.png"));
+        normalRunAnim.addFrame(Resource.getResouceImage("res/gameMainCharacter/trex_running2.png"));
+        jumpImage = Resource.getResouceImage("res/gameMainCharacter/trex_waitANDjump.png");
         downRunAnim = new Animation(90);
-        downRunAnim.addFrame(Resource.getResouceImage("res/trex_duck1.png"));
-        downRunAnim.addFrame(Resource.getResouceImage("res/trex_duck2.png"));
-        deathImage = Resource.getResouceImage("res/trex_dead.png");
+        downRunAnim.addFrame(Resource.getResouceImage("res/gameMainCharacter/trex_duck1.png"));
+        downRunAnim.addFrame(Resource.getResouceImage("res/gameMainCharacter/trex_duck2.png"));
+        deathImage = Resource.getResouceImage("res/gameMainCharacter/trex_dead.png");
 
         try {
-            jumpSound =  Applet.newAudioClip(new URL("file","","res/jump.wav"));
-            deadSound =  Applet.newAudioClip(new URL("file","","res/dead.wav"));
+            jumpSound =  Applet.newAudioClip(new URL("file","","res/audio/jump.wav"));
+            deadSound =  Applet.newAudioClip(new URL("file","","res/audio/dead.wav"));
             // scoreUpSound =  Applet.newAudioClip(new URL("file","","res/scoreup.wav"));
         } catch (MalformedURLException e) {
             e.printStackTrace();

@@ -97,8 +97,8 @@ public class Control extends JPanel implements Runnable, KeyListener, View {
 		mainCharacter = new Trex();
 		land = new Land(GameWindow.SCREEN_WIDTH);
 //		SpeedManager.setSpeedX(4);
-		replayButtonImage = Resource.getResouceImage("res/replay_button.png");
-		gameOverButtonImage = Resource.getResouceImage("res/gameover_text.png");
+		replayButtonImage = Resource.getResouceImage("res/viewImages/replay_button.png");
+		gameOverButtonImage = Resource.getResouceImage("res/viewImages/gameover_text.png");
 		enemiesManager = new EnemiesManager(mainCharacter);
 		clouds = new Sky(GameWindow.SCREEN_WIDTH);
 	}
