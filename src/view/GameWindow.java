@@ -49,7 +49,7 @@ public class GameWindow extends JFrame implements View {
 	 * @param args
 	 */
 	public static void main(String args[]) {
-		//javafx.application.Application.launch(controller.ManagerScreen.class, args);
+		//javafx.application.Application.launch(viewSceneLoader.SceneLoader.class, args);
 		(new GameWindow()).startGame();
 	}
 }

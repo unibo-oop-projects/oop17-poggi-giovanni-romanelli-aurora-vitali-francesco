@@ -1,4 +1,4 @@
-package controller;
+package viewSceneLoader;
 
 import java.io.File;
 import java.io.IOException;
@@ -14,7 +14,7 @@ import javafx.stage.Stage;
  * @author Poggi Giovanni
  *
  */
-public class ManagerScreen extends Application {
+public class SceneLoader extends Application {
 
 	private Stage primaryStage;
     private static BorderPane rootLayout;
@@ -35,7 +35,7 @@ public class ManagerScreen extends Application {
         try {
             // Load root layout from fxml file.
         	FXMLLoader loader = new FXMLLoader();
-            loader.setLocation(new File("res/viewScenes/Game.fxml").toURI().toURL());
+            loader.setLocation(new File("res/viewScenes/RootLayout.fxml").toURI().toURL());
             rootLayout = (BorderPane) loader.load();
 
             // Show the scene containing the root layout.
