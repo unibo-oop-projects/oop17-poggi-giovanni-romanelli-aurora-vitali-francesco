@@ -1,15 +1,13 @@
 package viewSceneLoader;
 
-import java.io.File;
 import java.io.IOException;
-
 import javafx.application.Application;
+import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
-import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Region;
 import javafx.stage.Stage;
+import view.GameWindow;
 
 /**
  * @author Poggi Giovanni
@@ -18,62 +16,59 @@ import javafx.stage.Stage;
 public class SceneLoader extends Application {
 
 	private Stage primaryStage;
-    private static BorderPane rootLayout;
 
     @Override
     public void start(Stage primaryStage) throws IOException {
         this.primaryStage = primaryStage;
         this.primaryStage.setTitle("Dino Runner");
-        
-//        initRootLayout();
-       showGame();
+        showGame();
     }
-
+    
     /**
-     * Initializes the root layout.
+     * 
      */
-    public void initRootLayout() {
-        try {
-            // Load root layout from fxml file.
-        	FXMLLoader loader = new FXMLLoader();
-            loader.setLocation(new File("res/viewScenes/RootLayout.fxml").toURI().toURL());
-            rootLayout = (BorderPane) loader.load();
-
-            // Show the scene containing the root layout.
-            Scene scene = new Scene(rootLayout);
-            primaryStage.setScene(scene);
-            primaryStage.show();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+    @FXML
+    public void startGame(){
+    	(new GameWindow()).startGame();
     }
 
     /**
      * @throws IOException 
      * 
      */
+    @FXML
     public void showGame() throws IOException {
+    	templatePane("/viewScenes/Game.fxml");
+    }
+    
+    /**
+     * @throws IOException 
+     * 
+     */
+    @FXML
+    public void showHowToPlay() throws IOException {
+        templatePane("/res/viewScenes/HowToPlay.fxml");
+    }
+    
+    /**
+     * @throws IOException 
+     * 
+     */
+    @FXML
+    public void showHighScore() throws IOException {
+        templatePane("/res/viewScenes/HighScore.fxml");
+    }
+    
+    /**
+     * @param screen
+     * @throws IOException
+     */
+    public void templatePane(String screen) throws IOException {
     	final Region root;
     	final FXMLLoader loader = new FXMLLoader();
-        loader.setLocation((getClass().getResource("/viewScenes/Game.fxml")));
+        loader.setLocation((getClass().getResource(screen)));
         root = loader.load();
         primaryStage.setScene(new Scene (root));
         primaryStage.show();
     }
-    
-    /**
-     * 
-     */
-    public void showHowToPlay() {
-        Loader.templatePane("res/viewScenes/HowToPlay.fxml");
-    }
-    
-    /**
-     * 
-     */
-    public void showHighScore() {
-        Loader.templatePane("res/viewScenes/HighScore.fxml");
-    }
-    
-    
 }

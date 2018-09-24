@@ -8,16 +8,16 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<Pane fx:id="panel" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="175.0" prefWidth="575.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/10.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<Pane fx:id="panel" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="175.0" prefWidth="575.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/10.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="viewSceneLoader.SceneLoader">
    <children>
-      <Button fx:id="startgame" layoutY="97.0" mnemonicParsing="false" style="-fx-background-color: white; -fx-background-image: none; -fx-border-width: 3; -fx-border-color: grey; -fx-border-radius: 40;" text="Start Game" textAlignment="JUSTIFY" textFill="#1e0101">
+      <Button fx:id="start" layoutY="97.0" mnemonicParsing="false" onAction="#startGame" style="-fx-background-color: white; -fx-background-image: none; -fx-border-width: 3; -fx-border-color: grey; -fx-border-radius: 40;" text="Start Game" textAlignment="JUSTIFY" textFill="#1e0101">
          <effect>
             <Glow />
          </effect>
          <font>
             <Font name="Gabriola" size="35.0" />
          </font></Button>
-      <Button fx:id="howtoplay" layoutX="197.0" layoutY="97.0" mnemonicParsing="false" style="-fx-background-color: white; -fx-background-image: none; -fx-border-width: 3; -fx-border-color: grey; -fx-border-radius: 40;" text="How to Play" textAlignment="JUSTIFY" textFill="#1e0101">
+      <Button fx:id="howtoplay" layoutX="197.0" layoutY="97.0" mnemonicParsing="false" onAction="#showHowToPlay" style="-fx-background-color: white; -fx-background-image: none; -fx-border-width: 3; -fx-border-color: grey; -fx-border-radius: 40;" text="How to Play" textAlignment="JUSTIFY" textFill="#1e0101">
          <effect>
             <Glow />
          </effect>
@@ -25,7 +25,7 @@
             <Font name="Gabriola" size="35.0" />
          </font>
       </Button>
-      <Button fx:id="hghscore" layoutX="404.0" layoutY="97.0" mnemonicParsing="false" style="-fx-background-color: white; -fx-background-image: none; -fx-border-width: 3; -fx-border-color: grey; -fx-border-radius: 40;" text="High Score" textAlignment="JUSTIFY" textFill="#1e0101">
+      <Button fx:id="hghscore" layoutX="404.0" layoutY="97.0" mnemonicParsing="false" onAction="#showHighScore" style="-fx-background-color: white; -fx-background-image: none; -fx-border-width: 3; -fx-border-color: grey; -fx-border-radius: 40;" text="High Score" textAlignment="JUSTIFY" textFill="#1e0101">
          <effect>
             <Glow />
          </effect>
