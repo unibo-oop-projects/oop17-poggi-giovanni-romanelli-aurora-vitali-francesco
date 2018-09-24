@@ -25,7 +25,7 @@
             <Font name="Gabriola" size="35.0" />
          </font>
       </Button>
-      <Button fx:id="hghscore" layoutX="404.0" layoutY="97.0" mnemonicParsing="false" onAction="#showHighScore" style="-fx-background-color: white; -fx-background-image: none; -fx-border-width: 3; -fx-border-color: grey; -fx-border-radius: 40;" text="High Score" textAlignment="JUSTIFY" textFill="#1e0101">
+      <Button fx:id="highscore" layoutX="404.0" layoutY="97.0" mnemonicParsing="false" onAction="#showHighScore" style="-fx-background-color: white; -fx-background-image: none; -fx-border-width: 3; -fx-border-color: grey; -fx-border-radius: 40;" text="High Score" textAlignment="JUSTIFY" textFill="#1e0101">
          <effect>
             <Glow />
          </effect>
