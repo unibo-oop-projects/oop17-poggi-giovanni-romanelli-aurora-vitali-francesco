@@ -8,6 +8,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.Region;
 import javafx.stage.Stage;
 
 /**
@@ -20,12 +21,12 @@ public class SceneLoader extends Application {
     private static BorderPane rootLayout;
 
     @Override
-    public void start(Stage primaryStage) {
+    public void start(Stage primaryStage) throws IOException {
         this.primaryStage = primaryStage;
         this.primaryStage.setTitle("Dino Runner");
-
-        initRootLayout();
-        showGame();
+        
+//        initRootLayout();
+       showGame();
     }
 
     /**
@@ -48,35 +49,31 @@ public class SceneLoader extends Application {
     }
 
     /**
+     * @throws IOException 
      * 
      */
-    public static void showGame() {
-    	templatePane("res/viewScenes/Game.fxml");
+    public void showGame() throws IOException {
+    	final Region root;
+    	final FXMLLoader loader = new FXMLLoader();
+        loader.setLocation((getClass().getResource("/viewScenes/Game.fxml")));
+        root = loader.load();
+        primaryStage.setScene(new Scene (root));
+        primaryStage.show();
     }
     
     /**
      * 
      */
-    public static void showHowToPlay() {
-        templatePane("res/viewScenes/HowToPlay.fxml");
+    public void showHowToPlay() {
+        Loader.templatePane("res/viewScenes/HowToPlay.fxml");
     }
     
     /**
      * 
      */
-    public static void showHighScore() {
-        templatePane("res/viewScenes/HighScore.fxml");
+    public void showHighScore() {
+        Loader.templatePane("res/viewScenes/HighScore.fxml");
     }
     
-    private static void templatePane(String path) {
-    	try {
-            FXMLLoader loader = new FXMLLoader();
-            loader.setLocation(new File(path).toURI().toURL());
-            AnchorPane newPane = (AnchorPane) loader.load();
-
-            rootLayout.setCenter(newPane);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
+    
 }
