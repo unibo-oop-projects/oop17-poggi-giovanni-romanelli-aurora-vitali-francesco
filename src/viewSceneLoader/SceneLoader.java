@@ -4,6 +4,8 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+import com.sun.javafx.embed.swing.Disposer;
+
 import javafx.application.Application;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -33,7 +35,10 @@ public class SceneLoader extends Application implements Initializable {
      */
     @FXML
     private void startGame(){
+    	
     	(new GameWindow()).startGame();
+    	Stage stage = (Stage) start.getScene().getWindow();
+    	stage.close();
     }
 
     @FXML
@@ -45,6 +50,31 @@ public class SceneLoader extends Application implements Initializable {
     @FXML
     private void showGame() throws IOException {
     	templatePane("/viewScenes/Game.fxml");
+    	
+    }
+   
+    /**
+     * @throws IOException 
+     * 
+     */
+    @FXML
+    private void reshowGameScore() throws IOException {
+    	showGame();
+    	Stage stage = (Stage) scoreBack.getScene().getWindow();
+    	stage.close();
+    	
+    }
+    
+    /**
+     * @throws IOException 
+     * 
+     */
+    @FXML
+    private void reshowGameTutorial() throws IOException {
+    	showGame();
+    	Stage stage = (Stage) tutorialBack.getScene().getWindow();
+    	stage.close();
+    	
     }
     
     /**
@@ -52,7 +82,7 @@ public class SceneLoader extends Application implements Initializable {
      * 
      */
     @FXML
-    private Button back;
+    private Button tutorialBack;
     /**
      * 
      * @throws IOException
@@ -60,6 +90,8 @@ public class SceneLoader extends Application implements Initializable {
     @FXML
     private void showHowToPlay() throws IOException {
         templatePane("/viewScenes/HowToPlay.fxml");
+        Stage stage = (Stage) howtoplay.getScene().getWindow();
+    	stage.close();
     }
     
     /**
@@ -67,14 +99,17 @@ public class SceneLoader extends Application implements Initializable {
      * 
      */
     @FXML
-    private Button score;
+    private Button scoreBack;
     /**
      * @throws IOException
      */
     @FXML
     private void showHighScore() throws IOException {
     	templatePane("/viewScenes/HighScore.fxml");
+    	Stage stage = (Stage) highscore.getScene().getWindow();
+    	stage.close();
     }
+    
     
     /**
      * @param screen

@@ -8,7 +8,7 @@
 
 <Pane fx:id="panel" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="175.0" prefWidth="575.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/10.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="viewSceneLoader.SceneLoader">
    <children>
-      <Button fx:id="score" layoutX="491.0" layoutY="117.0" mnemonicParsing="false" onAction="#showGame" prefHeight="51.0" prefWidth="78.0" style="-fx-background-color: white; -fx-background-image: none; -fx-border-width: 3; -fx-border-color: grey; -fx-border-radius: 40;" text="Back" textAlignment="JUSTIFY" textFill="#1e0101">
+      <Button fx:id="scoreBack" layoutX="491.0" layoutY="117.0" mnemonicParsing="false" onAction="#reshowGameScore" prefHeight="51.0" prefWidth="78.0" style="-fx-background-color: white; -fx-background-image: none; -fx-border-width: 3; -fx-border-color: grey; -fx-border-radius: 40;" text="Back" textAlignment="JUSTIFY" textFill="#1e0101">
          <effect>
             <Glow />
          </effect>

@@ -3,6 +3,7 @@ package view;
 import javax.swing.JFrame;
 
 import controller.Control;
+import game.Run;
 import javafx.application.Application;
 
 /**
@@ -23,6 +24,7 @@ public class GameWindow extends JFrame implements View {
 	 */
 	public static final int SCREEN_WIDTH = 575;
 	private Control gameScreen;
+	//private Run run;
 	
 	/**
  	 * Create and manage the window of the game.
@@ -33,6 +35,7 @@ public class GameWindow extends JFrame implements View {
 		setLocation(400, 200);
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setResizable(false);
+		//run = new Run();
 		gameScreen = new Control();
 		addKeyListener(gameScreen);
 		add(gameScreen);
