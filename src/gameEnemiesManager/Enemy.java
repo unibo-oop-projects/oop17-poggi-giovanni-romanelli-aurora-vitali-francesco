@@ -12,8 +12,9 @@ import java.awt.Rectangle;
 public abstract class Enemy {
 	/**
 	 * This class refresh the game and update all elements. 
+	 * @param speed 
 	 */
-	public abstract void update();
+	public abstract void update(double speed);
 	/**
 	 * This method draw the environment of the game.
 	 * 

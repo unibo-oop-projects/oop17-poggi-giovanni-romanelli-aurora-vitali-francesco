@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+import game.SpeedManager;
 import gameMainCharacter.MainCharacter;
 import util.Resource;
 
@@ -25,13 +26,16 @@ public class EnemiesManager {
 	private Random rand;
 	private List<Enemy> enemies;
 	private MainCharacter mainCharacter;
+	private SpeedManager speed;
 	
 	/**
 	 * This constructor prepare a random number, upload two different type of cactus' image, create an
 	 * array list with all enemies, save the main character and create the first enemy. 
+	 * @param mainCharacter 
 	 */
-	public EnemiesManager(MainCharacter mainCharacter) {
+	public EnemiesManager(MainCharacter mainCharacter, SpeedManager speed) {
 		rand = new Random();
+		this.speed = speed;
 		cactus1 = Resource.getResouceImage("res/gameEnemiesManager/cactus1.png");
 		cactus2 = Resource.getResouceImage("res/gameEnemiesManager/cactus2.png");
 		enemies = new ArrayList<Enemy>();
@@ -81,7 +85,7 @@ public class EnemiesManager {
 	 */
 	public void update() {
 		for(Enemy e : enemies) {
-			e.update();
+			e.update(this.speed.getSpeed());
 		}
 		Enemy enemy = enemies.get(0);
 		if(enemy.isOutOfScreen()) {

@@ -57,6 +57,8 @@ import java.awt.event.KeyListener;
 import java.awt.image.BufferedImage;
 import javax.swing.JPanel;
 
+import com.sun.prism.shader.DrawCircle_Color_AlphaTest_Loader;
+
 import game.SpeedManager;
 import gameEnvironment.Sky;
 import gameEnemiesManager.EnemiesManager;
@@ -100,7 +102,7 @@ public class Control extends JPanel implements Runnable, KeyListener, View {
 		speed = new SpeedManager();
 		replayButtonImage = Resource.getResouceImage("res/viewImages/replay_button.png");
 		gameOverButtonImage = Resource.getResouceImage("res/viewImages/gameover_text.png");
-		enemiesManager = new EnemiesManager(mainCharacter);
+		enemiesManager = new EnemiesManager(mainCharacter, speed);
 		clouds = new Sky(GameWindow.SCREEN_WIDTH);
 	}
 	
@@ -114,11 +116,14 @@ public class Control extends JPanel implements Runnable, KeyListener, View {
 	 * 
 	 */
 	public void gameUpdate() {
+		
 		if (gameState == GAME_PLAYING_STATE) {
-			clouds.update();
-			land.update();
+			System.out.println("update");
+			clouds.update(speed.getSpeed());
+			land.update(speed.getSpeed());
 			mainCharacter.update();
 			enemiesManager.update();
+			speed.calculateSpeed();
 			if (enemiesManager.isCollision()) {
 				gameState = GAME_OVER_STATE;
 				mainCharacter.dead(true);
@@ -132,23 +137,28 @@ public class Control extends JPanel implements Runnable, KeyListener, View {
 
 		switch (gameState) {
 		case START_GAME_STATE:
-			mainCharacter.draw(g);
+			drawAll(g);
 			break;
 		case GAME_PLAYING_STATE:
-		case GAME_OVER_STATE:
-			clouds.drawEnvironment(g);
-			land.drawEnvironment(g);
-			enemiesManager.drawEnvironment(g);
-			mainCharacter.draw(g);
+			drawAll(g);
 			g.setColor(Color.BLACK);
-			g.drawString("Hi " + speed.getScore(), 500, 20); // '''??????????? SPEED.GET SCORE????
-			if (gameState == GAME_OVER_STATE) {
-				g.drawImage(gameOverButtonImage, 200, 30, null);
-				g.drawImage(replayButtonImage, 283, 50, null);
-				
-			}
+			g.drawString("Hi " + speed.getScore(), 500, 20); 
+			break;
+		case GAME_OVER_STATE:
+			drawAll(g);
+			g.setColor(Color.BLUE);
+			g.drawString("Hi " + speed.getFinalScore(), 500, 20); 
+			g.drawImage(gameOverButtonImage, 180, 30, null);
+			g.drawImage(replayButtonImage, 263, 50, null);
 			break;
 		}
+	}
+	
+	private void drawAll(Graphics g) {
+		clouds.drawEnvironment(g);
+		land.drawEnvironment(g);
+		enemiesManager.drawEnvironment(g);
+		mainCharacter.draw(g);
 	}
 
 	@Override
@@ -228,5 +238,6 @@ public class Control extends JPanel implements Runnable, KeyListener, View {
 		enemiesManager.reset();
 		mainCharacter.dead(false);
 		mainCharacter.reset();
+		speed.reset();
 	}
 }

@@ -26,7 +26,7 @@ public class Cactus extends Enemy {
 	private int height;
 	private BufferedImage image;	
 	private Rectangle rectangle;
-	private SpeedManager speed;
+	//private SpeedManager speed;
 	
 	/**
 	 * Prepare the fields to use.
@@ -46,7 +46,7 @@ public class Cactus extends Enemy {
 		this.height = height;
 		this.image = image;
 		rectangle = new Rectangle();
-		this.speed = new SpeedManager();
+		//this.speed = new SpeedManager();
 	}
 	
 	@Override
@@ -68,8 +68,8 @@ public class Cactus extends Enemy {
 	}
 	
 	@Override
-	public void update() {
-		positionX -= speed.getSpeed();
+	public void update(double speed) {
+		positionX -= speed;
 	}
 	
 	@Override

@@ -14,7 +14,7 @@ public class SpeedManager implements Speed {
 
     public static final double START_SPEED =  4;
     private static final double MAX_SPEED =  8;
-    private static final double INC =  0.005;
+    private static final double INC =  0.003;
 
 
     private Integer score = 0;
@@ -23,6 +23,7 @@ public class SpeedManager implements Speed {
     private double speed;
     private double acceleration;
     private float x;
+    int steps = 0;
     //private bool mode;//?
 
 
@@ -65,25 +66,49 @@ public class SpeedManager implements Speed {
      * @return
      */
     public Integer getScore() {
+    	if(steps >=32/(int)speed) {
+    		System.out.println("speed"+(int)speed);
+    		System.out.println("tetto"+32/(int)speed);
+        	score++;
+        	steps=0;
+        }
+        else {
+        	steps++;
+        	System.out.println(steps);
+        }
+    	
         return score;
     }
+    
+    /**
+     * @return
+     */
+    public Integer getFinalScore() {
+    	return score;
+    }
+    
 
     /**
      * @return
      */
     public double getSpeed() {
+    	
         //calculateSpeed(); //?
         return speed;
     }
 
-    private void calculateSpeed() {
+    /**
+     * 
+     */
+    public void calculateSpeed() {
         if (speed < MAX_SPEED) {
             speed = START_SPEED + incAcceleration();
         }
         else  if (speed >= MAX_SPEED) {
             speed = MAX_SPEED;
         }
-        System.out.println(speed);
+        
+        //System.out.println(speed);
     } 
 
     private double incAcceleration() {

@@ -13,7 +13,13 @@ import controller.*;
  *
  */
 public class Run implements Runnable {
-	private Thread thread;
+
+	@Override
+	public void run() {
+	System.out.println("AAAAAAAAAAAAAAA");
+	}
+	
+	/*private Thread thread;
 	private boolean isRunning = false; //
 	//private Controller control = new Control();
 	private SpeedManager speed = new SpeedManager();
@@ -28,10 +34,10 @@ public class Run implements Runnable {
 	//Spostare!?
 	//__STOP__
 	
-	/**
+	*//**
 	 * 
 	 * 
-	 */
+	 *//*
 	public void stopGame() {
 		try {
 			thread.join();
@@ -42,13 +48,13 @@ public class Run implements Runnable {
 		}
 		
 	}
-	/**
+	*//**
 	 * Method for updating all elements
-	 */
+	 *//*
 	public void gameUpdate() {
 		//control.update();
 		//speed.getSpeed();
-		/*if (gameState == GAME_PLAYING_STATE) {
+		if (gameState == GAME_PLAYING_STATE) {
 			clouds.update();
 			land.update();
 			mainCharacter.update();
@@ -58,7 +64,7 @@ public class Run implements Runnable {
 				gameState = GAME_OVER_STATE;
 				mainCharacter.dead(true);
 			}
-		}*/
+		}
 	}
 	
 	@Override
@@ -101,13 +107,13 @@ public class Run implements Runnable {
 		}
 	}
 
-  /**
+  *//**
    * The main methods that launches the game.
    * 
    * @param arg is unused
-   */
+   *//*
   public static void main(String[] arg) {
     (new Run()).startGame();
   }
-
+*/
 }

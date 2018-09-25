@@ -11,8 +11,9 @@ import java.awt.Graphics;
 public abstract class Ambientation {
 	/**
 	 * This class refresh and update all elements of the game in the "Sky".
+	 * @param speed 
 	 */
-	public abstract void update();
+	public abstract void update(double speed);
 	/**
 	 * This method draw the environment of the game.
 	 * 
