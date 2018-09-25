@@ -3,6 +3,7 @@ package view;
 import javax.swing.JFrame;
 
 import controller.Control;
+import javafx.application.Application;
 
 /**
  * @author Poggi Giovanni, Francesco Vitali
@@ -41,15 +42,5 @@ public class GameWindow extends JFrame implements View {
 	public void startGame() {
 		setVisible(true);
 		gameScreen.startGame();
-	}
-	
-	/**
-	 * The main that start the game.
-	 * 
-	 * @param args
-	 */
-	public static void main(String args[]) {
-		javafx.application.Application.launch(viewSceneLoader.SceneLoader.class, args);
-		(new GameWindow()).startGame();
 	}
 }
