@@ -83,6 +83,7 @@ public class Control extends JPanel implements Runnable, KeyListener, View {
 	private Land land;
 	private MainCharacter mainCharacter;
 	private EnemiesManager enemiesManager;
+	private SpeedManager speed;
 	private Sky clouds;
 	private Thread thread;
 	private boolean isKeyPressed;
@@ -96,7 +97,7 @@ public class Control extends JPanel implements Runnable, KeyListener, View {
 	public Control() {
 		mainCharacter = new Trex();
 		land = new Land(GameWindow.SCREEN_WIDTH);
-//		SpeedManager.setSpeedX(4);
+		speed = new SpeedManager();
 		replayButtonImage = Resource.getResouceImage("res/viewImages/replay_button.png");
 		gameOverButtonImage = Resource.getResouceImage("res/viewImages/gameover_text.png");
 		enemiesManager = new EnemiesManager(mainCharacter);
@@ -119,7 +120,6 @@ public class Control extends JPanel implements Runnable, KeyListener, View {
 			mainCharacter.update();
 			enemiesManager.update();
 			if (enemiesManager.isCollision()) {
-//				mainCharacter.playDeadSound();
 				gameState = GAME_OVER_STATE;
 				mainCharacter.dead(true);
 			}
@@ -141,7 +141,7 @@ public class Control extends JPanel implements Runnable, KeyListener, View {
 			enemiesManager.drawEnvironment(g);
 			mainCharacter.draw(g);
 			g.setColor(Color.BLACK);
-			g.drawString("Hi " + SpeedManager.getScore(), 500, 20);
+			g.drawString("Hi " + speed.getScore(), 500, 20); // '''??????????? SPEED.GET SCORE????
 			if (gameState == GAME_OVER_STATE) {
 				g.drawImage(gameOverButtonImage, 200, 30, null);
 				g.drawImage(replayButtonImage, 283, 50, null);

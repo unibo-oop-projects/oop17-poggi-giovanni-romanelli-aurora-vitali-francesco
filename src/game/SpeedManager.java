@@ -7,115 +7,107 @@ import java.lang.Math;
  *
  */
 public class SpeedManager implements Speed {
-	/*
-	 * idea di fare due costruttori il primo senza parametri da richiamare per la modalit�
-	 *  normale e uno con il parametro della difficolt� per inserire semplice/interm/diff
-	 */
+    /*
+     * idea di fare due costruttori il primo senza parametri da richiamare per la modalit�
+     *  normale e uno con il parametro della difficolt� per inserire semplice/interm/diff
+     */
 
-  public static final double START_SPEED =  4;
-  private static final double MAX_SPEED =  8;
-  private static final double INC =  0.005;
+    public static final double START_SPEED =  4;
+    private static final double MAX_SPEED =  8;
+    private static final double INC =  0.005;
 
-  
-  private static Integer score = 0;
- // private float speedX;
-  //private float speedY; //final se inteso solo come ampiezza del salto
-  private static double speed;
-  private double acceleration;
-  private float x;
-  //private bool mode;//?
-  
 
-  /**
-   * Constructor to initialize the variable
-   * @param score Player's score
-   * @param speedX speed of the x coordinate
-   * @param currentSpeed current speed
-   * @param acceleration accelerations
-   * @param x speed increase parameter
-   * 
-   */
+    private Integer score = 0;
+    // private float speedX;
+    //private float speedY; //final se inteso solo come ampiezza del salto
+    private double speed;
+    private double acceleration;
+    private float x;
+    //private bool mode;//?
 
-  public SpeedManager() {
-    this.score = 0;
-    //this.speedX = START_SPEED;
-    this.speed = START_SPEED;
-    this.acceleration = 0;
-    this.x = 0;
-  }
 
-public SpeedManager(String difficulty) {
-    this.score = 0;
-    switch (difficulty) {
-	case "EASY": this.speed = 4;
-		break;
+    /**
+     * Constructor to initialize the variable
+     * @param score Player's score
+     * @param speedX speed of the x coordinate
+     * @param currentSpeed current speed
+     * @param acceleration accelerations
+     * @param x speed increase parameter
+     * 
+     */
 
-	case "INTER": this.speed = 7;
-		break;
-		
-	case "HARD": this.speed = 9;
-	break;	
-	}
-  }
-    
-    public static Integer getScore() {
-      return score;
-  }
+    public SpeedManager() {
+        this.score = 0;
+        //this.speedX = START_SPEED;
+        this.speed = START_SPEED;
+        this.acceleration = 0;
+        this.x = 0;
+    }
 
-  /**
- * @return
- */
-public static double getSpeed() {
-	    //calculateSpeed(); //?
-      return speed;
-  }
+    /**
+     * @param difficulty
+     */
+    public SpeedManager(String difficulty) {
+        this.score = 0;
+        switch (difficulty) {
+        case "EASY": this.speed = 4;
+        break;
 
-/*	@Override
-	public float getSpeedY() {
-		return speedY;
-	}
-	*/
-public static void setSpeedX(int difficulty) {
-  }
+        case "INTER": this.speed = 7;
+        break;
 
-  /*private setspeed(double speed) {//?
-      this.speed = speed;
-    }*/
+        case "HARD": this.speed = 9;
+        break;	
+        }
+    }
 
-	    
-	private void calculateSpeed() {
-      if (speed < MAX_SPEED) {
-	    speed = START_SPEED + incAcceleration();
-	  }
-	   else  if (speed >= MAX_SPEED) {
-	     speed = MAX_SPEED;
-	   }
-      System.out.println(speed);
-	  } 
-	     
-	private double incAcceleration() {
-		increaseX();
+    /**
+     * @return
+     */
+    public Integer getScore() {
+        return score;
+    }
+
+    /**
+     * @return
+     */
+    public double getSpeed() {
+        //calculateSpeed(); //?
+        return speed;
+    }
+
+    private void calculateSpeed() {
+        if (speed < MAX_SPEED) {
+            speed = START_SPEED + incAcceleration();
+        }
+        else  if (speed >= MAX_SPEED) {
+            speed = MAX_SPEED;
+        }
+        System.out.println(speed);
+    } 
+
+    private double incAcceleration() {
+        increaseX();
         acceleration = ((Math.log(x + 1)) / (Math.log(2)));
         System.out.println("acc "+acceleration);
-		return  acceleration;
-	}
+        return  acceleration;
+    }
 
-	private double increaseX () {
-		x +=INC; 
-		return x;
-		
-	}
-  @Override
+    private double increaseX () {
+        x +=INC; 
+        return x;
+
+    }
+    @Override
     public void reset() {
-    this.score = 0;
-    //this.speedX = START_SPEED;
-    this.speed = START_SPEED;
-    this.acceleration = 0;
-    this.x = 0;
-  }
+        this.score = 0;
+        this.speed = START_SPEED;
+        this.acceleration = 0;
+        this.x = 0;
+    }
 
-	  @Override
-	    public void start() {
-	      reset();//?
-	    }
+    @Override
+    public void start() {
+        reset();//?
+    }
 }
