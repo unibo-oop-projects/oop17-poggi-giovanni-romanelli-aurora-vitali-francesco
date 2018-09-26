@@ -11,7 +11,7 @@ import gameMainCharacter.MainCharacter;
 import util.Resource;
 
 /**
- * @author Giovanni Poggi 
+ * @author POGGI GIOVANNI
  * 
  * This class manage the enemy of the game, it will create, delete and draw an enemy. 
  */
@@ -31,7 +31,11 @@ public class EnemiesManager {
 	/**
 	 * This constructor prepare a random number, upload two different type of cactus' image, create an
 	 * array list with all enemies, save the main character and create the first enemy. 
+	 * 
 	 * @param mainCharacter 
+	 * 						of the game.
+	 * @param speed 
+	 * 				of the game.
 	 */
 	public EnemiesManager(MainCharacter mainCharacter, SpeedManager speed) {
 		rand = new Random();
@@ -46,7 +50,7 @@ public class EnemiesManager {
 	/**
 	 * This method create an enemy choosing from two different type of they.
 	 * 
-	 * @return the enemy that it will create
+	 * @return the enemy that it will create.
 	 */
 	private Enemy createEnemy() {
 		int type = rand.nextInt(2);

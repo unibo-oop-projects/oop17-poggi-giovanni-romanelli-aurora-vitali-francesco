@@ -4,10 +4,8 @@ import java.awt.Graphics;
 import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
 
-import game.SpeedManager;
-
 /**
- * @author Poggi Giovanni 
+ * @author POGGI GIOVANNI
  *
  * This class manage the obstacles named "Cactus" and refresh the element in the game every time something call
  * the method update. It also do the creation and the delete of the cactus in the game.   
@@ -26,19 +24,18 @@ public class Cactus extends Enemy {
 	private int height;
 	private BufferedImage image;	
 	private Rectangle rectangle;
-	//private SpeedManager speed;
 	
 	/**
 	 * Prepare the fields to use.
 	 * 
 	 * @param positionX 
-	 * 				set the x position of cactus
+	 * 				set the x position of cactus.
 	 * @param width
-	 * 				set the width of cactus
+	 * 				set the width of cactus.
 	 * @param height
-	 * 				set the height of cactus
+	 * 				set the height of cactus.
 	 * @param image
-	 * 				set one of the two images of the cactus
+	 * 				set one of the two images of the cactus.
 	 */
 	public Cactus(int positionX, int width, int height, BufferedImage image) {
 		this.positionX = positionX;
@@ -46,7 +43,6 @@ public class Cactus extends Enemy {
 		this.height = height;
 		this.image = image;
 		rectangle = new Rectangle();
-		//this.speed = new SpeedManager();
 	}
 	
 	@Override

@@ -5,13 +5,11 @@ import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-
-import game.SpeedManager;
 import util.Resource;
 import view.GameWindow;
 
 /**
- * @author Poggi Giovanni
+ * @author POGGI GIOVANNI
  *
  * This class create and manage all elements in the "Sky" of the game.
  */
@@ -31,13 +29,13 @@ public class Sky extends Ambientation {
 	 * 				width of the game
 	 */
 	public Sky(int width) {
-		cloud = Resource.getResouceImage("res/gameEnvironment/cloud.PNG");	//load image of cloud
+		cloud = Resource.getResouceImage("res/gameEnvironment/cloud.PNG");
 		listOfCloud = new ArrayList<ImageCloud>();			
 		
-		ImageCloud imageCloud = new ImageCloud();			//create a cloud
-		imageCloud.positionX = 0;							//set x pos
-		imageCloud.positionY = 30;							//set y pos
-		listOfCloud.add(imageCloud);						//put image in the array
+		ImageCloud imageCloud = new ImageCloud();
+		imageCloud.positionX = 0;
+		imageCloud.positionY = 30;
+		listOfCloud.add(imageCloud);
 		
 		imageCloud = new ImageCloud();
 		imageCloud.positionX = 150;
@@ -61,7 +59,7 @@ public class Sky extends Ambientation {
 	}
 	
 	/**
-	 * @author Poggi Giovanni
+	 * @author POGGI GIOVANNI
 	 *
 	 * This class describe how is made the object "Cloud" in the game.
 	 */
@@ -72,17 +70,17 @@ public class Sky extends Ambientation {
 
 	@Override
 	public void update(double speed) {
-		Iterator<ImageCloud> itr = listOfCloud.iterator();			//take all cloud from array
+		Iterator<ImageCloud> itr = listOfCloud.iterator();
 		ImageCloud firstElement = itr.next();
 		firstElement.positionX -= speed/8;	
-		while(itr.hasNext()) {										//update all position of cloud 
+		while(itr.hasNext()) {
 			ImageCloud element = itr.next();
 			element.positionX -= speed/8;
 		}
 		if(firstElement.positionX < -cloud.getWidth()) {			//if the cloud is out of screen...
 			listOfCloud.remove(firstElement);						//...remove it
 			firstElement.positionX = GameWindow.SCREEN_WIDTH;
-			listOfCloud.add(firstElement);							//add new cloud
+			listOfCloud.add(firstElement);
 		}		
 	}
 

@@ -35,13 +35,13 @@ public class Land extends Ambientation {
 		firstSpriteOfLand = Resource.getResouceImage("res/gameEnvironment/land1.png");
 		secondSpriteOfLand = Resource.getResouceImage("res/gameEnvironment/land2.png");
 		thirdSpriteOfLand = Resource.getResouceImage("res/gameEnvironment/land3.png");
-		int numberOfLand = width / firstSpriteOfLand.getWidth() + 2; 		//calculate how many lands to insert-AAA-try [...]+ 2; is it better or not?!
-		listOfAllLand = new ArrayList<ImageLand>();						//create an array to insert of all image of lands
-		for(int i = 0; i < numberOfLand; i++) {							//for to insert random lands on array
-			ImageLand imageLand = new ImageLand();						//create variable to set image of land
+		int numberOfLand = width / firstSpriteOfLand.getWidth() + 2; 	//calculate how many lands to insert
+		listOfAllLand = new ArrayList<ImageLand>();
+		for(int i = 0; i < numberOfLand; i++) {							//insert random lands on array
+			ImageLand imageLand = new ImageLand();
 			imageLand.positionX = i * firstSpriteOfLand.getWidth();		//set an increase position of image of land
-			setLand(imageLand);											//choose a land from 3 type of it
-			listOfAllLand.add(imageLand);								//add image of lands into list of all land
+			setLand(imageLand);
+			listOfAllLand.add(imageLand);
 		}
 	}
 	
