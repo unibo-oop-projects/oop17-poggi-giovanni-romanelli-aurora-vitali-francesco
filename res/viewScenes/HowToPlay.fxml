@@ -8,9 +8,9 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<Pane fx:id="panel" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="175.0" prefWidth="575.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/10.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="viewSceneLoader.SceneLoader">
+<Pane fx:id="rootPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="175.0" prefWidth="575.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/10.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllerScene.SecondarySceneController">
    <children>
-      <Button fx:id="tutorialBack" layoutX="491.0" layoutY="117.0" mnemonicParsing="false" onAction="#reshowGameTutorial" prefHeight="51.0" prefWidth="78.0" style="-fx-background-color: white; -fx-background-image: none; -fx-border-width: 3; -fx-border-color: grey; -fx-border-radius: 40;" text="Back" textAlignment="JUSTIFY" textFill="#1e0101">
+      <Button fx:id="tutorialBack" layoutX="491.0" layoutY="117.0" mnemonicParsing="false" onAction="#pressBack" prefHeight="51.0" prefWidth="78.0" styleClass="BackBtn" stylesheets="@ButtonGraphicsCSS.css" text="Back" textAlignment="JUSTIFY" textFill="#1e0101">
          <effect>
             <Glow />
          </effect>
@@ -23,11 +23,6 @@
             <Font name="Gabriola" size="39.0" />
          </font>
       </Label>
-      <ImageView fitHeight="50.0" fitWidth="39.0" layoutX="101.0" layoutY="18.0" opacity="0.61" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../../gameMainCharacter/trex_dead.png" />
-         </image>
-      </ImageView>
       <ImageView fitHeight="37.0" fitWidth="78.0" layoutX="7.0" layoutY="136.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../gameEnvironment/land2.png" />
