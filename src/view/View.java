@@ -1,14 +1,13 @@
 package view;
 
 /**
- * @author Poggi Giovanni, Francesco Vitali
+ * @author POGGI GIOVANNI, FRANCESCO VITALI
  *
  */
 public interface View {
 	
 	/**
-	 * This method srat the game.
+	 * This method start the game.
 	 */
 	public void startGame();
-
 }
