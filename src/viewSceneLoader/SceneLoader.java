@@ -15,7 +15,7 @@ import javafx.stage.Stage;
 import view.GameWindow;
 
 /**
- * @author Poggi Giovanni
+ * @author POGGI GIOVANNI
  *
  */
 public class SceneLoader extends Application implements Initializable {

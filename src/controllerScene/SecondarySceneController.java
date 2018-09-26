@@ -13,13 +13,24 @@ import javafx.scene.layout.Pane;
 import viewSceneLoader.FXMLPath;
 
 /**
- * @author Poggi Giovanni
- *
+ * @author POGGI GIOVANNI
+ * 
+ * This class manage the secondary scene (High Score and How To Play) of the game.
  */
 public class SecondarySceneController implements Initializable{
 	
 	@FXML
 	private Pane rootPane;
+	
+	/**
+	 * This method open the scene Game when user press the button Back.
+	 * 
+	 * @param event
+	 * 				of the button.
+	 * 
+	 * @throws IOException
+	 * 					is the method fails to load scene.
+	 */
 	@FXML
 	private void pressBack(ActionEvent event) throws IOException {
 		this.rootPane.getChildren().clear();

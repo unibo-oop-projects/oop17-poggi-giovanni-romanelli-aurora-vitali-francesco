@@ -70,7 +70,7 @@ import view.GameWindow;
 import view.View;
 
 /**
- * @author Aurora Romanelli, Francesco Vitali, Giovanni Poggi
+ * @author Aurora Romanelli, Francesco Vitali
  *
  */
 public class Control extends JPanel implements Runnable, KeyListener, View {

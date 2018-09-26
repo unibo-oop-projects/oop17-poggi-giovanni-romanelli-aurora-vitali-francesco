@@ -1,10 +1,9 @@
 package viewSceneLoader;
 
 /**
- * This class create the string path to use to upload the scene of the game.
- * 
  * @author POGGI GIOVANNI
- *
+ * 
+ * This class create the string path to use to upload the scene of the game.
  */
 public enum FXMLPath {
 	
