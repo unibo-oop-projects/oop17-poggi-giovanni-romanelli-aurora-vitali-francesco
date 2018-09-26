@@ -13,7 +13,7 @@ import util.Animation;
 import util.Resource;
 
 /**
- * @author Francesco Vitali
+ * @author FRANCESCO VITALI
  *
  */
 public class Trex extends MainCharacter{

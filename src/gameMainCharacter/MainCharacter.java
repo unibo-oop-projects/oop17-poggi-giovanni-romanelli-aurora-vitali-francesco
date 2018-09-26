@@ -4,7 +4,7 @@ import java.awt.Graphics;
 import java.awt.Rectangle;
 
 /**
- * @author Francesco Vitali
+ * @author FRANCESCO VITALI
  *
  */
 public abstract class MainCharacter {

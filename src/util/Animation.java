@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * @author Poggi Giovanni
+ * @author POGGI GIOVANNI
  *
  * This class manage the animation of the main character and choose when use each frame.
  */

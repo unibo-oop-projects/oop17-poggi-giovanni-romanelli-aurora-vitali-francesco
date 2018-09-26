@@ -6,12 +6,10 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Random;
-
-import game.SpeedManager;
 import util.Resource;
 
 /**
- * @author Poggi Giovanni
+ * @author POGGI GIOVANNI
  *
  * This class create and manage all type of lands in the game.
  */
@@ -34,10 +32,10 @@ public class Land extends Ambientation {
 	 * 				the width of the game.
 	 */
 	public Land(int width) {
-		firstSpriteOfLand = Resource.getResouceImage("res/gameEnvironment/land1.png");	//load first type of land
-		secondSpriteOfLand = Resource.getResouceImage("res/gameEnvironment/land2.png");	//load second type of land
-		thirdSpriteOfLand = Resource.getResouceImage("res/gameEnvironment/land3.png");	//load third type of land
-		int numberOfLand = width / firstSpriteOfLand.getWidth(); 		//calculate how many lands to insert-AAA-try [...]+ 2; is it better or not?!
+		firstSpriteOfLand = Resource.getResouceImage("res/gameEnvironment/land1.png");
+		secondSpriteOfLand = Resource.getResouceImage("res/gameEnvironment/land2.png");
+		thirdSpriteOfLand = Resource.getResouceImage("res/gameEnvironment/land3.png");
+		int numberOfLand = width / firstSpriteOfLand.getWidth() + 2; 		//calculate how many lands to insert-AAA-try [...]+ 2; is it better or not?!
 		listOfAllLand = new ArrayList<ImageLand>();						//create an array to insert of all image of lands
 		for(int i = 0; i < numberOfLand; i++) {							//for to insert random lands on array
 			ImageLand imageLand = new ImageLand();						//create variable to set image of land
@@ -50,7 +48,7 @@ public class Land extends Ambientation {
 	/**
 	 * This method choose randomly what type of land will be insert in the game.
 	 * 
-	 * @return number of the type of land to use
+	 * @return number of the type of land to use.
 	 */
 	private int getTypeOfLand() {
 		Random rand = new Random();			
@@ -87,7 +85,7 @@ public class Land extends Ambientation {
 	}
 
 	/**
-	 * @author Poggi Giovanni
+	 * @author POGGI GIOVANNI
 	 * 
 	 * This class describe how is made the object of imageland in the game.
 	 */
@@ -98,27 +96,27 @@ public class Land extends Ambientation {
 
 	@Override
 	public void update(double speed) {
-		Iterator<ImageLand> itr = listOfAllLand.iterator();							//create an iterator of all lands
-		ImageLand firstElement = itr.next();                                         //first land to print
-		firstElement.positionX -= speed;						//move the pos of land
-		float previousPosX = firstElement.positionX;								//save previous pos
+		Iterator<ImageLand> itr = listOfAllLand.iterator();
+		ImageLand firstElement = itr.next();
+		firstElement.positionX -= speed;											//move the position of land
+		float previousPosX = firstElement.positionX;								//save previous position
 		while(itr.hasNext()) {														//set all new position of land
 			ImageLand anotherLand = itr.next();
-			anotherLand.positionX = previousPosX + firstSpriteOfLand.getWidth();	//move position of a land
-			previousPosX = anotherLand.positionX;									//save old pos
+			anotherLand.positionX = previousPosX + firstSpriteOfLand.getWidth();
+			previousPosX = anotherLand.positionX;									//save old position
 		}
 		if(firstElement.positionX < -firstSpriteOfLand.getWidth()) {				//when land is out of screen...
 			listOfAllLand.remove(firstElement);										//...delete it
-			firstElement.positionX = previousPosX + firstSpriteOfLand.getWidth();	//update pos
-			setLand(firstElement);													//add another land
-			listOfAllLand.add(firstElement);										//add land to list of all land
+			firstElement.positionX = previousPosX + firstSpriteOfLand.getWidth();	//update position
+			setLand(firstElement);
+			listOfAllLand.add(firstElement);
 		}
 	}
 	
 	@Override
 	public void drawEnvironment(Graphics env) {
-		for(ImageLand imgLand : listOfAllLand) {										//take all image of land...
-			env.drawImage(imgLand.image, (int) imgLand.positionX, POSY_OF_LAND, null);	//...and print it
+		for(ImageLand imgLand : listOfAllLand) {										
+			env.drawImage(imgLand.image, (int) imgLand.positionX, POSY_OF_LAND, null);	
 		}
 	}
 }

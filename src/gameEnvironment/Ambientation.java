@@ -3,7 +3,7 @@ package gameEnvironment;
 import java.awt.Graphics;
 
 /**
- * @author Poggi Giovanni
+ * @author POGGI GIOVANNI
  *
  * This class is abstract because, if we want to add some different objects in the sky of the game, we can use 
  * this class to implements some general methods.
@@ -11,14 +11,16 @@ import java.awt.Graphics;
 public abstract class Ambientation {
 	/**
 	 * This class refresh and update all elements of the game in the "Sky".
+	 * 
 	 * @param speed 
+	 * 				of the game.
 	 */
 	public abstract void update(double speed);
 	/**
 	 * This method draw the environment of the game.
 	 * 
 	 * @param env 
-	 * 			Is the environment of all element of the game.
+	 * 			is the environment of all element of the game.
 	 */
 	public abstract void drawEnvironment(Graphics env);
 }
