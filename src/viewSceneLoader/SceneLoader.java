@@ -12,6 +12,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
+import util.Difficulty;
 import view.GameWindow;
 
 /**
@@ -38,7 +39,30 @@ public class SceneLoader extends Application implements Initializable {
     	Stage stage = (Stage) start.getScene().getWindow();
     	stage.close();
     }
+    
+    /**
+     * da attaccare come listener ai bottoni della difficoltà
+     */
+    @FXML
+    private void startFixedGame(Difficulty diff){
+    	
+    	(new GameWindow()).startFixedGame(diff);
+    	Stage stage = (Stage) start.getScene().getWindow();
+    	stage.close();
+    }
 
+    /**
+     * prova eventuale, da farne altri due per i casi
+     * 
+     */
+    @FXML
+    private void startEasyGame(){
+    	
+    	(new GameWindow()).startFixedGame(Difficulty.EASY);
+    	Stage stage = (Stage) start.getScene().getWindow();
+    	stage.close();
+    }
+    
     @FXML
     private Button start, howtoplay, highscore;
     /**

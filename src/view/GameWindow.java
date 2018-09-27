@@ -2,6 +2,8 @@ package view;
 
 import javax.swing.JFrame;
 import controller.Control;
+import game.Run;
+import util.Difficulty;
 
 /**
  * @author POGGI GIOVANNI, FRANCESCO VITALI
@@ -20,7 +22,6 @@ public class GameWindow extends JFrame implements View {
 	 */
 	public static final int SCREEN_WIDTH = 575;
 	private Control gameScreen;
-	
 	/**
  	 * Create and manage the window of the game.
 	 */
@@ -30,13 +31,26 @@ public class GameWindow extends JFrame implements View {
 		setLocation(400, 200);
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setResizable(false);
-		gameScreen = new Control();
-		addKeyListener(gameScreen);
-		add(gameScreen);
+		
 	}
 	
 	@Override
 	public void startGame() {
+		gameScreen = new Control();
+		addKeyListener(gameScreen);
+		add(gameScreen);
+		setVisible(true);
+		gameScreen.startGame();
+	}
+	
+	/**
+	 * @param diff
+	 */
+	@Override
+	public void startFixedGame(Difficulty diff) {
+		gameScreen = new Control(diff);
+		addKeyListener(gameScreen);
+		add(gameScreen);
 		setVisible(true);
 		gameScreen.startGame();
 	}
