@@ -8,7 +8,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<Pane fx:id="rootPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="175.0" prefWidth="575.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllerScene.SecondarySceneController">
+<Pane fx:id="rootPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="175.0" prefWidth="575.0" style="-fx-background-color: white; -fx-border-color: grey; -fx-border-width: 5;" xmlns="http://javafx.com/javafx/" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllerScene.SecondarySceneController">
    <children>
       <Button fx:id="tutorialBack" layoutX="491.0" layoutY="117.0" mnemonicParsing="false" onAction="#pressBack" prefHeight="51.0" prefWidth="78.0" styleClass="BackBtn" stylesheets="@../viewStyle/ButtonGraphicsCSS.css" text="Back" textAlignment="JUSTIFY" textFill="#1e0101">
          <effect>
@@ -18,7 +18,7 @@
             <Font name="Gabriola" size="23.0" />
          </font>
       </Button>
-      <Label layoutX="210.0" prefHeight="50.0" prefWidth="155.0" style="-fx-background-color: white;" text="How To Play">
+      <Label layoutX="210.0" layoutY="5.0" prefHeight="50.0" prefWidth="155.0" style="-fx-background-color: white;" text="How To Play">
          <font>
             <Font name="Gabriola" size="39.0" />
          </font>
