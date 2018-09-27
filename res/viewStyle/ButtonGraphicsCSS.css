@@ -15,3 +15,18 @@
 	-fx-border-color: grey;
 	-fx-border-radius:40;
 }
+.CloseBtn{
+	-fx-background-color:white;
+	-fx-background-image: none;
+	-fx-border-width: 3;
+	-fx-border-color: grey;
+	
+}
+
+.CloseBtn:hover{
+	-fx-background-color:grey;
+	-fx-background-image: none;
+	-fx-border-width: 3;
+	-fx-border-color: grey;
+	-fx-text-fill: white;
+}

@@ -26,6 +26,9 @@ public class GameController implements Initializable {
 	 */
 	@FXML
 	private Pane rootPane;
+	
+	private double xOffset;
+	private double yOffset;
 
 	/**
 	 * This method open the scene High Score when user press the button High Score.
@@ -69,7 +72,25 @@ public class GameController implements Initializable {
 		Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.HOWTOPLAY.getPath()));
 		this.rootPane.getChildren().add(root);
 	}
+	/*
+	 * (non-Javadoc)
+	 * @see javafx.fxml.Initializable#initialize(java.net.URL, java.util.ResourceBundle)
+	 */
+	@FXML
+	private void pressCloseBtn(ActionEvent event) {
+		System.exit(0);
+	}
 	
 	@Override
-	public void initialize(URL arg0, ResourceBundle arg1) {}
+	public void initialize(URL arg0, ResourceBundle arg1) {
+		this.rootPane.setOnMousePressed(event->{
+			this.xOffset = this.rootPane.getScene().getWindow().getX() - event.getScreenX();
+			this.yOffset = this.rootPane.getScene().getWindow().getY() - event.getScreenY();
+		});
+		
+		this.rootPane.setOnMouseDragged(event->{
+			this.rootPane.getScene().getWindow().setX(event.getScreenX()+this.xOffset);
+			this.rootPane.getScene().getWindow().setY(event.getScreenY()+this.yOffset);
+		});
+	}
 }
