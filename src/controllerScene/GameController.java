@@ -22,13 +22,15 @@ import viewSceneLoader.FXMLPath;
 public class GameController implements Initializable {
 	
 	/**
+	 * Fields to allow user to move window of the game.
+	 */
+	private double xOffset;
+	private double yOffset;
+	/**
 	 * Field of the scene's Panel.
 	 */
 	@FXML
 	private Pane rootPane;
-	
-	private double xOffset;
-	private double yOffset;
 
 	/**
 	 * This method open the scene High Score when user press the button High Score.
@@ -36,7 +38,7 @@ public class GameController implements Initializable {
 	 * @param event
 	 * 				of the button.
 	 * @throws IOException
-	 * 					is the method fails to load scene.
+	 * 					if the method fails to load scene.
 	 */
 	@FXML
 	private void pressHighScore(ActionEvent event) throws IOException {
@@ -72,9 +74,12 @@ public class GameController implements Initializable {
 		Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.HOWTOPLAY.getPath()));
 		this.rootPane.getChildren().add(root);
 	}
-	/*
-	 * (non-Javadoc)
-	 * @see javafx.fxml.Initializable#initialize(java.net.URL, java.util.ResourceBundle)
+	
+	/**
+	 * This method close the game if user press exit.
+	 * 
+	 * @param event
+	 * 				of the button.
 	 */
 	@FXML
 	private void pressCloseBtn(ActionEvent event) {
@@ -87,7 +92,6 @@ public class GameController implements Initializable {
 			this.xOffset = this.rootPane.getScene().getWindow().getX() - event.getScreenX();
 			this.yOffset = this.rootPane.getScene().getWindow().getY() - event.getScreenY();
 		});
-		
 		this.rootPane.setOnMouseDragged(event->{
 			this.rootPane.getScene().getWindow().setX(event.getScreenX()+this.xOffset);
 			this.rootPane.getScene().getWindow().setY(event.getScreenY()+this.yOffset);
