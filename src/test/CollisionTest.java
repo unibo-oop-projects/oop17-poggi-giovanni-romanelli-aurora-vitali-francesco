@@ -3,7 +3,7 @@ package test;
 import org.junit.Assert;
 
 /**
- * @author POGGI GIOVANNI, VITALI FRANCESCO
+ * @author VITALI FRANCESCO
  *
  */
 public class CollisionTest {

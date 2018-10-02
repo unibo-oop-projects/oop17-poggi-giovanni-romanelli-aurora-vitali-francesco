@@ -3,15 +3,12 @@ package controllerScene;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
-
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
-import javafx.scene.control.Button;
 import javafx.scene.layout.Pane;
-import view.GameWindow;
 import viewSceneLoader.FXMLPath;
 
 /**
@@ -52,12 +49,14 @@ public class GameController implements Initializable {
 	 * 
 	 * @param event
 	 * 				of the button.
+	 * @throws IOException 
+	 * 				if the method fails to load scene.
 	 */
 	@FXML
-	private void pressStartGame(ActionEvent event) {
-		new GameWindow().startGame();
-		Button btn = (Button)event.getSource();
-		btn.getScene().getWindow().hide();
+	private void pressStartGame(ActionEvent event) throws IOException {
+		this.rootPane.getChildren().clear();
+		Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.MODE.getPath()));
+		this.rootPane.getChildren().add(root);
 	}
 	
 	/**
@@ -66,7 +65,7 @@ public class GameController implements Initializable {
 	 * @param event
 	 * 				of the button.
 	 * @throws IOException
-	 * 					is the method fails to load scene.
+	 * 					if the method fails to load scene.
 	 */
 	@FXML
 	private void pressHowToPlay(ActionEvent event) throws IOException {
@@ -100,5 +99,5 @@ public class GameController implements Initializable {
 	
 	
 	//TODO aggiungere metodo che richiama new GameWindow().startFixedGame(Difficulty diff); per gioco con modalità fissa
-	
+	//Giovanni Said--> Non va qui, va nel commento che ho messo in modecontroller.java
 }

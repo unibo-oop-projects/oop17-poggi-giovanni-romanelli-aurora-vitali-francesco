@@ -10,7 +10,7 @@ public enum FXMLPath {
 	/**
 	 * String to manage the three panel of the game.
 	 */
-	GAME("Game"),HIGHSCORE("HighScore"),HOWTOPLAY("HowToPlay");
+	GAME("Game"),HIGHSCORE("HighScore"),HOWTOPLAY("HowToPlay"),MODE("ChooseMode");
 	
 	private final String name;
 	private final String path = "/viewScenes/";
