@@ -35,6 +35,7 @@ public class Control extends JPanel implements Controller, KeyListener{
 	private MainCharacter mainCharacter;
 	private EnemiesManager enemiesManager;
 	private SpeedManager speed;
+	private ScoreManager score;
 	private Sky clouds;
 	private Thread thread;
 	private boolean isKeyPressed;
@@ -50,6 +51,7 @@ public class Control extends JPanel implements Controller, KeyListener{
 		mainCharacter = new Trex();
 		land = new Land(GameWindow.SCREEN_WIDTH);
 		speed = new ProgressiveSpeed();
+		score = new ScoreManager(speed);
 		replayButtonImage = Resource.getResouceImage("res/viewImages/replay_button.png");
 		gameOverButtonImage = Resource.getResouceImage("res/viewImages/gameover_text.png");
 		enemiesManager = new EnemiesManager(mainCharacter, speed);
@@ -63,6 +65,7 @@ public class Control extends JPanel implements Controller, KeyListener{
 		mainCharacter = new Trex();
 		land = new Land(GameWindow.SCREEN_WIDTH);
 		speed = new FixedSpeed(diff);
+		score = new ScoreManager(speed);
 		replayButtonImage = Resource.getResouceImage("res/viewImages/replay_button.png");
 		gameOverButtonImage = Resource.getResouceImage("res/viewImages/gameover_text.png");
 		enemiesManager = new EnemiesManager(mainCharacter, speed);
@@ -84,6 +87,8 @@ public class Control extends JPanel implements Controller, KeyListener{
 			enemiesManager.update();
 			speed.updateSpeed();
 			if (enemiesManager.isCollision()) {
+				
+				
 				gameState = GAME_OVER_STATE;
 				mainCharacter.dead(true);
 			}
@@ -101,12 +106,12 @@ public class Control extends JPanel implements Controller, KeyListener{
 		case GAME_PLAYING_STATE:
 			drawAll(g);
 			g.setColor(Color.BLACK);
-			g.drawString("Hi " + speed.getScore(), 500, 20); 
+			g.drawString("Hi " + score.getScore(), 500, 20); 
 			break;
 		case GAME_OVER_STATE:
 			drawAll(g);
 			g.setColor(Color.BLUE);
-			g.drawString("Hi " + speed.getFinalScore(), 500, 20); 
+			g.drawString("Hi " + score.getFinalScore(), 500, 20); 
 			g.drawImage(gameOverButtonImage, 180, 30, null);
 			g.drawImage(replayButtonImage, 263, 50, null);
 			break;
@@ -167,6 +172,7 @@ public class Control extends JPanel implements Controller, KeyListener{
 	
 	@Override
 	public void gameOver() {
+		run.stopGame(); 
 		  //TODO
 		  
 	    }
@@ -179,6 +185,7 @@ public class Control extends JPanel implements Controller, KeyListener{
 		mainCharacter.dead(false);
 		mainCharacter.reset();
 		speed.reset();
+		score.reset();
 	}
 
 }

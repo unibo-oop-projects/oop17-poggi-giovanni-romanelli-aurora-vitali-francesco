@@ -31,7 +31,7 @@ public class GameController implements Initializable {
 	 */
 	@FXML
 	private Pane rootPane;
-
+	
 	/**
 	 * This method open the scene High Score when user press the button High Score.
 	 * 

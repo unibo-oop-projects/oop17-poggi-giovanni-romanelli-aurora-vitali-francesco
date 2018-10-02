@@ -1,6 +1,8 @@
 package controllerScene;
 
 import java.io.IOException;
+
+import game.SpeedManager;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -20,6 +22,7 @@ public class LoginController {
 	private TextField login;
 	@FXML
 	private Button save;
+	public  String user; 
 	
 	/**
 	 * This method save the name of the user to complete the high score.
@@ -32,6 +35,13 @@ public class LoginController {
 	 */
 	@FXML
 	private void saveNameOfUser(ActionEvent event) throws IOException {
-		String name = login.getText().toString();
+		user = login.getText().toString();
 	}
+
+	public String getUser() {
+		
+		return user;
+	}
+	
+	
 }

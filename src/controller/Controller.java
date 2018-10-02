@@ -3,7 +3,7 @@ package controller;
 /**
  * Link the model part of code to view one.
  * 
- * @author Romanelli Aurora
+ * @author ROMANELLI AURORA
  *
  */
 public interface Controller {

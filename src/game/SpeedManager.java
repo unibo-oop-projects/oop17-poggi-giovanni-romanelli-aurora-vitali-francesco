@@ -14,46 +14,13 @@ public abstract class SpeedManager implements Speed {
 
     public static final double START_SPEED =  4;
     
-
-    protected Integer score;
     protected double speed;
-   
-    protected int steps;
-    protected Boolean mode;//?
-
-    
-
-   
-
+    protected Boolean mode;
 
     public SpeedManager() {
-		
-		this.score = 0;
-		this.steps = 0;
+
 	}
 
-	/**
-     * @return
-     */
-    public Integer getScore() {//fare private e void
-    	if(steps >=32/(int)speed) {
-    		score++;
-        	steps=0;
-        }
-        else {
-        	steps++;
-        	}
-    	
-        return score;
-    }
-    
-    /**
-     * @return
-     */
-    public Integer getFinalScore() {
-    	return score;
-    }
-    
 
     /**
      * @return
@@ -66,7 +33,7 @@ public abstract class SpeedManager implements Speed {
     
     @Override
     public void reset() {
-    	this.score =0;
+    	
     };
 
     @Override
