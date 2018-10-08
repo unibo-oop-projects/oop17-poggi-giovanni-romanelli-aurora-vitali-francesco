@@ -40,18 +40,4 @@ public class SceneLoader extends Application {
         primaryStage.setScene(new Scene (root));
         primaryStage.show();
     }
-    
-    /**
-     * @throws IOException 
-     * 					if the method fails to save the field.
-     */
-    @FXML
-    public void showLogin() throws IOException {
-    	Parent root;
-    	FXMLLoader loader = new FXMLLoader();
-        loader.setLocation((getClass().getResource(FXMLPath.LOGIN.getPath())));
-        root = loader.load();
-        primaryStage.setScene(new Scene (root));
-        primaryStage.show();
-    }
 }

@@ -64,12 +64,12 @@ public class GameWindow extends JFrame implements View {
 	
 	public void gameOver() {
 		//this.rootPane.getChildren().clear();
-		try {
-			Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.LOGIN.getPath()));
-		} catch (IOException e) {
+		//try {
+			//Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.LOGIN.getPath()));
+		//} catch (IOException e) {
 			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+			//e.printStackTrace();
+		//}
 		//this.rootPane.getChildren().add(root);
 	}
 }
