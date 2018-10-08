@@ -5,31 +5,18 @@ import java.awt.Graphics;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.image.BufferedImage;
-import java.io.*;
-import java.sql.Array;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.util.Map;
-
 import javax.swing.JPanel;
 
-import controllerScene.LoginController;
 import game.*;
 import gameEnvironment.Sky;
 import gameEnemiesManager.EnemiesManager;
 import gameEnvironment.Land;
 import gameMainCharacter.MainCharacter;
 import gameMainCharacter.Trex;
-import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.control.Button;
 import util.Difficulty;
 import util.Resource;
 import view.GameWindow;
 import view.LoginWindow;
-import viewSceneLoader.FXMLPath;
-import viewSceneLoader.SceneLoader;
 
 
 /**

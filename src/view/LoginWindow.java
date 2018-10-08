@@ -3,20 +3,11 @@ package view;
 import java.io.IOException;
 
 import javax.swing.JFrame;
-import javax.swing.JTextArea;
-
-import com.sun.glass.events.WindowEvent;
-
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-
 import javax.swing.*;
 import controller.Control;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import util.Difficulty;
-import viewSceneLoader.FXMLPath;
 
 public class LoginWindow extends JFrame {
 	
@@ -49,12 +40,12 @@ public class LoginWindow extends JFrame {
 				System.exit(0);
 			}
 		});
-		setSize(SCREEN_WIDTH, 125);
-		setLocation(400, 200);
+		setSize(SCREEN_WIDTH, 68);
+		setLocation(450, 250);
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setResizable(false);
 		setVisible(true);
-		setLayout(new FlowLayout(FlowLayout.LEFT));
+		setLayout(new FlowLayout(FlowLayout.CENTER));
 		add(todo);
 		add(name);
 		add(button);
@@ -68,6 +59,4 @@ public class LoginWindow extends JFrame {
 		setVisible(true);
 		gameScreen.startGame();
 	}
-	
-	
 }
