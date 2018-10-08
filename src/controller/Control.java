@@ -20,7 +20,7 @@ import view.LoginWindow;
 
 
 /**
- * @author Aurora Romanelli, Francesco Vitali
+ * @author FRANCESCO VITALI, AURORA ROMANELLI
  *
  */
 public class Control extends JPanel implements Controller, KeyListener{
@@ -29,18 +29,16 @@ public class Control extends JPanel implements Controller, KeyListener{
 	 * 
 	 */
 	private static final long serialVersionUID = 1L;
-	private static final int START_GAME_STATE = 0;
-	private static final int GAME_PLAYING_STATE = 1;
-	private static final int GAME_OVER_STATE = 2;
+	private static final int GAME_PLAYING_STATE = 0;
+	private static final int GAME_OVER_STATE = 1;
 	private Land land;
 	private MainCharacter mainCharacter;
 	private EnemiesManager enemiesManager;
 	private SpeedManager speed;
 	private ScoreManager score;
 	private Sky clouds;
-	private Thread thread;
 	private boolean isKeyPressed;
-	private int gameState = START_GAME_STATE;
+	private int gameState = GAME_PLAYING_STATE;
 	private BufferedImage replayButtonImage;
 	private BufferedImage gameOverButtonImage;
 	private Run run = new Run(this);
@@ -103,11 +101,8 @@ public class Control extends JPanel implements Controller, KeyListener{
 		g.fillRect(0, 0, getWidth(), getHeight());
 
 		switch (gameState) {
-		case START_GAME_STATE:
-			
-			drawAll(g);
-			break;
 		case GAME_PLAYING_STATE:
+		    
 			drawAll(g);
 			g.setColor(Color.BLACK);
 			g.drawString("Hi " + score.getScore(), 500, 20); 
@@ -165,11 +160,6 @@ public class Control extends JPanel implements Controller, KeyListener{
 		if (!isKeyPressed) {
 			isKeyPressed = true;
 			switch (gameState) {
-			case START_GAME_STATE:
-				if (e.getKeyCode() == KeyEvent.VK_SPACE) {
-					gameState = GAME_PLAYING_STATE;
-				}
-				break;
 			case GAME_PLAYING_STATE:
 				if (e.getKeyCode() == KeyEvent.VK_SPACE) {
 					mainCharacter.jump();
@@ -183,7 +173,6 @@ public class Control extends JPanel implements Controller, KeyListener{
 					resetGame();
 				}
 				break;
-
 			}
 		}
 	}

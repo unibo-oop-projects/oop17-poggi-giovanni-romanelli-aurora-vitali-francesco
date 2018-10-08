@@ -12,7 +12,7 @@ public abstract class SpeedManager implements Speed {
      *  normale e uno con il parametro della difficolt� per inserire semplice/interm/diff
      */
 
-    public static final double START_SPEED =  4;
+    public static final double START_SPEED =  2;
     
     protected double speed;
     protected Boolean mode;
