@@ -13,18 +13,23 @@ import java.util.Map;
 
 import javax.swing.JPanel;
 
+import controllerScene.LoginController;
 import game.*;
 import gameEnvironment.Sky;
 import gameEnemiesManager.EnemiesManager;
 import gameEnvironment.Land;
 import gameMainCharacter.MainCharacter;
 import gameMainCharacter.Trex;
+import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.control.Button;
 import util.Difficulty;
 import util.Resource;
 import view.GameWindow;
+import view.LoginWindow;
 import viewSceneLoader.FXMLPath;
+import viewSceneLoader.SceneLoader;
 
 
 /**
@@ -52,6 +57,7 @@ public class Control extends JPanel implements Controller, KeyListener{
 	private BufferedImage replayButtonImage;
 	private BufferedImage gameOverButtonImage;
 	private Run run = new Run(this);
+	
 
 	/**
 	 * 
@@ -129,8 +135,9 @@ public class Control extends JPanel implements Controller, KeyListener{
 	
 			this.gameOver();
 			
+			new LoginWindow(this);
 			//TODO aprire finestra di login e collegarci le linee sottostanti
-			BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+			/*BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
 	        System.out.print("Enter String\n");
 	        String s="anonimo";
 			try {
@@ -139,13 +146,19 @@ public class Control extends JPanel implements Controller, KeyListener{
 				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
-			score.addScore(s);
+			*/
+			//score.addScore(s);
 			
 			//stampa per debug, da mettere nella schermata high score
-			score.stampa();
+			//score.stampa();
 			
 			break;
 		}
+	}
+	
+	public void addToRanking(String name) {
+		score.addScore(name);
+		score.stampa();
 	}
 	
 	private void drawAll(Graphics g) {

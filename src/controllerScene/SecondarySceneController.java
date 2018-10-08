@@ -3,12 +3,13 @@ package controllerScene;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
-
+import game.HighScoreManager;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
+import javafx.scene.control.TextArea;
 import javafx.scene.layout.Pane;
 import viewSceneLoader.FXMLPath;
 
@@ -18,9 +19,14 @@ import viewSceneLoader.FXMLPath;
  * This class manage the secondary scene (High Score and How To Play) of the game.
  */
 public class SecondarySceneController implements Initializable{
-	
+
 	@FXML
 	private Pane rootPane;
+	@FXML
+	private TextArea tablescore; 
+	
+	private HighScoreManager manager = new HighScoreManager();
+	private String score = "";
 	
 	/**
 	 * This method open the scene Game when user press the button Back.
@@ -31,6 +37,7 @@ public class SecondarySceneController implements Initializable{
 	 * @throws IOException
 	 * 					is the method fails to load scene.
 	 */
+	
 	@FXML
 	private void pressBack(ActionEvent event) throws IOException {
 		this.rootPane.getChildren().clear();
@@ -39,5 +46,8 @@ public class SecondarySceneController implements Initializable{
 	}
 
 	@Override
-	public void initialize(URL arg0, ResourceBundle arg1) {}
+	public void initialize(URL arg0, ResourceBundle arg1) {
+		score = manager.getHighscoreString();
+		tablescore.setText(score);
+	}
 }

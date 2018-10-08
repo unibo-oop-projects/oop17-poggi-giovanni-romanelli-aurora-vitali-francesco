@@ -7,10 +7,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-import util.Difficulty;
-import view.GameWindow;
 import javafx.stage.StageStyle;
-
 
 /**
  * @author POGGI GIOVANNI
@@ -30,46 +27,6 @@ public class SceneLoader extends Application {
         this.primaryStage.initStyle(StageStyle.TRANSPARENT);
         showGame();
     }
-  
-    /**
-     * This method open the scene Game when user start the application.
-     * 
-
-     */
-    /*
-    @FXML
-    private void startGame(){
-    	
-    	(new GameWindow()).startGame();
-    	Stage stage = (Stage) start.getScene().getWindow();
-    	stage.close();
-    }
-    
-    *//**
-     * da attaccare come listener ai bottoni della difficoltà
-     *//*
-    @FXML
-    private void startFixedGame(Difficulty diff){
-    	
-    	(new GameWindow()).startFixedGame(diff);
-    	Stage stage = (Stage) start.getScene().getWindow();
-    	stage.close();
-    }
-
-    *//**
-     * prova eventuale, da farne altri due per i casi
-     * 
-     *//*
-    @FXML
-    private void startEasyGame(){
-    	
-    	(new GameWindow()).startFixedGame(Difficulty.EASY);
-    	Stage stage = (Stage) start.getScene().getWindow();
-    	stage.close();
-    }
-    
-    @FXML
-    private Button start, howtoplay, highscore;*/
     /**
      * @throws IOException 
      * 					if the method fails to save the field.
@@ -79,6 +36,20 @@ public class SceneLoader extends Application {
     	Parent root;
     	FXMLLoader loader = new FXMLLoader();
         loader.setLocation((getClass().getResource(FXMLPath.GAME.getPath())));
+        root = loader.load();
+        primaryStage.setScene(new Scene (root));
+        primaryStage.show();
+    }
+    
+    /**
+     * @throws IOException 
+     * 					if the method fails to save the field.
+     */
+    @FXML
+    public void showLogin() throws IOException {
+    	Parent root;
+    	FXMLLoader loader = new FXMLLoader();
+        loader.setLocation((getClass().getResource(FXMLPath.LOGIN.getPath())));
         root = loader.load();
         primaryStage.setScene(new Scene (root));
         primaryStage.show();

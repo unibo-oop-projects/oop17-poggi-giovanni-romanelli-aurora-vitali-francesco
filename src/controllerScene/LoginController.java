@@ -39,7 +39,6 @@ public class LoginController {
 	}
 
 	public String getUser() {
-		
 		return user;
 	}
 	
