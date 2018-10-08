@@ -7,6 +7,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.layout.Pane;
+import util.Difficulty;
 import view.GameWindow;
 import viewSceneLoader.FXMLPath;
 
@@ -45,12 +46,14 @@ public class ModeController {
 	 * 
 	 * @param event
 	 * 				of the button.
+	 * @throws IOException 
 	 */
 	@FXML
 	private void pressClassic(ActionEvent event) {
-		new GameWindow().startGame();
+		
 		Button btn = (Button)event.getSource();
 		btn.getScene().getWindow().hide();
+		new GameWindow().startGame();
 	}
 	
 	/**
@@ -63,7 +66,10 @@ public class ModeController {
 	 */
 	@FXML
 	private void pressEasy(ActionEvent event) throws IOException {
-		//INSERT CODE
+		new GameWindow().startFixedGame(Difficulty.EASY);
+		Button btn = (Button)event.getSource();
+		btn.getScene().getWindow().hide();
+		
 	}
 	
 	/**
@@ -76,7 +82,10 @@ public class ModeController {
 	 */
 	@FXML
 	private void pressMedium(ActionEvent event) throws IOException {
-		//INSERT CODE
+		new GameWindow().startFixedGame(Difficulty.MEDIUM);
+		Button btn = (Button)event.getSource();
+		btn.getScene().getWindow().hide();
+		
 	}
 	
 	/**
@@ -89,6 +98,9 @@ public class ModeController {
 	 */
 	@FXML
 	private void pressHard(ActionEvent event) throws IOException {
-		//INSERT CODE
+		new GameWindow().startFixedGame(Difficulty.HARD);
+		Button btn = (Button)event.getSource();
+		btn.getScene().getWindow().hide();
+		
 	}
 }

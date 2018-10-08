@@ -98,6 +98,4 @@ public class GameController implements Initializable {
 	}
 	
 	
-	//TODO aggiungere metodo che richiama new GameWindow().startFixedGame(Difficulty diff); per gioco con modalità fissa
-	//Giovanni Said--> Non va qui, va nel commento che ho messo in modecontroller.java
-}
+	}

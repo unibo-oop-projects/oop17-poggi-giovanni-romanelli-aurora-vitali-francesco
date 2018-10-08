@@ -2,7 +2,10 @@ package game;
 
 import static org.junit.jupiter.api.DynamicTest.stream;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
 import java.util.function.Supplier;
 import java.util.stream.*;
 
@@ -13,23 +16,18 @@ public class ScoreManager implements Score {
     private Integer score;
     private int steps;
     private SpeedManager speed;
-    private List<Pair<String,Integer>> list = new ArrayList<>();
-    private List<Integer> tentativo;
-
+    HighScoreManager hm = new HighScoreManager();
+    
     public ScoreManager (SpeedManager speed) {
     	this.score = 0;
 		this.steps = 0;
     	this.speed = speed;
-    	list.add(new Pair<>("pippo",5));
-    	list.add(new Pair<>("giulio",24));
-    	list.add(new Pair<>("rorra",2));
-    	list.add(new Pair<>("nonno",36));
-    	list.add(new Pair<>("ghini",6));
-    	this.stampa();
+    	//this.addScore();
+    	//this.stampa();
     	
     	
     }
-	@Override
+	//@Override
 	/**
      * @return
      */
@@ -37,31 +35,51 @@ public class ScoreManager implements Score {
     	return score;
     }
 
-	@Override
-	public List<Pair<String, Integer>> getHighScore() {
-		return list;
-	}
 	
+	/*list.sort(new Comparator<Pair<String, Integer>>() {
+        @Override
+        public int compare(Pair<String, Integer> o1, Pair<String, Integer> o2) {
+            if (o1.getValue() > o2.getValue()) {
+                return -1;
+            } else if (o1.getValue().equals(o2.getValue())) {
+                return 0; // You can change this to make it then look at the
+                          //words alphabetical order
+            } else {
+                return 1;
+            } 
+        }
+    });
+	*/
+	
+	/*Collections.sort(list, new Comparator<Pair<String, Integer>>() {
+	    @Override
+	    public int compare(final Pair<String, Integer> o1, final Pair<String, Integer> o2) {
+	        // TODO: implement your logic here
+	    }
+	});
+	*/
 	public void stampa() {
-		System.out.println(list);
-		tentativo =this.list.stream().map(e->e.getValue()).collect(Collectors.toList());
-		System.out.println(list);
-		System.out.println(tentativo);
-		Collections.sort(tentativo, Comparator.naturalOrder());
-		System.out.println(list);
-		System.out.println(tentativo);
+		System.out.print(hm.getHighscoreString());
+		//System.out.print(hm.getScores().toString()+"\n");
+		
 	}
 	
 	public void addScore(String name) {
 		
-		this.list.add(new Pair<String, Integer>(name,score));
+        /*hm.addScore("Bart",240);
+        hm.addScore("Marge",300);
+        hm.addScore("Maggie",220);
+        hm.addScore("Homer",100);*/
+        hm.addScore(name,this.score);
+
+        
 	}
 
 	
 	/**
      * @return
      */
-	@Override
+	//@Override
     public Integer getScore() {//fare private e void
     	if(steps >=32/(int)speed.getSpeed()) {
     		score++;

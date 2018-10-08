@@ -1,9 +1,15 @@
 package view;
 
+import java.io.IOException;
+
 import javax.swing.JFrame;
 import controller.Control;
+import controllerScene.ModeController;
 import game.Run;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import util.Difficulty;
+import viewSceneLoader.FXMLPath;
 
 /**
  * @author POGGI GIOVANNI, FRANCESCO VITALI
@@ -24,8 +30,9 @@ public class GameWindow extends JFrame implements View {
 	private Control gameScreen;
 	/**
  	 * Create and manage the window of the game.
+	 * @throws IOException 
 	 */
-	public GameWindow() {
+	public GameWindow(){
 		super("Dino Runner Game");
 		setSize(SCREEN_WIDTH, 175);
 		setLocation(400, 200);
@@ -53,5 +60,16 @@ public class GameWindow extends JFrame implements View {
 		add(gameScreen);
 		setVisible(true);
 		gameScreen.startGame();
+	}
+	
+	public void gameOver() {
+		//this.rootPane.getChildren().clear();
+		try {
+			Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.LOGIN.getPath()));
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		//this.rootPane.getChildren().add(root);
 	}
 }

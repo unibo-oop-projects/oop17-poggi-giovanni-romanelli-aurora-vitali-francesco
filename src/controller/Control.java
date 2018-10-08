@@ -5,6 +5,12 @@ import java.awt.Graphics;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.image.BufferedImage;
+import java.io.*;
+import java.sql.Array;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.Map;
+
 import javax.swing.JPanel;
 
 import game.*;
@@ -13,9 +19,12 @@ import gameEnemiesManager.EnemiesManager;
 import gameEnvironment.Land;
 import gameMainCharacter.MainCharacter;
 import gameMainCharacter.Trex;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import util.Difficulty;
 import util.Resource;
 import view.GameWindow;
+import viewSceneLoader.FXMLPath;
 
 
 /**
@@ -91,6 +100,7 @@ public class Control extends JPanel implements Controller, KeyListener{
 				
 				gameState = GAME_OVER_STATE;
 				mainCharacter.dead(true);
+				//this.gameOver();
 			}
 		}
 	}
@@ -101,6 +111,7 @@ public class Control extends JPanel implements Controller, KeyListener{
 
 		switch (gameState) {
 		case START_GAME_STATE:
+			
 			drawAll(g);
 			break;
 		case GAME_PLAYING_STATE:
@@ -109,11 +120,30 @@ public class Control extends JPanel implements Controller, KeyListener{
 			g.drawString("Hi " + score.getScore(), 500, 20); 
 			break;
 		case GAME_OVER_STATE:
+			
 			drawAll(g);
 			g.setColor(Color.BLUE);
 			g.drawString("Hi " + score.getFinalScore(), 500, 20); 
 			g.drawImage(gameOverButtonImage, 180, 30, null);
 			g.drawImage(replayButtonImage, 263, 50, null);
+	
+			this.gameOver();
+			
+			//TODO aprire finestra di login e collegarci le linee sottostanti
+			BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+	        System.out.print("Enter String\n");
+	        String s="anonimo";
+			try {
+				s = br.readLine();
+			} catch (IOException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+			score.addScore(s);
+			
+			//stampa per debug, da mettere nella schermata high score
+			score.stampa();
+			
 			break;
 		}
 	}
@@ -126,6 +156,7 @@ public class Control extends JPanel implements Controller, KeyListener{
 	}
 	
 	public void startGame() {
+		//score.stampa();
 		run.startGame();
 	}
 
@@ -173,8 +204,6 @@ public class Control extends JPanel implements Controller, KeyListener{
 	@Override
 	public void gameOver() {
 		run.stopGame(); 
-		  //TODO
-		  
 	    }
 
 	/**

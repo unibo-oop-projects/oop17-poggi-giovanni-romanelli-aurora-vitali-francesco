@@ -22,7 +22,7 @@ public class FixedSpeed extends SpeedManager {
         case MEDIUM: this.speed = 7;
         break;
 
-        case HARD: this.speed = 9;
+        case HARD: this.speed = 10;
         break;	
         }
     }

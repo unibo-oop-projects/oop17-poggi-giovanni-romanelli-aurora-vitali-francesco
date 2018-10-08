@@ -14,8 +14,9 @@ public class Run implements Runnable {
 
 	
 	
-	private Thread thread;
+	private volatile Thread thread;
 	private Control control;
+	private Boolean running = true;
 	
 	
 	/**
@@ -29,18 +30,27 @@ public class Run implements Runnable {
 		super();
 		this.control = control;
 	}
+	
+	public void dead() {
+		this.running = false;
+	}
 	/**
 	 * 
 	 * 
 	 */
 	public void stopGame() {
+		thread = null;
+		/*
 		try {
+			thread.interrupt();
 			thread.join();
-			//control.reset();
+
 		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-		
+		//control.reset();
+		*/
 	}
 	
 	@Override
@@ -51,7 +61,8 @@ public class Run implements Runnable {
 		long elapsed;
 		int msSleep;
 		int nanoSleep;
-		while (true) {//isRunning
+		Thread thisThread = Thread.currentThread();
+        while (thread == thisThread) {
 			control.gameUpdate();
 			control.repaint();
 			//endProcessGame = System.nanoTime();
@@ -68,7 +79,9 @@ public class Run implements Runnable {
 				e.printStackTrace();
 			}
 			lastTime = System.nanoTime();
+			
 		}
+        
 	}
 
 	/**
