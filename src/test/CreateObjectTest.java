@@ -2,14 +2,14 @@ package test;
 
 import org.junit.Test;
 
-import game.ProgressiveSpeed;
-import game.SpeedManager;
-import gameEnemiesManager.EnemiesManager;
-import gameEnvironment.Land;
-import gameEnvironment.Sky;
-import gameMainCharacter.MainCharacter;
-import gameMainCharacter.Trex;
-import view.GameWindow;
+import game.enemiesManager.EnemiesManager;
+import game.environment.Land;
+import game.environment.Sky;
+import game.mainCharacter.MainCharacter;
+import game.mainCharacter.Trex;
+import game.speed.ProgressiveSpeed;
+import game.speed.SpeedManager;
+import view.window.GameWindow;
 
 import static org.junit.Assert.assertTrue;
 
