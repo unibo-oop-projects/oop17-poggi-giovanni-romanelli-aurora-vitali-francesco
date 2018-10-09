@@ -34,7 +34,7 @@ public class GameWindow extends JFrame implements View {
 	 */
 	public GameWindow(){
 		super("Dino Runner Game");
-		setSize(SCREEN_WIDTH, 175);
+		setSize(SCREEN_WIDTH, 185);
 		setLocation(400, 200);
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setResizable(false);
@@ -61,15 +61,15 @@ public class GameWindow extends JFrame implements View {
 		setVisible(true);
 		gameScreen.startGame();
 	}
-	
-	public void gameOver() {
-		//this.rootPane.getChildren().clear();
-		//try {
-			//Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.LOGIN.getPath()));
-		//} catch (IOException e) {
-			// TODO Auto-generated catch block
-			//e.printStackTrace();
-		//}
-		//this.rootPane.getChildren().add(root);
-	}
+//	
+//	public void gameOver() {
+//		//this.rootPane.getChildren().clear();
+//		//try {
+//			//Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.LOGIN.getPath()));
+//		//} catch (IOException e) {
+//			// TODO Auto-generated catch block
+//			//e.printStackTrace();
+//		//}
+//		//this.rootPane.getChildren().add(root);
+//	}
 }

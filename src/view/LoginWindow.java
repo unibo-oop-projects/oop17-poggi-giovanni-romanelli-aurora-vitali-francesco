@@ -9,54 +9,84 @@ import java.awt.event.ActionListener;
 import javax.swing.*;
 import controller.Control;
 
+/**
+ * @author FRANCESCO VITALI
+ *
+ */
 public class LoginWindow extends JFrame {
 	
 	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -6237266507746615781L;
+     * 
+     */
+    private static final long serialVersionUID = 1L;
+
 	/**
 	 * The following fields, in order of declaration, are used to save the width of the screen and the
 	 * field gamescreen of control class.
 	 */
 	public static final int SCREEN_WIDTH = 475;
-	private Control gameScreen;
-	private JTextField  name = new JTextField(10);
-	private JLabel todo = new JLabel("Inserisci il tuo nome:");
-	private JButton button = new JButton("invia");
+	private Control control;
+	private JTextField text = new JTextField(10);
+	private JLabel label = new JLabel("You lose, here write your name: ");
+	private JButton savePlayerNameButton = new JButton("Enter");
+	private JButton playAgainButton = new JButton("Play again");
+	private JButton backToMenuButton = new JButton("Back to Menu");
+
+
 	/**
  	 * Create and manage the window of the game.
+	 * @param control 
 	 * @throws IOException 
 	 */
 	public LoginWindow(Control control){
 		
 		super("Login");
-		gameScreen = control;
-		button.addActionListener(new ActionListener() {
+		this.control = control;
+		
+		savePlayerNameButton.addActionListener(new ActionListener() {
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				gameScreen.addToRanking(name.getText());
-				System.exit(0);
+				control.addToRanking(text.getText());
+				savePlayerNameButton.setEnabled(false);
 			}
 		});
-		setSize(SCREEN_WIDTH, 68);
+		
+		playAgainButton.addActionListener(new ActionListener() {
+                    
+                    @Override
+                    public void actionPerformed(ActionEvent e) {
+                        dispose();
+                    }
+            });
+		
+		backToMenuButton.addActionListener(new ActionListener() {
+                    
+                    @Override
+                    public void actionPerformed(ActionEvent e) {
+                        dispose();
+                    }
+                });
+		
+		setSize(SCREEN_WIDTH, 100);
 		setLocation(450, 250);
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
 		setResizable(false);
 		setVisible(true);
 		setLayout(new FlowLayout(FlowLayout.CENTER));
-		add(todo);
-		add(name);
-		add(button);
+		add(label);
+		add(text);
+		add(savePlayerNameButton);
+		add(playAgainButton);
+		add(backToMenuButton);
 	}
-	
-	
-	public void startGame() {
-		gameScreen = new Control();
-		addKeyListener(gameScreen);
-		add(gameScreen);
-		setVisible(true);
-		gameScreen.startGame();
-	}
+//	
+//	
+//	public void startGame() {
+//		this.control = new Control();
+//		addKeyListener(this.control);
+//		add(this.control);
+//		setVisible(true);
+//		this.control.startGame();
+//	}
 }
