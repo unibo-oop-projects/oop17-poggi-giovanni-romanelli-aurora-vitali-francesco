@@ -44,51 +44,51 @@ public class Sky extends Ambientation {
         imageCloud.positionY = 500;
         listOfCloud.add(imageCloud);
         imageCloud = new ImageCloud();
-		imageCloud.positionX = 450;
-		imageCloud.positionY = 20;
-		listOfCloud.add(imageCloud);
-		imageCloud = new ImageCloud();
-		imageCloud.positionX = 600;
-		imageCloud.positionY = 60;
-		listOfCloud.add(imageCloud);
-	}
+        imageCloud.positionX = 450;
+        imageCloud.positionY = 20;
+        listOfCloud.add(imageCloud);
+        imageCloud = new ImageCloud();
+        imageCloud.positionX = 600;
+        imageCloud.positionY = 60;
+        listOfCloud.add(imageCloud);
+    }
 
-	/**
-	 * @author POGGI GIOVANNI
-	 *
-	 * This class describe how is made the object "Cloud" in the game.
-	 */
-	private class ImageCloud {
-		/**
-		 * This field set the x position of the cloud.
-		 */
-		private float positionX;
-		/**
-		 * This field set the y position of the cloud.
-		 */
-		private int positionY;
-	}
+    /**
+     * @author POGGI GIOVANNI
+     *
+     * This class describe how is made the object "Cloud" in the game.
+     */
+    private class ImageCloud {
+        /**
+         * This field set the x position of the cloud.
+         */
+        private float positionX;
+        /**
+         * This field set the y position of the cloud.
+         */
+        private int positionY;
+    }
 
-	@Override
-	public void update(final double speed) {
-		Iterator<ImageCloud> itr = listOfCloud.iterator();
-		ImageCloud firstElement = itr.next();
+    @Override
+    public void update(final double speed) {
+        Iterator<ImageCloud> itr = listOfCloud.iterator();
+        ImageCloud firstElement = itr.next();
         firstElement.positionX -= speed / 8;
-		while (itr.hasNext()) {
-			ImageCloud element = itr.next();
-			element.positionX -= speed / 8;
-		}
+        while (itr.hasNext()) {
+            ImageCloud element = itr.next();
+            element.positionX -= speed / 8;
+        }
         if (firstElement.positionX < -cloud.getWidth()) {
             listOfCloud.remove(firstElement);
-			firstElement.positionX = GameWindow.SCREEN_WIDTH;
-			listOfCloud.add(firstElement);
+            firstElement.positionX = GameWindow.SCREEN_WIDTH;
+            listOfCloud.add(firstElement);
         }
-	}
+    }
 
-	@Override
-	public void drawEnvironment(final Graphics env) {
+    @Override
+    public void drawEnvironment(final Graphics env) {
         for (ImageCloud imgLand : listOfCloud) {
             env.drawImage(cloud, (int) imgLand.positionX, imgLand.positionY, null);
-		}
-	}
+        }
+    }
 }
