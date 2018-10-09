@@ -30,14 +30,11 @@ public class SecondarySceneController implements Initializable{
 	
 	/**
 	 * This method open the scene Game when user press the button Back.
-	 * 
 	 * @param event
 	 * 				of the button.
-	 * 
-	 * @throws IOException
-	 * 					is the method fails to load scene.
+	 * @throws IOException is the method fails to load scene.
 	 */
-	
+
 	@FXML
 	private void pressBack(ActionEvent event) throws IOException {
 		this.rootPane.getChildren().clear();
@@ -46,8 +43,12 @@ public class SecondarySceneController implements Initializable{
 	}
 
 	@Override
-	public void initialize(URL arg0, ResourceBundle arg1) {
-		score = manager.getHighscoreString();
-		tablescore.setText(score);
+	public void initialize(final URL arg0, final ResourceBundle arg1) {
+		if (this.rootPane.getChildren().stream()
+                                       .filter(l -> l.equals(this.tablescore))
+                                       .findFirst().isPresent()) {
+			score = manager.getHighscoreString();
+			tablescore.setText(score);
+		}
 	}
 }
