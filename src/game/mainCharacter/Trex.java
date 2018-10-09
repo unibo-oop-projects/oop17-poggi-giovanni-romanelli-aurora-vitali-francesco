@@ -17,7 +17,6 @@ import sun.audio.AudioDataStream;
 import sun.audio.AudioPlayer;
 import sun.audio.AudioStream;
 import util.Animation;
-import util.Resource;
 
 /**
  * @author FRANCESCO VITALI

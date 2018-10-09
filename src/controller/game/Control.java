@@ -19,7 +19,6 @@ import game.speed.ProgressiveSpeed;
 import game.speed.Run;
 import game.speed.SpeedManager;
 import util.Difficulty;
-import util.Resource;
 import view.window.GameWindow;
 import view.window.LoginWindow;
 
