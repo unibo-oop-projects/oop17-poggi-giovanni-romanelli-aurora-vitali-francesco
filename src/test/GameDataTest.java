@@ -20,8 +20,16 @@ public class GameDataTest {
 	
 	private void initializeList() {
 		scores =score.getScores();
+		System.out.println(scores.toString());
 	}
 	
+	private void clear() {
+		score.clear();
+	}
+	
+	private boolean existFile() {
+		return score.isPresent();
+	}
 	
 	/**
 	 * 
@@ -30,5 +38,8 @@ public class GameDataTest {
 	public void testGameData() {
 		initializeList();
 		Assert.assertTrue(scores!=null);
+		clear();
+		Assert.assertFalse(existFile());
+		
 	}
 }
