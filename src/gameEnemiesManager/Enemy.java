@@ -6,7 +6,8 @@ import java.awt.Rectangle;
 /**
  * @author POGGI GIOVANNI
  *
- * This class is abstract because, if we want to add some new different enemies, we can use this class to implement
+ * This class is abstract because, if we want to add some
+ * new different enemies, we can use this class to implement
  * some general methods.
  */
 public abstract class Enemy {
@@ -30,7 +31,8 @@ public abstract class Enemy {
     public abstract Rectangle getBound();
 
     /**
-     * This method control if the elements are out of the screen or not and, eventually, delete them.
+     * This method control if the elements are out of the screen
+     * or not and, eventually, delete them.
      * @return true if the element is out of screen, false otherwise.
      */
     public abstract boolean isOutOfScreen();

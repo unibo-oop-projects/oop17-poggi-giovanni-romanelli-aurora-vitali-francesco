@@ -42,76 +42,77 @@ public class EnemiesManager {
     private SpeedManager speed;
 
     /**
-     * This constructor prepare a random number, upload two different type of cactus' image, create an
-	 * array list with all enemies, save the main character and create the first enemy.
-	 * @param mainCharacter of the game.
-	 * @param speed of the game.
-	 */
-	public EnemiesManager(final MainCharacter mainCharacter, final SpeedManager speed) {
-		rand = new Random();
-		this.speed = speed;
-		cactus1 = Resource.getResouceImage("res/gameEnemiesManager/cactus1.png");
-		cactus2 = Resource.getResouceImage("res/gameEnemiesManager/cactus2.png");
-		enemies = new ArrayList<Enemy>();
-		this.mainCharacter = mainCharacter;
-		enemies.add(createEnemy());
-	}
+     * This constructor prepare a random number, upload two different
+     * type of cactus' image, create an array list with all enemies,
+     * save the main character and create the first enemy.
+     * @param mainCharacter of the game.
+     * @param speed of the game.
+     */
+    public EnemiesManager(final MainCharacter mainCharacter, final SpeedManager speed) {
+        rand = new Random();
+        this.speed = speed;
+        cactus1 = Resource.getResouceImage("res/gameEnemiesManager/cactus1.png");
+        cactus2 = Resource.getResouceImage("res/gameEnemiesManager/cactus2.png");
+        enemies = new ArrayList<Enemy>();
+        this.mainCharacter = mainCharacter;
+        enemies.add(createEnemy());
+    }
 
-	/**
-	 * This method create an enemy choosing from two different type of they.
-	 * @return the enemy that it will create.
-	 */
-	private Enemy createEnemy() {
-		int type = rand.nextInt(2);
-		if (type == 0) {
-			return new Cactus(800, cactus1.getWidth() - 10, cactus1.getHeight() - 10, cactus1);
-		} else {
-			return new Cactus(800, cactus2.getWidth() - 10, cactus2.getHeight() - 10, cactus2);
-		}
-	}
+    /**
+     * This method create an enemy choosing from two different type of they.
+     * @return the enemy that it will create.
+     */
+    private Enemy createEnemy() {
+        int type = rand.nextInt(2);
+        if (type == 0) {
+            return new Cactus(800, cactus1.getWidth() - 10, cactus1.getHeight() - 10, cactus1);
+        } else {
+            return new Cactus(800, cactus2.getWidth() - 10, cactus2.getHeight() - 10, cactus2);
+        }
+    }
 
-	/**
+    /**
      * This class manage the collision between main character and the enemies.
-	 * @return true if there's a collision, false otherwise.
-	 */
-	public boolean isCollision() {
-		for (Enemy e : enemies) {
-			if (mainCharacter.getBound().intersects(e.getBound())) {
-				return true;
-			}
-		}
-		return false;
-	}
+     * @return true if there's a collision, false otherwise.
+     */
+    public boolean isCollision() {
+        for (Enemy e : enemies) {
+            if (mainCharacter.getBound().intersects(e.getBound())) {
+                return true;
+            }
+        }
+        return false;
+    }
 
-	/**
+    /**
      * This class reset the game and prepare to create new enemies.
-	 */
-	public void reset() {
-		enemies.clear();
-		enemies.add(createEnemy());
-	}
+     */
+    public void reset() {
+        enemies.clear();
+        enemies.add(createEnemy());
+    }
 
-	/**
+    /**
      * This class refresh the game and update all objects.
-	 */
-	public void update() {
-		for (Enemy e : enemies) {
-			e.update(this.speed.getSpeed());
-		}
-		Enemy enemy = enemies.get(0);
-		if (enemy.isOutOfScreen()) {
-			enemies.clear();
-			enemies.add(createEnemy());
-		}
-	}
+     */
+    public void update() {
+        for (Enemy e : enemies) {
+            e.update(this.speed.getSpeed());
+        }
+        Enemy enemy = enemies.get(0);
+        if (enemy.isOutOfScreen()) {
+            enemies.clear();
+            enemies.add(createEnemy());
+        }
+    }
 
-	/**
-	 * This method draw the environment of the game.
-	 * @param env is the environment with all element of the game.
-	 */
-	public void drawEnvironment(final Graphics env) {
-		for (Enemy e : enemies) {
-			e.drawEnvironment(env);
-		}
-	}
+    /**
+     * This method draw the environment of the game.
+     * @param env is the environment with all element of the game.
+     */
+    public void drawEnvironment(final Graphics env) {
+        for (Enemy e : enemies) {
+            e.drawEnvironment(env);
+        }
+    }
 }
