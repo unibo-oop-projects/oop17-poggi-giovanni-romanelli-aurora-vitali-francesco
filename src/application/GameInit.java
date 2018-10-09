@@ -3,16 +3,17 @@ package application;
 import javafx.application.Application;
 
 /**
- * @author POGGI GIOVANNI
  * This class start the game.
+ * 
+ * @author POGGI GIOVANNI
  */
 public class GameInit {
 
-    /**
-     * This method start the game.
-     * @param args
-     */
-    public static void main(String args[]) {
-        Application.launch(view.sceneLoader.SceneLoader.class, args);
-    }
+  /**
+   * This method start the game.
+   * @param args of method
+   */
+  public static void main(String args[]) {
+    Application.launch(view.sceneLoader.SceneLoader.class, args);
+  }
 }

@@ -1,8 +1,9 @@
 package view.sceneLoader;
 
 /**
- * @author POGGI GIOVANNI
  * This class create the string path to use to upload the scene of the game.
+ * 
+ * @author POGGI GIOVANNI
  */
 public enum FXMLPath {
 
@@ -11,24 +12,26 @@ public enum FXMLPath {
      */
     GAME("Game"), HIGHSCORE("HighScore"), HOWTOPLAY("HowToPlay"), MODE("ChooseMode");
 
-    /**
-     * This fields save the generic path of the scene.
-     */
-    private final String name;
-    private final String path = "/view/scenes/";
-    private final String extension = ".fxml";
+  /**
+   * This fields save the generic path of the scene.
+   */
+  private final String name;
+  private final String path = "/view/scenes/";
+  private final String extension = ".fxml";
 
-    /**
-     * @param nameScene of the scene to upload.
-     */
-    FXMLPath(final String nameScene) {
-        this.name = nameScene;
-    }
+  /**
+   * Constructor of the class, save the name of the scene.
+   * @param nameScene of the scene to upload.
+   */
+  FXMLPath(final String nameScene) {
+    this.name = nameScene;
+  }
 
-    /**
-     * @return path of the scene to upload.
-     */
-    public String getPath() {
-        return this.path + this.name + this.extension;
-    }
+  /**
+   * Create the true path of the scene.
+   * @return path of the scene to upload.
+   */
+  public String getPath() {
+    return this.path + this.name + this.extension;
+  }
 }
