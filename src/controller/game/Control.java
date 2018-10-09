@@ -18,13 +18,8 @@ import java.awt.event.KeyListener;
 import javax.swing.JPanel;
 
 import util.Difficulty;
-
 import view.window.GameWindow;
 import view.window.LoginWindow;
-
-
-
-
 
 /**
  * @author FRANCESCO VITALI, AURORA ROMANELLI
