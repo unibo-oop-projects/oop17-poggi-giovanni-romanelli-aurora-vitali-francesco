@@ -12,7 +12,7 @@ import java.awt.Rectangle;
 public abstract class Enemy {
 
     /**
-     * This class refresh the game and update all elements. 
+     * This class refresh the game and update all elements.
      * @param speed of the game.
      */
     public abstract void update(double speed);
