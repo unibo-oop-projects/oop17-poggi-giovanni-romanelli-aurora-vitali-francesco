@@ -100,13 +100,4 @@ public class LoginWindow extends JFrame {
 		add(playAgainButton);
 		add(backToMenuButton);
 	}
-//	
-//	
-//	public void startGame() {
-//		this.control = new Control();
-//		addKeyListener(this.control);
-//		add(this.control);
-//		setVisible(true);
-//		this.control.startGame();
-//	}
 }

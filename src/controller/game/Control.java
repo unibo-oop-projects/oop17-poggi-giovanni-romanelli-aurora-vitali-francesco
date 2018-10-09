@@ -1,13 +1,5 @@
 package controller.game;
 
-import java.awt.Color;
-import java.awt.Graphics;
-import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
-import java.awt.image.BufferedImage;
-import javax.swing.JPanel;
-
-import game.*;
 import game.enemiesManager.EnemiesManager;
 import game.environment.Land;
 import game.environment.Sky;
@@ -18,34 +10,40 @@ import game.speed.FixedSpeed;
 import game.speed.ProgressiveSpeed;
 import game.speed.Run;
 import game.speed.SpeedManager;
+
+import java.awt.Color;
+import java.awt.Graphics;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
+import javax.swing.JPanel;
+
 import util.Difficulty;
-import util.Resource;
+
 import view.window.GameWindow;
 import view.window.LoginWindow;
+
+
+
 
 
 /**
  * @author FRANCESCO VITALI, AURORA ROMANELLI
  *
  */
-public class Control extends JPanel implements Controller, KeyListener{
-	
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 1L;
-	private static final int GAME_PLAYING_STATE = 0;
-	private static final int GAME_OVER_STATE = 1;
-	private Land land;
-	private MainCharacter mainCharacter;
-	private EnemiesManager enemiesManager;
-	private SpeedManager speed;
-	private ScoreManager score;
-	private Sky clouds;
-	private boolean isKeyPressed;
-	private int gameState = GAME_PLAYING_STATE;
-	private Run run = new Run(this);
-	
+public class Control extends JPanel implements Controller, KeyListener {
+
+  private static final long serialVersionUID = 1L;
+  private static final int GAME_PLAYING_STATE = 0;
+  private static final int GAME_OVER_STATE = 1;
+  private Land land;
+  private MainCharacter mainCharacter;
+  private EnemiesManager enemiesManager;
+  private SpeedManager speed;
+  private ScoreManager score;
+  private Sky clouds;
+  private boolean isKeyPressed;
+  private int gameState = GAME_PLAYING_STATE;
+  private Run run = new Run(this);
 
 	/**
 	 * 
@@ -58,7 +56,7 @@ public class Control extends JPanel implements Controller, KeyListener{
 		enemiesManager = new EnemiesManager(mainCharacter, speed);
 		clouds = new Sky(GameWindow.SCREEN_WIDTH);
 	}
-	
+
 	/**
 	 * @param diff
 	 */
@@ -70,8 +68,6 @@ public class Control extends JPanel implements Controller, KeyListener{
 		enemiesManager = new EnemiesManager(mainCharacter, speed);
 		clouds = new Sky(GameWindow.SCREEN_WIDTH);
 	}
-	
-	
 
 	/**
 	 * Method for updating all elements.
