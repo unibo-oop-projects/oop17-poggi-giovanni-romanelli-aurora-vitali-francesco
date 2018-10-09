@@ -11,7 +11,11 @@ public class HighScore implements Serializable {
 	  private int score;
 	 
 	  public HighScore(String n, int c) {
-	    name = n;
+		if(n.length()>10) {
+	        name = n.substring(0, 9);
+		}else {
+			name = n;
+		}
 	    score = c;
 	  }
 	 /*

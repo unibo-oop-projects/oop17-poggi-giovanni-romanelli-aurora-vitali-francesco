@@ -106,11 +106,26 @@ public class HighScoreManager {
             x = max;
         }
         while (i < x) {
-            highscoreString += (i + 1) + ".\t" + scores.get(i).getName() + "\t\t\t" + scores.get(i).getScore() + "\n";
+            highscoreString +=(i + 1) + ".\t" + scores.get(i).getScore() + "\t\t" + scores.get(i).getName() + "\n";
             i++;
         }
         return highscoreString;
 }
     
+    /**
+     * @param i
+     * @return
+     */
+    public String getNameAtPosition(int i) {
+    	return scores.get(i).getName();
+    }
+    
+    /**
+     * @param i
+     * @return
+     */
+    public int getScoreAtPosition(int i) {
+    	return scores.get(i).getScore();
+    }
     
 }

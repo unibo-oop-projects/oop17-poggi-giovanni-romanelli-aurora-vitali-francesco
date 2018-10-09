@@ -106,7 +106,8 @@ public class Control extends JPanel implements Controller, KeyListener{
 			g.drawString("Hi " /*+ score.getHightScore*/ + score.getFinalScore(), 500, 20); 
 
 			gameOver();
-			resetGame();
+			
+			//resetGame();		//NON FARE PRIMA DI SALVARE IL PUNTEGGIO
 			
 			new LoginWindow(this);
 			//TODO aprire finestra di login e collegarci le linee sottostanti
@@ -126,14 +127,17 @@ public class Control extends JPanel implements Controller, KeyListener{
 			//score.stampa();
 			
 			break;
+		default:
+			break;
+		
 		}
 	}
 	
 	/**
 	 * @param name
 	 */
-	public void addToRanking(String name) {
-		score.addScore(name);
+  public void addToRanking(String name) {
+    score.addScore(name);
 		score.stampa();
 	}
 	
@@ -185,6 +189,7 @@ public class Control extends JPanel implements Controller, KeyListener{
 	 * 
 	 */
 	public void resetGame() {
+		gameState=GAME_PLAYING_STATE;
 		enemiesManager.reset();
 		mainCharacter.dead(false);
 		mainCharacter.reset();

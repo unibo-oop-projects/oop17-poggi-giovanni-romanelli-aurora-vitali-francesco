@@ -1,13 +1,28 @@
 package view;
 
 import java.io.IOException;
+import java.util.concurrent.ThreadFactory;
 
 import javax.swing.JFrame;
+
+import com.sun.org.apache.xalan.internal.xslt.Process;
+
+import Application.GameInit;
+
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.*;
 import controller.Control;
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.layout.Pane;
+import javafx.stage.Stage;
+import javafx.stage.StageStyle;
+import viewSceneLoader.FXMLPath;
+import viewSceneLoader.SceneLoader;
 
 /**
  * @author FRANCESCO VITALI
@@ -30,7 +45,7 @@ public class LoginWindow extends JFrame {
 	private JLabel label = new JLabel("You lose, here write your name: ");
 	private JButton savePlayerNameButton = new JButton("Enter");
 	private JButton playAgainButton = new JButton("Play again");
-	private JButton backToMenuButton = new JButton("Back to Menu");
+	private JButton backToMenuButton = new JButton("Exit");
 
 
 	/**
@@ -56,7 +71,9 @@ public class LoginWindow extends JFrame {
                     
                     @Override
                     public void actionPerformed(ActionEvent e) {
-                        dispose();
+                        control.resetGame();
+                        control.startGame();
+                    	dispose();
                     }
             });
 		
@@ -64,7 +81,19 @@ public class LoginWindow extends JFrame {
                     
                     @Override
                     public void actionPerformed(ActionEvent e) {
-                        dispose();
+                    	//String[] mainCommand = System.getProperty("sun.java.command").split(" ");
+                    	//String java = System.getProperty("java.home") + "/bin/java";
+                    	
+                    	/*try {
+                    		Pane rootPane = new Pane();
+							Parent root = FXMLLoader.load(getClass().getResource(FXMLPath.GAME.getPath()));
+							rootPane.getChildren().add(root);
+						} catch (IOException e1) {
+							// TODO Auto-generated catch block
+							e1.printStackTrace();
+						}*/
+                    	//dispose();
+                    	System.exit(0);
                     }
                 });
 		
