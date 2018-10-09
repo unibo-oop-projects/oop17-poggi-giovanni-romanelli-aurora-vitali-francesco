@@ -2,10 +2,14 @@ package game.environment;
 
 import java.awt.Graphics;
 import java.awt.image.BufferedImage;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Random;
+
+import javax.imageio.ImageIO;
+
 import util.Resource;
 
 /**
@@ -45,9 +49,14 @@ public class Land extends Ambientation {
      * @param width the width of the game.
      */
      public Land(final int width) {
-        firstSpriteOfLand = Resource.getResouceImage("res/game/environment/land1.png");
-        secondSpriteOfLand = Resource.getResouceImage("res/game/environment/land2.png");
-        thirdSpriteOfLand = Resource.getResouceImage("res/game/environment/land3.png");
+    	 try {
+			firstSpriteOfLand = ImageIO.read(this.getClass().getResourceAsStream("/game/environment/land1.png"));
+			secondSpriteOfLand = ImageIO.read(this.getClass().getResourceAsStream("/game/environment/land2.png"));
+			thirdSpriteOfLand = ImageIO.read(this.getClass().getResourceAsStream("/game/environment/land3.png"));
+
+		} catch (IOException e) {
+        	System.out.println("Land .png Error: " + e.getMessage());
+		}
         int numberOfLand = width / firstSpriteOfLand.getWidth() + 2;
         listOfAllLand = new ArrayList<ImageLand>();
         for (int i = 0; i < numberOfLand; i++) {

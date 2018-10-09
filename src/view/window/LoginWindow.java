@@ -59,35 +59,35 @@ public class LoginWindow extends JFrame {
 		super("Login");
 		this.control = control;
 		
-		savePlayerNameButton.addActionListener(new ActionListener() {
-			
-			@Override
-			public void actionPerformed(ActionEvent e) {
+		savePlayerNameButton.addActionListener(e->{
 				control.addToRanking(text.getText());
 				savePlayerNameButton.setEnabled(false);
-			}
+			
 		});
 		
-		playAgainButton.addActionListener(new ActionListener() {
-                    
-                    @Override
-                    public void actionPerformed(ActionEvent e) {
+		playAgainButton.addActionListener(e->{
                         control.resetGame();
                         control.startGame();
                     	dispose();
-                    }
+                
             });
 		
-		backToMenuButton.addActionListener(new ActionListener() {
-                    
-                    @Override
-                    public void actionPerformed(ActionEvent e) {
-                    	
-                    	System.exit(0);
-                    	System.out.println("o");
-                    }
-                });
-		
+		backToMenuButton.addActionListener(e ->{
+			/*Parent root;
+			try {
+				root = FXMLLoader.load(getClass().getResource(FXMLPath.GAME.getPath()));
+				Stage stage = new Stage();
+				Scene scene = new Scene(root);
+				stage.setScene(scene);
+				stage.show();
+			} catch (IOException e1) {
+				// TODO Auto-generated catch block
+				e1.printStackTrace();
+			}*/
+			
+			System.exit(0);
+		});
+                
 		setSize(SCREEN_WIDTH, 100);
 		setLocation(450, 250);
 		setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);

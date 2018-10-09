@@ -26,12 +26,12 @@ public class UploadImagesTest {
     @Test
     public void testUploadingImage() {
 
-        BufferedImage firstSpriteOfLand = Resource.getResouceImage("res/gameEnvironment/land1.png");
-        BufferedImage secondSpriteOfLand = Resource.getResouceImage("res/gameEnvironment/land2.png");
-        BufferedImage thirdSpriteOfLand = Resource.getResouceImage("res/gameEnvironment/land3.png");
-        BufferedImage cloud = Resource.getResouceImage("res/gameEnvironment/cloud.PNG");
-        BufferedImage cactus1 = Resource.getResouceImage("res/gameEnemiesManager/cactus1.png");
-        BufferedImage cactus2 = Resource.getResouceImage("res/gameEnemiesManager/cactus2.png");
+        BufferedImage firstSpriteOfLand = Resource.getResouceImage("res/game/environment/land1.png");
+        BufferedImage secondSpriteOfLand = Resource.getResouceImage("res/game/environment/land2.png");
+        BufferedImage thirdSpriteOfLand = Resource.getResouceImage("res/game/environment/land3.png");
+        BufferedImage cloud = Resource.getResouceImage("res/game/environment/cloud.PNG");
+        BufferedImage cactus1 = Resource.getResouceImage("res/game/enemiesManager/cactus1.png");
+        BufferedImage cactus2 = Resource.getResouceImage("res/game/enemiesManager/cactus2.png");
 
         assertTrue(tryUpload(firstSpriteOfLand));
         assertTrue(tryUpload(secondSpriteOfLand));

@@ -2,9 +2,13 @@ package game.environment;
 
 import java.awt.Graphics;
 import java.awt.image.BufferedImage;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+
+import javax.imageio.ImageIO;
+
 import util.Resource;
 import view.window.GameWindow;
 
@@ -29,7 +33,12 @@ public class Sky extends Ambientation {
      * @param width of the game
      */
     public Sky(final int width) {
-        cloud = Resource.getResouceImage("res/game/environment/cloud.PNG");
+    	try {
+    		cloud = ImageIO.read(this.getClass().getResourceAsStream("/game/environment/cloud.png"));			
+        } catch (IOException e) {
+        	System.out.println("Cloud .png Error: " + e.getMessage());
+		}
+        
         listOfCloud = new ArrayList<ImageCloud>();
         ImageCloud imageCloud = new ImageCloud();
         imageCloud.positionX = 0;

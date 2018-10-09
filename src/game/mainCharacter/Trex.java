@@ -6,9 +6,16 @@ import java.applet.AudioClip;
 import java.awt.Graphics;
 import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
+import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URL;
 
+import javax.imageio.ImageIO;
+import javax.sound.sampled.AudioSystem;
+
+import sun.audio.AudioDataStream;
+import sun.audio.AudioPlayer;
+import sun.audio.AudioStream;
 import util.Animation;
 import util.Resource;
 
@@ -40,9 +47,11 @@ public class Trex extends MainCharacter{
     private BufferedImage jumpImage;
     private BufferedImage deathImage;
 
-    private AudioClip jumpSound;
-    private AudioClip deadSound;
-
+    //private AudioClip jumpSound;
+    //private AudioStream jumpSound2;
+    //private AudioStream deadSound2;
+    //private AudioClip deadSound;
+    
     /**
      * 
      */
@@ -50,21 +59,39 @@ public class Trex extends MainCharacter{
         posX = 50;
         posY = LAND_POSY;
         rectBound = new Rectangle();
-        normalRunAnim = new Animation(90);
-        normalRunAnim.addFrame(Resource.getResouceImage("res/game/mainCharacter/trex_running1.png"));
-        normalRunAnim.addFrame(Resource.getResouceImage("res/game/mainCharacter/trex_running2.png"));
-        jumpImage = Resource.getResouceImage("res/game/mainCharacter/trex_waitANDjump.png");
-        downRunAnim = new Animation(90);
-        downRunAnim.addFrame(Resource.getResouceImage("res/game/mainCharacter/trex_duck1.png"));
-        downRunAnim.addFrame(Resource.getResouceImage("res/game/mainCharacter/trex_duck2.png"));
-        deathImage = Resource.getResouceImage("res/game/mainCharacter/trex_dead.png");
-
+        
         try {
+        	normalRunAnim = new Animation(90);
+			normalRunAnim.addFrame(ImageIO.read(this.getClass().getResourceAsStream("/game/mainCharacter/trex_running1.png")));
+			normalRunAnim.addFrame(ImageIO.read(this.getClass().getResourceAsStream("/game/mainCharacter/trex_running2.png")));
+			jumpImage = ImageIO.read(this.getClass().getResourceAsStream("/game/mainCharacter/trex_waitANDjump.png"));
+			downRunAnim = new Animation(90);
+			downRunAnim.addFrame(ImageIO.read(this.getClass().getResourceAsStream("/game/mainCharacter/trex_duck1.png")));
+			downRunAnim.addFrame(ImageIO.read(this.getClass().getResourceAsStream("/game/mainCharacter/trex_duck2.png")));
+			deathImage = ImageIO.read(this.getClass().getResourceAsStream("/game/mainCharacter/trex_dead.png"));
+
+		} catch (IOException e1) {        	
+			System.out.println("Trex .png Error: " + e1.getMessage());
+		}
+        //normalRunAnim = new Animation(90);
+        //normalRunAnim.addFrame(Resource.getResouceImage("res/game/mainCharacter/trex_running1.png"));
+        //normalRunAnim.addFrame(Resource.getResouceImage("res/game/mainCharacter/trex_running2.png"));
+        //jumpImage = Resource.getResouceImage("res/game/mainCharacter/trex_waitANDjump.png");
+        //downRunAnim = new Animation(90);
+        //downRunAnim.addFrame(Resource.getResouceImage("res/game/mainCharacter/trex_duck1.png"));
+        //downRunAnim.addFrame(Resource.getResouceImage("res/game/mainCharacter/trex_duck2.png"));
+        //deathImage = Resource.getResouceImage("res/game/mainCharacter/trex_dead.png");
+
+/*        try {
+        	jumpSound2 = new AudioStream(this.getClass().getResourceAsStream("/audio/jump.wav"));
+        	deadSound2 = new AudioStream(this.getClass().getResourceAsStream("/audio/dead.wav"));
             jumpSound =  Applet.newAudioClip(new URL("file","","res/audio/jump.wav"));
             deadSound =  Applet.newAudioClip(new URL("file","","res/audio/dead.wav"));
         } catch (MalformedURLException e) {
             e.printStackTrace();
-        }
+        } catch (IOException e) {
+        	System.out.println("Audio Error: " + e.getMessage());
+		}*/
     }
 
     /**
@@ -109,9 +136,14 @@ public class Trex extends MainCharacter{
      */
     public void jump() {
         if(posY >= LAND_POSY) {
-            if(jumpSound != null) {
-                jumpSound.play();
-            }
+            //if(jumpSound != null) {
+                //jumpSound.play();
+            	try {
+					AudioPlayer.player.start(new AudioStream(this.getClass().getResourceAsStream("/audio/jump.wav")));
+				} catch (IOException e) {
+					System.out.println("OOO");
+				}
+            //}
             fallingSpeed = -7.5;
             posY += fallingSpeed;
             state = JUMPING;
@@ -156,7 +188,12 @@ public class Trex extends MainCharacter{
      */
     public void dead(boolean isDeath) {
         if(isDeath) {
-            deadSound.play();
+            //deadSound.play();
+        	try {
+				AudioPlayer.player.start(new AudioStream(this.getClass().getResourceAsStream("/audio/dead.wav")));
+			} catch (IOException e) {
+				System.out.println("OOO");
+			}
             state = DEATH;
         } else {
             state = NORMAL_RUN;

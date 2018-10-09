@@ -6,6 +6,7 @@ import java.util.Collections;
 
 import game.score.HighScore;
 
+
 /**
  * @author rorry
  *
@@ -15,7 +16,7 @@ public class HighScoreManager {
     private ArrayList<HighScore> scores;
 
     // The name of the file where the highscores will be saved
-    private static final String HIGHSCORE_FILE = "res/ranking/scores.dat";
+    private static final String HIGHSCORE_FILE = "/ranking/scores.dat";
 
     //Initialising an in and outputStream for working with the file
     ObjectOutputStream outputStream = null;
@@ -50,7 +51,8 @@ public class HighScoreManager {
     
     public void loadScoreFile() {
         try {
-        	inputStream = new ObjectInputStream(new FileInputStream(HIGHSCORE_FILE));
+        	
+        	inputStream = new ObjectInputStream(this.getClass().getResourceAsStream(HIGHSCORE_FILE));
             scores = (ArrayList<HighScore>) inputStream.readObject();
         	
         } catch (FileNotFoundException e) {
@@ -73,7 +75,7 @@ public class HighScoreManager {
     
     public void updateScoreFile() {
         try {
-            outputStream = new ObjectOutputStream(new FileOutputStream(HIGHSCORE_FILE));
+            outputStream = new ObjectOutputStream(new FileOutputStream(new File(HIGHSCORE_FILE)));
             outputStream.writeObject(scores);
         } catch (FileNotFoundException e) {
             System.out.println("[Update] FNF Error: " + e.getMessage() + ",the program will try and make a new file");
@@ -127,6 +129,26 @@ public class HighScoreManager {
      */
     public int getScoreAtPosition(int i) {
     	return scores.get(i).getScore();
+    }
+    
+    public void clear() {
+    	try {
+            outputStream = new ObjectOutputStream(new FileOutputStream(HIGHSCORE_FILE));
+            outputStream.reset();
+        } catch (FileNotFoundException e) {
+            System.out.println("[Update] FNF Error: " + e.getMessage() + ",the program will try and make a new file");
+        } catch (IOException e) {
+            System.out.println("[Update] IO Error3: " + e.getMessage());
+        } finally {
+            try {
+                if (outputStream != null) {
+                    outputStream.flush();
+                    outputStream.close();
+                }
+            } catch (IOException e) {
+                System.out.println("[Update] Error: " + e.getMessage());
+            }
+        }
     }
     
 }

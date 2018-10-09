@@ -2,12 +2,16 @@ package game.enemiesManager;
 
 import java.awt.Graphics;
 import java.awt.image.BufferedImage;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+import javax.imageio.ImageIO;
+
 import game.mainCharacter.MainCharacter;
 import game.speed.SpeedManager;
+import javafx.scene.image.Image;
 import util.Resource;
 
 /**
@@ -47,12 +51,19 @@ public class EnemiesManager {
      * save the main character and create the first enemy.
      * @param mainCharacter of the game.
      * @param speed of the game.
+     
      */
     public EnemiesManager(final MainCharacter mainCharacter, final SpeedManager speed) {
         rand = new Random();
         this.speed = speed;
-        cactus1 = Resource.getResouceImage("res/game/enemiesManager/cactus1.png");
-        cactus2 = Resource.getResouceImage("res/game/enemiesManager/cactus2.png");
+        try {
+			cactus1 = ImageIO.read(this.getClass().getResourceAsStream("/game/enemiesManager/cactus1.png"));
+			cactus2 = ImageIO.read(this.getClass().getResourceAsStream("/game/enemiesManager/cactus2.png"));
+			
+        } catch (IOException e) {
+        	System.out.println("Enemy .png Error: " + e.getMessage());
+		}
+        
         enemies = new ArrayList<Enemy>();
         this.mainCharacter = mainCharacter;
         enemies.add(createEnemy());
