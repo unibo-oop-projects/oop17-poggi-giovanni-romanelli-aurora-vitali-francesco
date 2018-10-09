@@ -42,7 +42,6 @@ public class Trex extends MainCharacter{
 
     private AudioClip jumpSound;
     private AudioClip deadSound;
-    // private AudioClip scoreUpSound;
 
     /**
      * 
@@ -63,7 +62,6 @@ public class Trex extends MainCharacter{
         try {
             jumpSound =  Applet.newAudioClip(new URL("file","","res/audio/jump.wav"));
             deadSound =  Applet.newAudioClip(new URL("file","","res/audio/dead.wav"));
-            // scoreUpSound =  Applet.newAudioClip(new URL("file","","res/scoreup.wav"));
         } catch (MalformedURLException e) {
             e.printStackTrace();
         }
@@ -87,9 +85,6 @@ public class Trex extends MainCharacter{
             g.drawImage(deathImage, (int) posX, (int) posY, null);
             break;
         }
-        //              Rectangle bound = getBound();
-        //              g.setColor(Color.RED);
-        //              g.drawRect(bound.x, bound.y, bound.width, bound.height);
     }
 
     /**
@@ -174,12 +169,4 @@ public class Trex extends MainCharacter{
     public void reset() {
         posY = LAND_POSY;
     }
-
-//    /**
-//     * 
-//     */
-//    public void playDeadSound() {
-//        deadSound.play();
-//    }
-
 }

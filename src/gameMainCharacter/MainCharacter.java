@@ -20,12 +20,12 @@ public abstract class MainCharacter {
     public abstract void update();
 
     /**
-     * @return
+     * @return  
      */
     public abstract Rectangle getBound();
     
     /**
-     * 
+     * This method controls the main character's jumping state
      */
     public abstract void jump();
 
@@ -40,7 +40,7 @@ public abstract class MainCharacter {
     public abstract void dead(boolean isDeath);
 
     /**
-     * 
+     * This method resets the main character in his starting position
      */
     public abstract void reset();
 

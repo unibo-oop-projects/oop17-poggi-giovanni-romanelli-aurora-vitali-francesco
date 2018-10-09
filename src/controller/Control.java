@@ -39,8 +39,6 @@ public class Control extends JPanel implements Controller, KeyListener{
 	private Sky clouds;
 	private boolean isKeyPressed;
 	private int gameState = GAME_PLAYING_STATE;
-	private BufferedImage replayButtonImage;
-	private BufferedImage gameOverButtonImage;
 	private Run run = new Run(this);
 	
 
@@ -52,8 +50,6 @@ public class Control extends JPanel implements Controller, KeyListener{
 		land = new Land(GameWindow.SCREEN_WIDTH);
 		speed = new ProgressiveSpeed();
 		score = new ScoreManager(speed);
-		replayButtonImage = Resource.getResouceImage("res/viewImages/replay_button.png");
-		gameOverButtonImage = Resource.getResouceImage("res/viewImages/gameover_text.png");
 		enemiesManager = new EnemiesManager(mainCharacter, speed);
 		clouds = new Sky(GameWindow.SCREEN_WIDTH);
 	}
@@ -66,8 +62,6 @@ public class Control extends JPanel implements Controller, KeyListener{
 		land = new Land(GameWindow.SCREEN_WIDTH);
 		speed = new FixedSpeed(diff);
 		score = new ScoreManager(speed);
-		replayButtonImage = Resource.getResouceImage("res/viewImages/replay_button.png");
-		gameOverButtonImage = Resource.getResouceImage("res/viewImages/gameover_text.png");
 		enemiesManager = new EnemiesManager(mainCharacter, speed);
 		clouds = new Sky(GameWindow.SCREEN_WIDTH);
 	}
@@ -87,8 +81,6 @@ public class Control extends JPanel implements Controller, KeyListener{
 			enemiesManager.update();
 			speed.updateSpeed();
 			if (enemiesManager.isCollision()) {
-				
-				
 				gameState = GAME_OVER_STATE;
 				mainCharacter.dead(true);
 				//this.gameOver();
@@ -111,11 +103,10 @@ public class Control extends JPanel implements Controller, KeyListener{
 			
 			drawAll(g);
 			g.setColor(Color.BLUE);
-			g.drawString("Hi " + score.getFinalScore(), 500, 20); 
-			g.drawImage(gameOverButtonImage, 180, 30, null);
-			g.drawImage(replayButtonImage, 263, 50, null);
-	
-			this.gameOver();
+			g.drawString("Hi " /*+ score.getHightScore*/ + score.getFinalScore(), 500, 20); 
+
+			gameOver();
+			resetGame();
 			
 			new LoginWindow(this);
 			//TODO aprire finestra di login e collegarci le linee sottostanti
@@ -138,6 +129,9 @@ public class Control extends JPanel implements Controller, KeyListener{
 		}
 	}
 	
+	/**
+	 * @param name
+	 */
 	public void addToRanking(String name) {
 		score.addScore(name);
 		score.stampa();
@@ -159,20 +153,12 @@ public class Control extends JPanel implements Controller, KeyListener{
 	public void keyPressed(KeyEvent e) {
 		if (!isKeyPressed) {
 			isKeyPressed = true;
-			switch (gameState) {
-			case GAME_PLAYING_STATE:
+			if (gameState == GAME_PLAYING_STATE) {
 				if (e.getKeyCode() == KeyEvent.VK_SPACE) {
 					mainCharacter.jump();
 				} else if (e.getKeyCode() == KeyEvent.VK_DOWN) {
 					mainCharacter.down(true);
 				}
-				break;
-			case GAME_OVER_STATE:
-				if (e.getKeyCode() == KeyEvent.VK_SPACE) {
-					gameState = GAME_PLAYING_STATE;
-					resetGame();
-				}
-				break;
 			}
 		}
 	}
@@ -198,7 +184,7 @@ public class Control extends JPanel implements Controller, KeyListener{
 	/**
 	 * 
 	 */
-	private void resetGame() {
+	public void resetGame() {
 		enemiesManager.reset();
 		mainCharacter.dead(false);
 		mainCharacter.reset();
