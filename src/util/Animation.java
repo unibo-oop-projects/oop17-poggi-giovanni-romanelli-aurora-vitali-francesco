@@ -7,34 +7,44 @@ import java.util.List;
 /**
  * @author FRANCESCO VITALI, POGGI GIOVANNI
  *
- * This class manage the animation of the main character and choose when use each frame.
+ * This class manage the animation of the main character
+ * and choose when use each frame.
  */
 public class Animation {
-	
+
 	/**
-	 * The following fields, in order of declaration, are used to save in a list all frame of the main character,
-	 * to save the time to wait before change the frame of the main character, to save the current frame that the
-	 * game use, to save the previous time of the running game.
+	 * This field save in a list all frame of the main character.
 	 */
 	private List<BufferedImage> list;
-	private long deltaTime;
-	private int currentFrame = 0;
-	private long previousTime;
-	
 	/**
-	 * Prepare the field to use to create the animation of the main character.
-	 * 
-	 * @param deltaTime
-	 * 				delta time is the time to wait to change frame of the main character
+	 * This field save the time to wait before change the frame
+	 * of the main character.
 	 */
-	public Animation(int deltaTime) {
+	private long deltaTime;
+	/**
+	 * This field save the current frame that the game use.
+	 */
+	private int currentFrame = 0;
+	/**
+	 * This field save the previous time of the running game.
+	 */
+	private long previousTime;
+
+	/**
+	 * Prepare the field to use to create the animation
+	 * of the main character.
+	 * @param deltaTime is the time to wait to change frame
+	 * of the main character
+	 */
+	public Animation(final int deltaTime) {
 		this.deltaTime = deltaTime;
 		list = new ArrayList<BufferedImage>();
 		previousTime = 0;
 	}
 
 	/**
-	 * This method change the frame of the main character if the delta time is passed. 
+	 * This method change the frame of the main character
+	 * if the delta time is passed.
 	 */
 	public void updateFrame() {
 		if (System.currentTimeMillis() - previousTime >= deltaTime) {
@@ -48,17 +58,14 @@ public class Animation {
 
 	/**
 	 * This method add a frame in the list of all frame.
-	 * 
-	 * @param image
-	 * 				the frame to add
+	 * @param image the frame to add
 	 */
-	public void addFrame(BufferedImage image) {
+	public void addFrame(final BufferedImage image) {
 		list.add(image);
 	}
 
 	/**
 	 * This method return the current frame that the game is using.
-	 * 
 	 * @return a frame
 	 */
 	public BufferedImage getFrame() {

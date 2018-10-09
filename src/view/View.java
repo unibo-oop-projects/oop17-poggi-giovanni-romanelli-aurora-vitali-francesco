@@ -3,16 +3,19 @@ package view;
 import util.Difficulty;
 
 /**
- * @author POGGI GIOVANNI, FRANCESCO VITALI
+ * @author GIOVANNI POGGI, FRANCESCO VITALI, AURORA ROMANELLI
  *
  */
 public interface View {
-	
-	/**
-	 * This method start the game.
-	 */
-	public void startGame();
 
-	void startFixedGame(Difficulty diff);
+    /**
+     * This method start the game.
+     */
+    void startGame();
 
+    /**
+     * This method star the game in fixed mode.
+     * @param diff the difficult of the game.
+     */
+    void startFixedGame(Difficulty diff);
 }
