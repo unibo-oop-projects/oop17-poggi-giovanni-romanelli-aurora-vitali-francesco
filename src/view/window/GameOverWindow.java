@@ -9,9 +9,11 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 
 /**
- * Class that manage a window for the user to insert himself in the ranking.
+ * This class creates and runs the window of the game when the game is over.
+ * Furthermore it interacts with the Model classes through Control class for example
+ * for saving final scores.
+ * 
  * @author AURORA ROMANELLI, FRANCESCO VITALI
- *
  */
 public class GameOverWindow extends JFrame {
 

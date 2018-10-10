@@ -5,17 +5,12 @@ import javax.swing.JFrame;
 import util.Difficulty;
 
 /**
-<<<<<<< HEAD
- * @author POGGI GIOVANNI, FRANCESCO VITALI
- *
- * This class create, manage and run the window of the game.
-=======
+
  * This class creates, manages and runs the window of the running game, with two constructors:
  * one starts the game with a speed that grows exponentially, the other with a speed relative to
  * the value of the parameter diff.
  * 
- * @author FRANCESCO VITALI, AURORA ROMANELLI
->>>>>>> 59796f2abb8df17c019ac0603bd14b20689d6a52
+ * @author FRANCESCO VITALI
  */
 public class GameWindow extends JFrame {
 
