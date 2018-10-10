@@ -1,4 +1,4 @@
-package view.window;
+package view.windows;
 
 import controller.game.Control;
 import javax.swing.JFrame;

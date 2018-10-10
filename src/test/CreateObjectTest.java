@@ -8,7 +8,7 @@ import game.mainCharacter.Trex;
 import game.speed.ProgressiveSpeed;
 import game.speed.SpeedManager;
 import org.junit.Test;
-import view.window.GameWindow;
+import view.windows.GameWindow;
 
 import static org.junit.Assert.assertTrue;
 

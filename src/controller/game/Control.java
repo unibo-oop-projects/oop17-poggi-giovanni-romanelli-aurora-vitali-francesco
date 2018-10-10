@@ -18,8 +18,8 @@ import java.awt.event.KeyListener;
 import javax.swing.JPanel;
 
 import util.Difficulty;
-import view.window.GameOverWindow;
-import view.window.GameWindow;
+import view.windows.GameOverWindow;
+import view.windows.GameWindow;
 
 /**
  * The Control class is the main controller of the game, connecting the view and the model.
