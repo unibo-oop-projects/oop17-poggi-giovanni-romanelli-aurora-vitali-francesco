@@ -1,12 +1,11 @@
- package controller.game;
+package controller.game;
 
 import game.enemiesManager.EnemiesManager;
 import game.environment.Land;
 import game.environment.Sky;
 import game.mainCharacter.MainCharacter;
 import game.mainCharacter.Trex;
-import game.score.RankingManager;
-import game.score.ScoreManager;
+import game.score.MyScoreManager;
 import game.speed.FixedSpeed;
 import game.speed.ProgressiveSpeed;
 import game.speed.Run;
@@ -23,7 +22,7 @@ import view.window.GameOverWindow;
 import view.window.GameWindow;
 
 /**
- * The Control class is the
+ * The Control class is the main controller of the game, connecting the view and the model.
  * 
  * @author FRANCESCO VITALI, AURORA ROMANELLI
  */
@@ -34,18 +33,18 @@ public class Control extends JPanel implements Controller, KeyListener {
   private static final int GAME_PLAYING_STATE = 0;
   private static final int GAME_OVER_STATE = 1;
   
-  private Land land;
-  private MainCharacter mainCharacter;
-  private EnemiesManager enemiesManager;
-  private SpeedManager speed;
-  private ScoreManager score;
-  private Sky clouds;
+  private final Land land;
+  private final MainCharacter mainCharacter;
+  private final EnemiesManager enemiesManager;
+  private final SpeedManager speed;
+  private final MyScoreManager score;
+  private final Sky clouds;
   private boolean isKeyPressed;
   private int gameState;
-  private Run run;
+  private final Run run;
 
   /**
-   * 
+   * Constructor for the classic mode.
    */
   public Control() {
     run = new Run(this);
@@ -53,21 +52,22 @@ public class Control extends JPanel implements Controller, KeyListener {
     mainCharacter = new Trex();
     land = new Land(GameWindow.SCREEN_WIDTH);
     speed = new ProgressiveSpeed();
-    score = new ScoreManager(speed);
+    score = new MyScoreManager(speed);
     enemiesManager = new EnemiesManager(mainCharacter, speed);
     clouds = new Sky(GameWindow.SCREEN_WIDTH);
   }
 
   /**
-    * @param diff
+   * Constructor for the fixed difficulty mode.
+    * @param diff difficulty of the game.
     */
-  public Control(Difficulty diff) {
+  public Control(final Difficulty diff) {
     run = new Run(this);
     gameState = GAME_PLAYING_STATE;
     mainCharacter = new Trex();
     land = new Land(GameWindow.SCREEN_WIDTH);
     speed = new FixedSpeed(diff);
-    score = new ScoreManager(speed);
+    score = new MyScoreManager(speed);
     enemiesManager = new EnemiesManager(mainCharacter, speed);
     clouds = new Sky(GameWindow.SCREEN_WIDTH);
   }
@@ -122,28 +122,25 @@ public class Control extends JPanel implements Controller, KeyListener {
   @Override
   public void keyTyped(final KeyEvent e) {}
 
-  /**
-   * @param g
-   */
+  @Override
   public void paint(final Graphics g) {
     g.setColor(Color.decode("#f7f7f7"));
     g.fillRect(0, 0, getWidth(), getHeight());
-    RankingManager scores = new RankingManager(); // da rivedere
                
     switch (gameState) {
       case GAME_PLAYING_STATE:
         drawAll(g);
         g.setColor(Color.BLACK);
         
-        g.drawString("HI: " + scores.getScoreAtPosition(0)
+        g.drawString("HI: " + score.getRanking().getScoreAtPosition(0)
             + "  " + score.getScore(), 500, 20); 
         break;
         
       case GAME_OVER_STATE:
         drawAll(g);
         g.setColor(Color.BLUE);
-        g.drawString("HI: " + scores.getScoreAtPosition(0)
-            + "  " + score.getFinalScore(), 500, 20);
+        g.drawString("HI: " + score.getRanking().getScoreAtPosition(0)
+            + "  " + score.getScore(), 500, 20);
 
         gameOver();
         new GameOverWindow(this);
@@ -154,11 +151,12 @@ public class Control extends JPanel implements Controller, KeyListener {
     }
   }
 
-  private void drawAll(Graphics g) {
+  private void drawAll(final Graphics g) {
     clouds.drawEnvironment(g);
     land.drawEnvironment(g);
     enemiesManager.drawEnvironment(g);
     mainCharacter.draw(g);
+    score.incrementScore();
   }
 
   @Override
@@ -172,11 +170,20 @@ public class Control extends JPanel implements Controller, KeyListener {
   }
 
   /**
-   * @param name
+   * Method that insert the player in the ranking.
+   * @param name of the player.
    */
-  public void addToRanking(String name) {
+  public void addToRanking(final String name) {
     score.addScore(name);
-    score.stampa();
+    
+  }
+  
+  /**
+   * Getter.
+ * @return the score manager.
+ */
+  public MyScoreManager getScoreManager() {
+    return score;
   }
 
 }

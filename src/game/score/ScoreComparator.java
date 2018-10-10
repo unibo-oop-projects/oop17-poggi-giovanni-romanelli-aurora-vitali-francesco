@@ -9,6 +9,7 @@ import java.util.Comparator;
  */
 public class ScoreComparator implements Comparator<HighScore> {
 
+  @Override
   public int compare(final HighScore score1, final HighScore score2) {
 
     final int sc1 = score1.getScore();

@@ -6,17 +6,6 @@ package game.speed;
  */
 public interface SpeedManager {
 
-
-  /**
-   * .
-   */
-  public void reset();
-
-  /**
-  * Initiate
-  */
-  public void start();
-
   /** 
    * getter.
    * @return Speed 
@@ -24,9 +13,14 @@ public interface SpeedManager {
   public double getSpeed();
 
   /**
-   * 
+   * Update the speed.
    */
   public void updateSpeed();
+
+  /**
+  * Reset the speed manager parameters.
+  */
+  void reset();
 
 
 }

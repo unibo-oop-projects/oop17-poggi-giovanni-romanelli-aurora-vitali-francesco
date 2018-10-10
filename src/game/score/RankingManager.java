@@ -2,7 +2,6 @@ package game.score;
 
 
 import game.score.HighScore;
-
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -12,6 +11,7 @@ import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 
 /**
  * @author ROMANELLI AURORA
@@ -22,9 +22,8 @@ public class RankingManager {
     private ArrayList<HighScore> scores;
 
     // The name of the file where the highscores will be saved
-    private static final String HIGHSCORE_FILE = "/ranking/scores.dat";
-    private static final String HIGHSCORE_FILE_LONG = "res/ranking/scores.dat";
-
+    private static final String HIGHSCORE_FILE = "scores.dat";
+    
     //Initialising an in and outputStream for working with the file
     ObjectOutputStream outputStream = null;
     ObjectInputStream inputStream = null;
@@ -47,7 +46,6 @@ public class RankingManager {
     }
     
     public void addScore(String name, int score) {
-        //loadScoreFile();
         scores.add(new HighScore(name, score));
         sort();
         if(scores.size()==11) {
@@ -55,50 +53,7 @@ public class RankingManager {
         }
         updateScoreFile();
 }
-    
-   /* public void loadScoreFileOld() {
-        try {
-        	inputStream = new ObjectInputStream(new FileInputStream(HIGHSCORE_FILE_LONG));
-        	//inputStream = new ObjectInputStream(this.getClass().getResourceAsStream(HIGHSCORE_FILE));
-            scores = (ArrayList<HighScore>) inputStream.readObject();
-        	
-        } catch (FileNotFoundException e) {
-            System.out.println("[Laad] FNF Error: " + e.getMessage());
-        } catch (IOException e) {
-            //System.out.println("[Laad] IO Error11: " + e.getMessage());
-        } catch (ClassNotFoundException e) {
-            System.out.println("[Laad] CNF Error: " + e.getMessage());
-        } finally {
-            try {
-                if (outputStream != null) {
-                    outputStream.flush();
-                    outputStream.close();
-                }
-            } catch (IOException e) {
-                System.out.println("[Laad] IO Error2: " + e.getMessage());
-            }
-        }
-}*/
-    
-    /*public void updateScoreFileOld() {
-        try {
-            outputStream = new ObjectOutputStream(new FileOutputStream(HIGHSCORE_FILE_LONG));
-            outputStream.writeObject(scores);
-        } catch (FileNotFoundException e) {
-            System.out.println("[Update] FNF Error: " + e.getMessage() + ",the program will try and make a new file");
-        } catch (IOException e) {
-            System.out.println("[Update] IO Error3: " + e.getMessage());
-        } finally {
-            try {
-                if (outputStream != null) {
-                    outputStream.flush();
-                    outputStream.close();
-                }
-            } catch (IOException e) {
-                System.out.println("[Update] Error: " + e.getMessage());
-            }
-        }
-}*/
+
     
     /**
      * @return
@@ -143,7 +98,7 @@ public class RankingManager {
     	
     }
     
-    public void clear() { //per test, da finire
+    public void clear() { //per test
     	String jarPath = "";
         String completePath = "";
         try {
@@ -152,7 +107,7 @@ public class RankingManager {
             e1.printStackTrace();
         }
         completePath = jarPath.substring(0, jarPath.lastIndexOf("/")) 
-                + sp + "scores.dat";
+                + sp + HIGHSCORE_FILE;
         File f = new File(completePath);
         if (f.exists()){
             try {
@@ -172,7 +127,7 @@ public class RankingManager {
             e1.printStackTrace();
         }
         completePath = jarPath.substring(0, jarPath.lastIndexOf("/")) 
-                + sp + "scores.dat";
+                + sp + HIGHSCORE_FILE;
         File f = new File(completePath);
         return f.exists();
     }
@@ -196,20 +151,14 @@ public class RankingManager {
                     }
                                    // construct a File within the same folder of this jar, or of this class. 
                     String completePath = jarPath.substring(0, jarPath.lastIndexOf("/")) 
-                            + sp + "scores.dat";
+                            + sp + HIGHSCORE_FILE;
      
                                    //Note: here we have an URL, so it contains only "/". To extract the parent 
                                    //folder path we use "lastIndexOf("/")".
                                    //but, for constructing a File path, we use File.seperator of each platform. 
                     File f = new File(completePath);
                     try {
-                        if (!f.exists() && !f.createNewFile()) {
-                            //System.out.println("File doesn't exist, and creating file with path: " + completePath + " failed. ");
-                             
-                        } else {
-                            //System.out.println("Input data exists, or file with path " + completePath + " created successfully. ");
-                            //System.out.println("Absolute Path: " + f.getAbsolutePath());
-                            //System.out.println("Path: " + f.getPath());
+                        if (f.exists() || f.createNewFile()) {
                             ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(f));
                             out.writeObject(scores);
                             out.close();
@@ -234,7 +183,7 @@ public class RankingManager {
                             e1.printStackTrace();
                         }
                         completePath = jarPath.substring(0, jarPath.lastIndexOf("/")) 
-                                + sp + "scores.dat";
+                                + sp + HIGHSCORE_FILE;
                         File f = new File(completePath);
                         if (f.exists()){
                             //System.out.println("File exists. ");

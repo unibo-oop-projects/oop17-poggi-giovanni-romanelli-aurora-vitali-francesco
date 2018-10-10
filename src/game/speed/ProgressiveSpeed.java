@@ -13,7 +13,7 @@ public class ProgressiveSpeed implements SpeedManager  {
   private double speed;
   private final Boolean mode;
   private double acceleration;
-  private float x;
+  private float base;
  
   /**
    * Constructor.
@@ -22,10 +22,11 @@ public class ProgressiveSpeed implements SpeedManager  {
   public ProgressiveSpeed() {
     this.speed = START_SPEED;
     this.acceleration = 0;
-    this.x = 0;
+    this.base = 0;
     this.mode = false;    
   }
-    @Override  
+  
+  @Override  
   public void updateSpeed() {
     if (mode == false) {
       if (speed < MAX_SPEED) {
@@ -34,18 +35,13 @@ public class ProgressiveSpeed implements SpeedManager  {
         speed = MAX_SPEED;
       }
     }
-  }    
-   
+  }   
+  
   @Override
   public void reset() {
     this.speed = START_SPEED;
     this.acceleration = 0;
-    this.x = 0;
-  }
-
-  @Override
-  public void start() {
-     
+    this.base = 0;
   }
 
   @Override
@@ -55,12 +51,12 @@ public class ProgressiveSpeed implements SpeedManager  {
 
   private double incAcceleration() {
     increaseX();
-    acceleration = ((Math.log(x + 1)) / (Math.log(2)));
+    acceleration = ((Math.log(base + 1)) / (Math.log(2)));
     return  acceleration;
   }
 
   private double increaseX() {
-    x += INC; 
-    return x;
+    base += INC; 
+    return base;
   }
 }

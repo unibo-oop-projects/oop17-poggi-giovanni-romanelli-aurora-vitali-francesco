@@ -13,7 +13,6 @@ public class Run implements Runnable {
 
   private volatile Thread thread;
   private final Control control;
-  private Boolean running = true;
 
   /**
    * Constructor.
@@ -29,22 +28,15 @@ public class Run implements Runnable {
   
 
   /**
-   * 
+   * Start the game thread.
    */
   public void startGame() {
     thread = new Thread(this);
     thread.start();
   }
 
- /**
-  * 
-  */
-  public void dead() {// Eliminare o fare fariabile IsRunning?
-    this.running = false;
-  }
-
- /**
-  * 
+  /**
+  * Stop the game thread.
   */
   public void stopGame() {
     thread = null;
