@@ -1,7 +1,9 @@
 package game.score;
 
+
 import game.score.HighScore;
 import java.io.*;
+
 import java.net.URLDecoder;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -168,7 +170,7 @@ public class HighScoreManager {
         return f.exists();
     }
     
-    private static final String sp = File.separator;
+    private String sp = File.separator;
     
     private void updateScoreFile() {
                      
