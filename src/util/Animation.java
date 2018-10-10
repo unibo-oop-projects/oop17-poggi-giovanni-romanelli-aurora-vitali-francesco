@@ -65,6 +65,7 @@ public class Animation {
 
   /**
    * This method returns the frame that the game is using.
+   * 
    * @return the current frame
    */
   public BufferedImage getFrame() {

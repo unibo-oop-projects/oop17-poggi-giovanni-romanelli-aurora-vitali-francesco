@@ -10,7 +10,6 @@ import javax.imageio.ImageIO;
 import sun.audio.AudioPlayer;
 import sun.audio.AudioStream;
 import util.Animation;
-import util.MainCharacterState;
 
 /**
  * @author FRANCESCO VITALI

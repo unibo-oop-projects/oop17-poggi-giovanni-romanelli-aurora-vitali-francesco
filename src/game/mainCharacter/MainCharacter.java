@@ -12,7 +12,10 @@ import java.awt.Rectangle;
 public abstract class MainCharacter {
 
   /**
-   * @param g 
+   * This class controls the state of the main character and draws the frame
+   * in a particular position with a particular appearance.
+   * @param g object from Graphics class that encapsulates state information needed for the basic
+   * rendering operations and here used for drawing the main character
    */
   public abstract void draw(Graphics g);
 
@@ -21,7 +24,7 @@ public abstract class MainCharacter {
    */
   public abstract void update();
 
-  /**
+  /** 
    * @return  
    */
   public abstract Rectangle getBound();

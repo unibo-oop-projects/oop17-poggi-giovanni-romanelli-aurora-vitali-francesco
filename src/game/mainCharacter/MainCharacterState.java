@@ -1,4 +1,4 @@
-package util;
+package game.mainCharacter;
 
 /**
  * This enum class lists the several states of the main character during the game.

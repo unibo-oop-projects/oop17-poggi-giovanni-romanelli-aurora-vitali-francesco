@@ -1,4 +1,4 @@
- package controller.game;
+package controller.game;
 
 import game.enemiesManager.EnemiesManager;
 import game.environment.Land;
