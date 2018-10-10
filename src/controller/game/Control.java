@@ -23,7 +23,7 @@ import view.window.GameOverWindow;
 import view.window.GameWindow;
 
 /**
- * The Control class is the
+ * The Control class is the class
  * 
  * @author FRANCESCO VITALI, AURORA ROMANELLI
  */

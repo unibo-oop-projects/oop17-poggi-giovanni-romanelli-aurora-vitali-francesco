@@ -65,10 +65,10 @@ public class Animation {
 
   /**
    * This method returns the frame that the game is using.
-   * 
-   * @return the current frame
+   *  @return the current frame
    */
   public BufferedImage getFrame() {
     return list.get(currentFrame);
   }
+  
 }

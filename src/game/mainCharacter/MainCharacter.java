@@ -15,7 +15,7 @@ public abstract class MainCharacter {
    * This class controls the state of the main character and draws the frame
    * in a particular position with a particular appearance.
    * @param g object from Graphics class that encapsulates state information needed for the basic
-   * rendering operations and here used for drawing the main character
+   * rendering operations and here used for drawing the main character.
    */
   public abstract void draw(Graphics g);
 

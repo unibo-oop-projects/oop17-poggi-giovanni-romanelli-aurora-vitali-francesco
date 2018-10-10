@@ -12,6 +12,8 @@ import sun.audio.AudioStream;
 import util.Animation;
 
 /**
+ * The Trex class, extending MainCharacter class, manages the main character's operation
+ * 
  * @author FRANCESCO VITALI
  *
  */
