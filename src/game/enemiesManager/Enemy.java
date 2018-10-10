@@ -1,4 +1,4 @@
-package game.enemiesManager;
+package game.enemiesmanager;
 
 import java.awt.Graphics;
 import java.awt.Rectangle;
@@ -17,6 +17,7 @@ public abstract class Enemy {
    * @param speed of the game.
    */
   public abstract void update(double speed);
+  
   /**
    * This method draw the environment of the game.
    * @param env is the environment of all element of the game.

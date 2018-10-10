@@ -1,4 +1,4 @@
-package game.enemiesManager;
+package game.enemiesmanager;
 
 import java.awt.Graphics;
 import java.awt.Rectangle;
@@ -37,6 +37,7 @@ public class Cactus extends Enemy {
    * This field save the rectangle to put the cactus' image.
    */
   private Rectangle rectangle;
+  
   /**
    * Prepare the fields to use.
    * @param positionX set the x position of cactus.

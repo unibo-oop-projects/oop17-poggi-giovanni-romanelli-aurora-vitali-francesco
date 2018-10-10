@@ -1,14 +1,16 @@
-package game.enemiesManager;
+package game.enemiesmanager;
 
+import game.maincharacter.MainCharacter;
+import game.speed.SpeedManager;
 import java.awt.Graphics;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+
 import javax.imageio.ImageIO;
-import game.mainCharacter.MainCharacter;
-import game.speed.SpeedManager;
+
 
 /**
  * This class manage the enemy of the game, it create, delete and draw an enemy.
@@ -41,6 +43,7 @@ public class EnemiesManager {
    * This field save the speed of the game.
    */
   private SpeedManager speed;
+  
   /**
    * This constructor prepare a random number, upload two different
    * type of cactus' image, create an array list with all enemies,
@@ -52,8 +55,10 @@ public class EnemiesManager {
     rand = new Random();
     this.speed = speed;
     try {
-      cactus1 = ImageIO.read(this.getClass().getResourceAsStream("/game/enemiesManager/cactus1.png"));
-      cactus2 = ImageIO.read(this.getClass().getResourceAsStream("/game/enemiesManager/cactus2.png"));
+      cactus1 = ImageIO.read(this.getClass()
+            .getResourceAsStream("/game/enemiesManager/cactus1.png"));
+      cactus2 = ImageIO.read(this.getClass()
+            .getResourceAsStream("/game/enemiesManager/cactus2.png"));
     } catch (IOException e) {
       System.out.println("Enemy .png Error: " + e.getMessage());
     }    
