@@ -5,11 +5,13 @@ import javax.swing.JFrame;
 import util.Difficulty;
 
 /**
- * This class create, manage and run the window of the game.
+ * This class creates, manages and runs the window of the running game, with two constructors:
+ * one starts the game with a speed that grows exponentially, the other with a speed relative to
+ * the value of the parameter diff.
  * 
  * @author FRANCESCO VITALI, AURORA ROMANELLI
  */
-public class GameWindow extends JFrame implements View {
+public class GameWindow extends JFrame {
 
   /**
    * Serial version UID of the class GameWindow.
@@ -19,10 +21,10 @@ public class GameWindow extends JFrame implements View {
   /**
    * The following fields, in order of declaration, are used to
    * save the width of the screen and the
-   * field gameScreen of control class.
+   * field control from class Control.
    */
   public static final int SCREEN_WIDTH = 575;
-  private Control gameScreen;
+  private Control control;
 
   /**
    * Create and manage the window of the game.
@@ -35,21 +37,26 @@ public class GameWindow extends JFrame implements View {
     setResizable(false);
   }
 
-  @Override
+  /**
+   * This method starts the game by calling the class Control.
+   */
   public void startGame() {
-    gameScreen = new Control();
-    addKeyListener(gameScreen);
-    add(gameScreen);
+    this.control = new Control();
+    addKeyListener(this.control);
+    add(this.control);
     setVisible(true);
-    gameScreen.gameStart();
+    this.control.gameStart();
   }
 
-  @Override
+  /**
+   * This method starts the game in fixed mode.
+   * @param diff the difficulty of the game.
+   */
   public void startFixedGame(Difficulty diff) {
-    gameScreen = new Control(diff);
-    addKeyListener(gameScreen);
-    add(gameScreen);
+    this.control = new Control(diff);
+    addKeyListener(this.control);
+    add(this.control);
     setVisible(true);
-    gameScreen.gameStart();
+    this.control.gameStart();
   }
 }

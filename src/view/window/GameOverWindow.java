@@ -1,29 +1,12 @@
 package view.window;
 
-import java.io.IOException;
-import java.util.concurrent.ThreadFactory;
-
-import javax.swing.JFrame;
-
-import com.sun.org.apache.xalan.internal.xslt.Process;
-
-import application.GameInit;
 import controller.game.Control;
 
-import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import javax.swing.*;
-
-import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.scene.layout.Pane;
-import javafx.stage.Stage;
-import javafx.stage.StageStyle;
-import view.sceneLoader.FXMLPath;
-import view.sceneLoader.SceneLoader;
+import java.awt.FlowLayout;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JTextField;
 
 /**
  * 
@@ -31,7 +14,7 @@ import view.sceneLoader.SceneLoader;
  */
 public class GameOverWindow extends JFrame {
   /**
-   * 
+   * The camp serialVersionUID is necessary for the correct operation of the view.
    */
   private static final long serialVersionUID = 1L;
 
@@ -40,7 +23,6 @@ public class GameOverWindow extends JFrame {
    * field control of control class.
    */
   public static final int SCREEN_WIDTH = 475;
-//  private Control control;
   private JTextField text = new JTextField(10);
   private JLabel label = new JLabel("You lose, here write your name: ");
   private JButton savePlayerNameButton = new JButton("Enter");
@@ -55,7 +37,6 @@ public class GameOverWindow extends JFrame {
   public GameOverWindow(Control control) {
 
     super("Game Over");
-//    this.control = control;
     
     savePlayerNameButton.addActionListener(e -> {
       control.addToRanking(text.getText());
