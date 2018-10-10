@@ -31,9 +31,10 @@ public class Control extends JPanel implements Controller, KeyListener {
 
   private static final long serialVersionUID = 1L;
   
-  private static final int GAME_PLAYING_STATE = 0;
-  private static final int GAME_OVER_STATE = 1;
-  
+  private static final int START_GAME_STATE = 0;
+  private static final int GAME_PLAYING_STATE = 1;
+  private static final int GAME_OVER_STATE = 2;
+
   private Land land;
   private MainCharacter mainCharacter;
   private EnemiesManager enemiesManager;
@@ -49,7 +50,7 @@ public class Control extends JPanel implements Controller, KeyListener {
    */
   public Control() {
     run = new Run(this);
-    gameState = GAME_PLAYING_STATE;
+    gameState = START_GAME_STATE;
     mainCharacter = new Trex();
     land = new Land(GameWindow.SCREEN_WIDTH);
     speed = new ProgressiveSpeed();
@@ -63,7 +64,7 @@ public class Control extends JPanel implements Controller, KeyListener {
     */
   public Control(Difficulty diff) {
     run = new Run(this);
-    gameState = GAME_PLAYING_STATE;
+    gameState = START_GAME_STATE;
     mainCharacter = new Trex();
     land = new Land(GameWindow.SCREEN_WIDTH);
     speed = new FixedSpeed(diff);
@@ -101,12 +102,23 @@ public class Control extends JPanel implements Controller, KeyListener {
   public void keyPressed(final KeyEvent e) {
     if (!isKeyPressed) {
       isKeyPressed = true;
-      if (gameState == GAME_PLAYING_STATE) {
-        if (e.getKeyCode() == KeyEvent.VK_SPACE) {
-          mainCharacter.jump();
-        } else if (e.getKeyCode() == KeyEvent.VK_DOWN) {
-          mainCharacter.down(true);
-        }
+      
+      switch (gameState) {
+        case START_GAME_STATE:
+          if (e.getKeyCode() == KeyEvent.VK_SPACE) {
+            mainCharacter.jump();
+            gameState = GAME_PLAYING_STATE;
+          }
+          break;
+        case GAME_PLAYING_STATE:
+          if (e.getKeyCode() == KeyEvent.VK_SPACE) {
+            mainCharacter.jump();
+          } else if (e.getKeyCode() == KeyEvent.VK_DOWN) {
+            mainCharacter.down(true);
+          }
+          break;
+        default:
+          break;
       }
     }
   }
@@ -128,29 +140,20 @@ public class Control extends JPanel implements Controller, KeyListener {
   public void paint(final Graphics g) {
     g.setColor(Color.decode("#f7f7f7"));
     g.fillRect(0, 0, getWidth(), getHeight());
+    drawAll(g);
     RankingManager scores = new RankingManager(); // da rivedere
-               
-    switch (gameState) {
-      case GAME_PLAYING_STATE:
-        drawAll(g);
-        g.setColor(Color.BLACK);
+    if (gameState == GAME_PLAYING_STATE) {
+      g.setColor(Color.BLACK);
         
-        g.drawString("HI: " + scores.getScoreAtPosition(0)
+      g.drawString("HI: " + scores.getScoreAtPosition(0)
             + "  " + score.getScore(), 500, 20); 
-        break;
-        
-      case GAME_OVER_STATE:
-        drawAll(g);
-        g.setColor(Color.BLUE);
-        g.drawString("HI: " + scores.getScoreAtPosition(0)
-            + "  " + score.getFinalScore(), 500, 20);
+    } else if (gameState == GAME_OVER_STATE) {
+      g.setColor(Color.BLUE);
+      g.drawString("HI: " + scores.getScoreAtPosition(0)
+          + "  " + score.getFinalScore(), 500, 20);
 
-        gameOver();
-        new GameOverWindow(this);
-        break;
-        
-      default:
-        break;
+      gameOver();
+      new GameOverWindow(this);
     }
   }
 
@@ -171,9 +174,7 @@ public class Control extends JPanel implements Controller, KeyListener {
     score.reset();
   }
 
-  /**
-   * @param name
-   */
+  @Override
   public void addToRanking(String name) {
     score.addScore(name);
     score.stampa();

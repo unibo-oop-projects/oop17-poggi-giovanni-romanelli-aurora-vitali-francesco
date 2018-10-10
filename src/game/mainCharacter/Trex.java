@@ -69,9 +69,7 @@ public class Trex extends MainCharacter {
     }
   }
 
-  /**
-   * @param g
-   */
+  @Override
   public void draw(Graphics g) {
     switch (state) {    
       case NORMAL_RUN:
@@ -91,9 +89,7 @@ public class Trex extends MainCharacter {
     }
   }
 
-  /**
-   * 
-   */
+  @Override
   public void update() {
     normalRunAnim.updateFrame();
     downRunAnim.updateFrame();
@@ -108,9 +104,7 @@ public class Trex extends MainCharacter {
     }
   }
 
-  /**
-   * 
-   */
+  @Override
   public void jump() {
     if (posY >= LAND_POSY) {
       try {
@@ -125,9 +119,7 @@ public class Trex extends MainCharacter {
     }
   }
 
-  /**
-   * @param isDown
-   */
+  @Override
   public void down(boolean isDown) {
     if (state == MainCharacterState.JUMPING) {
       return;
@@ -139,9 +131,7 @@ public class Trex extends MainCharacter {
     }
   }
 
-  /**
-   * @return
-   */
+  @Override
   public Rectangle getBound() {
     //rectBound = new Rectangle();
     if (state == MainCharacterState.DOWN_RUN) {
@@ -158,9 +148,7 @@ public class Trex extends MainCharacter {
     return rectBound;
   }
 
-  /**
-   * @param isDeath
-   */
+  @Override
   public void dead(boolean isDeath) {
     if (isDeath) {
       try {
@@ -175,9 +163,7 @@ public class Trex extends MainCharacter {
     }
   }
 
-  /**
-   * 
-   */
+  @Override
   public void reset() {
     posY = LAND_POSY;
   }
