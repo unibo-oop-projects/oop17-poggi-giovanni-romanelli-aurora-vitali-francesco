@@ -20,27 +20,34 @@ public abstract class MainCharacter {
   public abstract void draw(Graphics g);
 
   /**
-   * 
+   * This method update the frame of the main character using the class util.Animation based on
+   * the state of the main character.
    */
   public abstract void update();
 
-  /** 
-   * @return  
+  /** This method manages the size of the collision bound based on if the main character is
+   * running normally or jumping, or not.
+   * @return the bound of the main character in a variable from the class java.awt.Rectangle
    */
   public abstract Rectangle getBound();
     
   /**
-    * This method controls the main character's jumping state.
+    * This method controls the main character's jumping state and also the sound of the 
+    * operation.
     */
   public abstract void jump();
 
   /**
-   * @param isDown
+   * This method switches the state of main character from normal run to the run with the head
+   * down.
+   * @param isDown if true the method switches the state
    */
   public abstract void down(boolean isDown);
 
   /**
-   * @param isDeath
+   * This method switches the state of main character from normal run to his death state.
+   * It also manages the sound operation.
+   * @param isDeath if true the method switches the state
    */
   public abstract void dead(boolean isDeath);
 
