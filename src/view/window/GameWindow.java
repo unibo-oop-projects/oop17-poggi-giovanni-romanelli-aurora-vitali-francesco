@@ -9,7 +9,7 @@ import util.Difficulty;
  * one starts the game with a speed that grows exponentially, the other with a speed relative to
  * the value of the parameter diff.
  * 
- * @author FRANCESCO VITALI, AURORA ROMANELLI
+ * @author FRANCESCO VITALI
  */
 public class GameWindow extends JFrame {
 

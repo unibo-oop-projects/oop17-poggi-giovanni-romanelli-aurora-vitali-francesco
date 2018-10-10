@@ -9,6 +9,9 @@ import javax.swing.JLabel;
 import javax.swing.JTextField;
 
 /**
+ * This class creates and runs the window of the game when the game is over.
+ * Furthermore it interacts with the Model classes through Control class for example
+ * for saving final scores.
  * 
  * @author FRANCESCO VITALI
  */
@@ -23,20 +26,33 @@ public class GameOverWindow extends JFrame {
    * field control of control class.
    */
   public static final int SCREEN_WIDTH = 475;
-  private JTextField text = new JTextField(10);
-  private JLabel label = new JLabel("You lose, here write your name: ");
-  private JButton savePlayerNameButton = new JButton("Enter");
-  private JButton playAgainButton = new JButton("Play again");
-  private JButton backToMenuButton = new JButton("Exit");
+  private JLabel label;
+  private JTextField text;
+  private JButton savePlayerNameButton;
+  private JButton playAgainButton;
+  private JButton exit;
 
 
   /**
    * Create and manage the window when the game is over.
-   * @param control 
+   * @param control object from the class Control
    */
   public GameOverWindow(Control control) {
 
     super("Game Over");
+    
+    this.text = new JTextField(10);
+    this.label = new JLabel("YOU LOSE!! Here write your name: ");
+    this.savePlayerNameButton = new JButton("Enter");
+    this.playAgainButton = new JButton("Play again");
+    this.exit = new JButton("Exit");
+    
+    setSize(SCREEN_WIDTH, 100);
+    setLocation(450, 250);
+    setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    setResizable(false);
+    setVisible(true);
+    setLayout(new FlowLayout(FlowLayout.CENTER));
     
     savePlayerNameButton.addActionListener(e -> {
       control.addToRanking(text.getText());
@@ -49,20 +65,14 @@ public class GameOverWindow extends JFrame {
       control.gameStart(); 
     });
 
-    backToMenuButton.addActionListener(e -> {
+    exit.addActionListener(e -> {
       System.exit(0);
     });
 
-    setSize(SCREEN_WIDTH, 100);
-    setLocation(450, 250);
-    setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-    setResizable(false);
-    setVisible(true);
-    setLayout(new FlowLayout(FlowLayout.CENTER));
     add(label);
     add(text);
     add(savePlayerNameButton);
     add(playAgainButton);
-    add(backToMenuButton);
+    add(exit);
   }
 }
