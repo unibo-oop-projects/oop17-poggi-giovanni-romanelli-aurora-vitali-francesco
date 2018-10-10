@@ -12,7 +12,8 @@ import sun.audio.AudioStream;
 import util.Animation;
 
 /**
- * The Trex class, extending MainCharacter class, manages the main character's operation
+ * The Trex class, extending MainCharacter class, manages the main character's operations.
+ * 
  * 
  * @author FRANCESCO VITALI
  *
@@ -20,12 +21,12 @@ import util.Animation;
 public class Trex extends MainCharacter {
 
   /**
-   * 
+   * The main character's position in the land.
    */
   public static final int LAND_POSY = 80;
   
   /**
-   * 
+   * This constant determines the speed of the jump.
    */
   public static final double GRAVITY = 0.4;
 
@@ -41,7 +42,8 @@ public class Trex extends MainCharacter {
   private BufferedImage deathImage;
 
   /**
-   * 
+   * The Constructor initialize a Object from this class giving him a posx and a posy,
+   * a state of gaming and a bound to manage the collision between the Trex and the obstacles.
    */
   public Trex() {
     posX = 50;
@@ -134,7 +136,6 @@ public class Trex extends MainCharacter {
 
   @Override
   public Rectangle getBound() {
-    //rectBound = new Rectangle();
     if (state == MainCharacterState.DOWN_RUN) {
       rectBound.x = (int) posX + 5;
       rectBound.y = (int) posY + 20;
