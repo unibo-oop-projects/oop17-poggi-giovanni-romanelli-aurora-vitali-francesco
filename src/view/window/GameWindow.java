@@ -6,7 +6,7 @@ import javax.swing.JFrame;
 import util.Difficulty;
 
 /**
- * @author POGGI GIOVANNI, FRANCESCO VITALI, AURORA ROMANELLI
+ * @author FRANCESCO VITALI, AURORA ROMANELLI
  *
  * This class create, manage and run the window of the game.
  */
