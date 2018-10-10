@@ -10,9 +10,10 @@ import javax.imageio.ImageIO;
 import sun.audio.AudioPlayer;
 import sun.audio.AudioStream;
 import util.Animation;
-import util.MainCharacterState;
 
 /**
+ * The Trex class, extending MainCharacter class, manages the main character's operation
+ * 
  * @author FRANCESCO VITALI
  *
  */

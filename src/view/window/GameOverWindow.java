@@ -21,12 +21,12 @@ public class GameOverWindow extends JFrame {
   * Set the width of the window.
   */
   public static final int SCREEN_WIDTH = 475;
-  private JTextField text = new JTextField(10);
-  private JLabel label = new JLabel("Hey loser, write here your name: ");
-  private JTextArea ranking = new JTextArea(11,40);
-  private JButton savePlayerNameButton = new JButton("Enter");
-  private JButton playAgainButton = new JButton("Play again");
-  private JButton closeAllButton = new JButton("Exit");
+  private final JTextField text = new JTextField(10);
+  private final JLabel label = new JLabel("Hey loser, write here your name: ");
+  private final JTextArea ranking = new JTextArea(11,40);
+  private final JButton savePlayerNameButton = new JButton("Enter");
+  private final JButton playAgainButton = new JButton("Play again");
+  private final JButton closeAllButton = new JButton("Exit");
 
 
 
@@ -34,7 +34,7 @@ public class GameOverWindow extends JFrame {
    * Create and manage the window of the game.
    * @param control controller of the game.
    */
-  public GameOverWindow(Control control) {
+  public GameOverWindow(final Control control) {
 
     super("Game Over");
     setSize(SCREEN_WIDTH, 310);
