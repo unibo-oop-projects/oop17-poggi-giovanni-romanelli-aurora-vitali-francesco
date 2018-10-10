@@ -1,16 +1,9 @@
 package view.window;
 
-import java.io.IOException;
-
-import javax.swing.JFrame;
-
 import controller.game.Control;
-import controller.scene.ModeController;
-import game.speed.Run;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
+import java.io.IOException;
+import javax.swing.JFrame;
 import util.Difficulty;
-import view.sceneLoader.FXMLPath;
 
 /**
  * @author POGGI GIOVANNI, FRANCESCO VITALI, AURORA ROMANELLI
@@ -48,7 +41,7 @@ public class GameWindow extends JFrame implements View {
 		addKeyListener(gameScreen);
 		add(gameScreen);
 		setVisible(true);
-		gameScreen.startGame();
+		gameScreen.gameStart();
 	}
 
 	/**
@@ -60,7 +53,7 @@ public class GameWindow extends JFrame implements View {
 		addKeyListener(gameScreen);
 		add(gameScreen);
 		setVisible(true);
-		gameScreen.startGame();
+		gameScreen.gameStart();
 	}
 //	
 //	public void gameOver() {
