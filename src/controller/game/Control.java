@@ -30,9 +30,9 @@ public class Control extends JPanel implements Controller, KeyListener {
 
   private static final long serialVersionUID = 1L;
   
-  private static final int GAME_PLAYING_STATE = 0;
-  private static final int GAME_OVER_STATE = 1;
-  
+  private static final int START_GAME_STATE = 0;
+  private static final int GAME_PLAYING_STATE = 1;
+  private static final int GAME_OVER_STATE = 2;
   private final Land land;
   private final MainCharacter mainCharacter;
   private final EnemiesManager enemiesManager;
@@ -48,7 +48,7 @@ public class Control extends JPanel implements Controller, KeyListener {
    */
   public Control() {
     run = new Run(this);
-    gameState = GAME_PLAYING_STATE;
+    gameState = START_GAME_STATE;
     mainCharacter = new Trex();
     land = new Land(GameWindow.SCREEN_WIDTH);
     speed = new ProgressiveSpeed();
@@ -63,7 +63,7 @@ public class Control extends JPanel implements Controller, KeyListener {
     */
   public Control(final Difficulty diff) {
     run = new Run(this);
-    gameState = GAME_PLAYING_STATE;
+    gameState = START_GAME_STATE;
     mainCharacter = new Trex();
     land = new Land(GameWindow.SCREEN_WIDTH);
     speed = new FixedSpeed(diff);
@@ -101,12 +101,23 @@ public class Control extends JPanel implements Controller, KeyListener {
   public void keyPressed(final KeyEvent e) {
     if (!isKeyPressed) {
       isKeyPressed = true;
-      if (gameState == GAME_PLAYING_STATE) {
-        if (e.getKeyCode() == KeyEvent.VK_SPACE) {
-          mainCharacter.jump();
-        } else if (e.getKeyCode() == KeyEvent.VK_DOWN) {
-          mainCharacter.down(true);
-        }
+      
+      switch (gameState) {
+        case START_GAME_STATE:
+          if (e.getKeyCode() == KeyEvent.VK_SPACE) {
+            mainCharacter.jump();
+            gameState = GAME_PLAYING_STATE;
+          }
+          break;
+        case GAME_PLAYING_STATE:
+          if (e.getKeyCode() == KeyEvent.VK_SPACE) {
+            mainCharacter.jump();
+          } else if (e.getKeyCode() == KeyEvent.VK_DOWN) {
+            mainCharacter.down(true);
+          }
+          break;
+        default:
+          break;
       }
     }
   }
@@ -148,6 +159,7 @@ public class Control extends JPanel implements Controller, KeyListener {
         
       default:
         break;
+
     }
   }
 
