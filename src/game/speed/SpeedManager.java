@@ -26,7 +26,6 @@ public interface SpeedManager {
   /**
    * 
    */
-  
   public void updateSpeed();
 
 

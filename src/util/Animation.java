@@ -5,33 +5,33 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * This class manage the animation of the main character
- * and choose when use each frame.
+ * This class manages the animation of the main character
+ * and chooses when to use each frame.
  * 
  * @author FRANCESCO VITALI, POGGI GIOVANNI
  */
 public class Animation {
 
   /**
-   * This field save in a list all frame of the main character.
+   * This field saves in a list all frames of the main character.
    */
   private List<BufferedImage> list;
   /**
-   * This field save the time to wait before change the frame
+   * This field saves the time to wait before changing the frame
    * of the main character.
    */
   private long deltaTime;
   /**
-   * This field save the current frame that the game use.
+   * This field saves the current frame that the game uses.
    */
   private int currentFrame = 0;
   /**
-   * This field save the previous time of the running game.
+   * This field saves the previous time of the running game.
    */
   private long previousTime;
 
   /**
-   * Prepare the field to use to create the animation
+   * Prepares the field and creates the animation
    * of the main character.
    * @param deltaTime is the time to wait to change frame of the main character.
    */
@@ -42,7 +42,7 @@ public class Animation {
   }
 
   /**
-   * This method change the frame of the main character
+   * This method changes the frame of the main character
    * if the delta time is passed.
    */
   public void updateFrame() {
@@ -56,7 +56,7 @@ public class Animation {
   }
 
   /**
-   * This method add a frame in the list of all frame.
+   * This method adds a frame in the list of all frames.
    * @param image the frame to add
    */
   public void addFrame(final BufferedImage image) {
@@ -64,8 +64,8 @@ public class Animation {
   }
 
   /**
-   * This method return the current frame that the game is using.
-   * @return a frame
+   * This method returns the frame that the game is using.
+   * @return the current frame
    */
   public BufferedImage getFrame() {
     return list.get(currentFrame);

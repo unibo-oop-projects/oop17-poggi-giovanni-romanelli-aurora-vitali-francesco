@@ -8,10 +8,11 @@ package controller.game;
  *
  */
 public interface Controller {
+    
   /**
    * Method that launch the game's thread.
    */
-  public void startGame();
+  public void gameStart();
 
   /**
    * Method that kill the game's thread.
@@ -26,7 +27,7 @@ public interface Controller {
   /**
    * Method that include all reset (enemies, main character, score ...).
    */
-  public void resetGame();
+  public void gameReset();
 
   /**
    * Method that add a new player in the game ranking.

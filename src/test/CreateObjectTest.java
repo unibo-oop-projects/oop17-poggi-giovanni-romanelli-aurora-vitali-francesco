@@ -1,7 +1,5 @@
 package test;
 
-import org.junit.Test;
-
 import game.enemiesManager.EnemiesManager;
 import game.environment.Land;
 import game.environment.Sky;
@@ -9,6 +7,7 @@ import game.mainCharacter.MainCharacter;
 import game.mainCharacter.Trex;
 import game.speed.ProgressiveSpeed;
 import game.speed.SpeedManager;
+import org.junit.Test;
 import view.window.GameWindow;
 
 import static org.junit.Assert.assertTrue;

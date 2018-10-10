@@ -29,7 +29,7 @@ public class SceneLoader extends Application {
   }
   
   /**
-   * This method show the menù of the game.
+   * This method show the menï¿½ of the game.
    * @throws IOException if the method fails to save the field.
    */
   @FXML

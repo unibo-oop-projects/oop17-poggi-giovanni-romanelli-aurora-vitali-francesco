@@ -12,7 +12,7 @@ public class Run implements Runnable {
 
 
   private volatile Thread thread;
-  private final Control control; // FINAL?
+  private final Control control;
   private Boolean running = true;
 
   /**

@@ -24,6 +24,7 @@ public class Sky extends Ambientation {
    * This field save the image of cloud.
    */
   private BufferedImage cloud;
+  
   /**
    * Prepare all cloud to use in the game and set their position in the sky.
    * @param width of the game

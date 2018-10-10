@@ -29,7 +29,7 @@ import view.sceneLoader.SceneLoader;
  * @author FRANCESCO VITALI
  *
  */
-public class LoginWindow extends JFrame {
+public class GameOverWindow extends JFrame {
 	
 	/**
      * 
@@ -38,7 +38,7 @@ public class LoginWindow extends JFrame {
 
 	/**
 	 * The following fields, in order of declaration, are used to save the width of the screen and the
-	 * field gamescreen of control class.
+	 * field control of control class.
 	 */
 	public static final int SCREEN_WIDTH = 475;
 	private Control control;
@@ -54,9 +54,9 @@ public class LoginWindow extends JFrame {
 	 * @param control 
 	 * @throws IOException 
 	 */
-	public LoginWindow(Control control){
+	public GameOverWindow(Control control){
 		
-		super("Login");
+		super("Game Over");
 		this.control = control;
 		
 		savePlayerNameButton.addActionListener(e->{
@@ -66,9 +66,12 @@ public class LoginWindow extends JFrame {
 		});
 		
 		playAgainButton.addActionListener(e->{
-                        control.resetGame();
-                        control.startGame();
-                    	dispose();
+		        this.dispose();
+                        control.gameReset();
+                        control.gameStart();
+                        //this.hide();
+                        
+                    	//dispose();
                 
             });
 		

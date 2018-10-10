@@ -1,7 +1,7 @@
 package game.speed;
 
 /**
- * This Class manages the game mode eith the speed that increases progressively.
+ * This Class manages the game mode with the speed that increases progressively.
  * @author ROMANELLI AURORA
  *
  */

@@ -1,5 +1,6 @@
 package game.score;
 
+
 import game.score.HighScore;
 
 import java.io.File;
@@ -134,7 +135,12 @@ public class RankingManager {
      * @return
      */
     public int getScoreAtPosition(int i) {
+        if (!scores.isEmpty()) {
     	return scores.get(i).getScore();
+        }else {
+            return 0;
+        }
+    	
     }
     
     public void clear() { //per test, da finire
@@ -171,7 +177,7 @@ public class RankingManager {
         return f.exists();
     }
     
-    private static final String sp = File.separator;
+    private String sp = File.separator;
     
     private void updateScoreFile() {
                      

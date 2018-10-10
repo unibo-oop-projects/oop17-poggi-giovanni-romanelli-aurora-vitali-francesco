@@ -40,15 +40,19 @@ public class Land extends Ambientation {
    * This field is used to choose one random number from 1 to 3.
    */
   private final int seed = 3;
+  
   /**
    * Prepare the fields to use and set the all type of images' land.
    * @param width the width of the game.
    */
   public Land(final int width) {
     try {
-      firstSpriteOfLand = ImageIO.read(this.getClass().getResourceAsStream("/game/environment/land1.png"));
-      secondSpriteOfLand = ImageIO.read(this.getClass().getResourceAsStream("/game/environment/land2.png"));
-      thirdSpriteOfLand = ImageIO.read(this.getClass().getResourceAsStream("/game/environment/land3.png"));
+      firstSpriteOfLand = ImageIO.read(this.getClass()
+            .getResourceAsStream("/game/environment/land1.png"));
+      secondSpriteOfLand = ImageIO.read(this.getClass()
+            .getResourceAsStream("/game/environment/land2.png"));
+      thirdSpriteOfLand = ImageIO.read(this.getClass()
+            .getResourceAsStream("/game/environment/land3.png"));
     } catch (IOException e) {
       System.out.println("Land .png Error: " + e.getMessage());
     }
