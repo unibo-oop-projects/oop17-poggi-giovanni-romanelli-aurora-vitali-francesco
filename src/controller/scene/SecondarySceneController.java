@@ -4,7 +4,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-import game.score.HighScoreManager;
+import game.score.RankingManager;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -26,7 +26,7 @@ public class SecondarySceneController implements Initializable {
   @FXML
   private TextArea tablescore; 
 
-  private HighScoreManager manager = new HighScoreManager();
+  private RankingManager manager = new RankingManager();
   private String score = "";
 
   /**

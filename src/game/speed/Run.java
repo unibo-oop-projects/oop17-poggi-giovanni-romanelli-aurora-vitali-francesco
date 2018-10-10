@@ -16,7 +16,7 @@ public class Run implements Runnable {
   private Boolean running = true;
 
   /**
-   * 
+   * Constructor.
    * @param control 
    * 
    * 
@@ -26,29 +26,39 @@ public class Run implements Runnable {
     super();
     this.control = control;
   }
+  
 
-	public void dead() {
-		this.running = false;
-	}
-	
-	/**
-	 * 
-	 * 
-	 */
-	
+  /**
+   * 
+   */
+  public void startGame() {
+    thread = new Thread(this);
+    thread.start();
+  }
+
+ /**
+  * 
+  */
+  public void dead() {// Eliminare o fare fariabile IsRunning?
+    this.running = false;
+  }
+
+ /**
+  * 
+  */
   public void stopGame() {
     thread = null;
   }
 
   @Override
   public void run() {
-    int fps = 100;
-    long msPerFrame = 1000 * 1000000 / fps;
+    final int fps = 100;
+    final long msPerFrame = 1000 * 1000000 / fps;
     long lastTime = 0;
     long elapsed;
     int msSleep;
     int nanoSleep;
-    Thread thisThread = Thread.currentThread();
+    final Thread thisThread = Thread.currentThread();
     while (thread == thisThread) {
       control.gameUpdate();
       control.repaint();
@@ -61,18 +71,11 @@ public class Run implements Runnable {
       }
       try {
         Thread.sleep(msSleep, nanoSleep);
-      } catch (InterruptedException e) {
+      } catch (final InterruptedException e) {
         e.printStackTrace();
       }
       lastTime = System.nanoTime();
     }
   }
 
-  /**
-   * 
-   */
-  public void startGame() {
-    thread = new Thread(this);
-    thread.start();
-  }
 }

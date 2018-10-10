@@ -2,9 +2,8 @@ package game.score;
 
 import game.speed.SpeedManager;
 
-
 /**
- * 
+ * This class manage part of calculation of score.
  * @author ROMANELLI AURORA
  *
  */
@@ -12,15 +11,14 @@ public class ScoreManager implements Score {
 
   private Integer score;
   private int steps;
-  private final SpeedManager speed; //**final?**//
-  HighScoreManager hm = new HighScoreManager();
+  private final SpeedManager speed;
+  RankingManager hm = new RankingManager();
    
-    /**
-     * @param speed 
-     * 
-     *
-     */
-  public ScoreManager(SpeedManager speed) {
+  /**
+   * Constructor.
+   * @param speed for calculation because are connected to the speed
+   */
+  public ScoreManager(final SpeedManager speed) {
     this.score = 0;
     this.steps = 0;
     this.speed = speed;
@@ -40,7 +38,7 @@ public class ScoreManager implements Score {
 		//System.out.print(hm.getScores().toString()+"\n");
   }
 	
-  public void addScore(String name) { //*** TOGLIERE***//
+  public void addScore(final String name) { //*** TOGLIERE***//
 		
         /*hm.addScore("Bart",240);
         hm.addScore("Marge",300);
@@ -49,14 +47,15 @@ public class ScoreManager implements Score {
         hm.addScore(name,this.score);      
 	}
 
-    @Override
+  @Override
   public void reset() {
     this.score = 0;
   }
     
-	/**
-     * @return
-     */
+  /**
+   * To get score.
+   * @return score
+   */
 	//@Override
   public Integer getScore() {//**fare private e void***//
     if (steps >= 32 / (int)speed.getSpeed()) {

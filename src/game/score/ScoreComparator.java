@@ -2,19 +2,25 @@ package game.score;
 
 import java.util.Comparator;
 
-public class ScoreComparator implements Comparator<HighScore>{
-	public int compare(HighScore score1, HighScore score2) {
+/**
+ * Class to compare the score values to create the ranking.
+ * @author ROMANELLI AURORA
+ *
+ */
+public class ScoreComparator implements Comparator<HighScore> {
 
-        int sc1 = score1.getScore();
-        int sc2 = score2.getScore();
+  public int compare(final HighScore score1, final HighScore score2) {
 
-        if (sc1 > sc2){
-            return -1;
-        }else if (sc1 < sc2){
-            return +1;
-        }else{
-            return 0;
-        }
+    final int sc1 = score1.getScore();
+    final int sc2 = score2.getScore();
+
+    if (sc1 > sc2) {
+      return -1; 
+    } else if (sc1 < sc2) {
+      return +1;
+    } else {
+      return 0;
     }
+  }
 
 }

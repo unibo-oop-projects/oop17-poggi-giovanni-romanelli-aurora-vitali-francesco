@@ -73,7 +73,7 @@
             <Image url="@../../game/mainCharacter/trex_running2.png" />
          </image>
       </ImageView>
-      <Label layoutX="313.0" layoutY="69.0" text="Press Backspace">
+      <Label layoutX="313.0" layoutY="69.0" text="Press Space Bar">
          <font>
             <Font name="Gabriola" size="31.0" />
          </font>

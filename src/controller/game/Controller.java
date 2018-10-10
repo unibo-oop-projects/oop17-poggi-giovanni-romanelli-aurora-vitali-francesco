@@ -1,6 +1,5 @@
 package controller.game;
 
-import java.awt.Graphics;
 
 /**
  * Interface of Controller.

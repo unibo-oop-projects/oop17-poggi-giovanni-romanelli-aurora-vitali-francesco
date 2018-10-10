@@ -6,7 +6,7 @@ import org.junit.Assert;
 import org.junit.Test;
 
 import game.score.HighScore;
-import game.score.HighScoreManager;
+import game.score.RankingManager;
 
 
 /**
@@ -16,7 +16,7 @@ import game.score.HighScoreManager;
 public class GameDataTest {
 
 	private ArrayList<HighScore> scores;
-	HighScoreManager score = new HighScoreManager();
+	RankingManager score = new RankingManager();
 	
 	private void initializeList() {
 		scores =score.getScores();

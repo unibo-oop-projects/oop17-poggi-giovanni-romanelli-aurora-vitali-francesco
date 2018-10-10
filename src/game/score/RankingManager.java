@@ -1,19 +1,22 @@
 package game.score;
 
 import game.score.HighScore;
-import java.io.*;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
 import java.util.ArrayList;
 import java.util.Collections;
-
-
-
 
 /**
  * @author ROMANELLI AURORA
  *
  */
-public class HighScoreManager {
+public class RankingManager {
     // An arraylist of the type "score" we will use to work with the scores inside the class
     private ArrayList<HighScore> scores;
 
@@ -25,7 +28,7 @@ public class HighScoreManager {
     ObjectOutputStream outputStream = null;
     ObjectInputStream inputStream = null;
 
-    public HighScoreManager() {
+    public RankingManager() {
         //initialising the scores-arraylist
         scores = new ArrayList<HighScore>();
         loadScoreFile();

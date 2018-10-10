@@ -3,6 +3,7 @@ package game.score;
 import java.io.Serializable;
 
 /**
+ * 
  * @author ROMANELLI AURORA
  *
  */
