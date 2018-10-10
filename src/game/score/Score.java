@@ -1,11 +1,26 @@
 package game.score;
 
-import java.util.List;
-
-import javafx.util.Pair;
-
+/**
+ * @author ROMANELLI AURORA
+ *
+ */
 public interface Score {
-	
-	
+
+  /**
+ * @return
+ */
+public Integer getFinalScore();
+	 
+	 /**
+	 * 
+	 */
+  public void reset();
+  
+  /**
+ * 
+ */
+public void stampa();
+
+
 	
 }

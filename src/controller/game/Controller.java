@@ -1,25 +1,38 @@
 package controller.game;
 
+import java.awt.Graphics;
+
 /**
- * Link the model part of code to view one.
+ * Interface of Controller.
  * 
  * @author ROMANELLI AURORA
  *
  */
 public interface Controller {
   /**
-   * Methods that include all restart (enemies, main character, score ...).
+   * Method that launch the game's thread.
    */
   public void startGame();
 
   /**
-   * Methods that include all reset (enemies, main character, score ...).
+   * Method that kill the game's thread.
    */
   public void gameOver();
 
   /**
-   * Methods that include all update (enemies, main character, score ...).
+   * Method that include all update (enemies, main character, score ...).
    */
   public void gameUpdate();
+
+  /**
+   * Method that include all reset (enemies, main character, score ...).
+   */
+  public void resetGame();
+
+  /**
+   * Method that add a new player in the game ranking.
+   * @param name username of player.
+   */
+  public void addToRanking(final String name);
 
 }

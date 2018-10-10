@@ -3,11 +3,15 @@ package game.score;
 import java.io.Serializable;
 
 /**
- * @author rorry
+ * @author ROMANELLI AURORA
  *
  */
 public class HighScore implements Serializable {
-	private String name;
+	/**
+     * 
+     */
+    private static final long serialVersionUID = 1L;
+    private String name;
 	  private int score;
 	 
 	  public HighScore(String n, int c) {

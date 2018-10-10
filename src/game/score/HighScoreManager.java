@@ -1,15 +1,16 @@
 package game.score;
 
+import game.score.HighScore;
 import java.io.*;
 import java.net.URLDecoder;
 import java.util.ArrayList;
 import java.util.Collections;
 
-import game.score.HighScore;
+
 
 
 /**
- * @author rorry
+ * @author ROMANELLI AURORA
  *
  */
 public class HighScoreManager {
