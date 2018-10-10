@@ -7,7 +7,7 @@ import util.Difficulty;
 /**
  * This class create, manage and run the window of the game.
  * 
- * @author POGGI GIOVANNI, FRANCESCO VITALI, AURORA ROMANELLI
+ * @author FRANCESCO VITALI, AURORA ROMANELLI
  */
 public class GameWindow extends JFrame implements View {
 
