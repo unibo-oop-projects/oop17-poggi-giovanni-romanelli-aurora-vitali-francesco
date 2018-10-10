@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import javax.imageio.ImageIO;
-import view.window.GameWindow;
+import view.windows.GameWindow;
 
 /**
  * This class create and manage all elements in the "Sky" of the game.

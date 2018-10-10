@@ -9,7 +9,7 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.Pane;
 import util.Difficulty;
 import view.sceneLoader.FXMLPath;
-import view.window.GameWindow;
+import view.windows.GameWindow;
 
 /**
  * This Class manage the choose of the user of the game's mode.
