@@ -55,6 +55,7 @@ public class Control extends JPanel implements Controller, KeyListener {
     score = new MyScoreManager(speed);
     enemiesManager = new EnemiesManager(mainCharacter, speed);
     clouds = new Sky(GameWindow.SCREEN_WIDTH);
+    
   }
 
   /**
@@ -139,6 +140,13 @@ public class Control extends JPanel implements Controller, KeyListener {
     g.fillRect(0, 0, getWidth(), getHeight());
                
     switch (gameState) {
+      case START_GAME_STATE:
+        clouds.drawEnvironment(g);
+        land.drawEnvironment(g);
+        enemiesManager.drawEnvironment(g);
+        mainCharacter.draw(g);
+        break;
+        
       case GAME_PLAYING_STATE:
         drawAll(g);
         g.setColor(Color.BLACK);
