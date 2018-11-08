@@ -7,8 +7,7 @@ import java.io.IOException;
 
 import javax.imageio.ImageIO;
 
-//import sun.audio.AudioPlayer;
-//import sun.audio.AudioStream;
+
 import util.Animation;
 
 /**
@@ -110,12 +109,7 @@ public class Trex extends MainCharacter {
   @Override
   public void jump() {
     if (posY >= LAND_POSY) {
-      /*try {
-        AudioPlayer.player.start(new AudioStream(this.getClass()
-              .getResourceAsStream("/audio/jump.wav")));
-      } catch (IOException e2) {
-        System.out.println("Audio Error" + e2.getMessage());
-      }*/
+      
       fallingSpeed = -7.5;
       posY += fallingSpeed;
       state = MainCharacterState.JUMPING;
@@ -153,12 +147,7 @@ public class Trex extends MainCharacter {
   @Override
   public void dead(boolean isDeath) {
     if (isDeath) {
-      /*try {
-        AudioPlayer.player.start(new AudioStream(this.getClass()
-              .getResourceAsStream("/audio/dead.wav")));
-      } catch (IOException e3) {
-        System.out.println("Audio Error" + e3.getMessage());
-      }*/
+      
       state = MainCharacterState.DEAD;
     } else {
       state = MainCharacterState.NORMAL_RUN;
