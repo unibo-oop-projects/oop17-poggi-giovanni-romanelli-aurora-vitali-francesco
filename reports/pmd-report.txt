@@ -1,0 +1,125 @@
+application/GameInit.java:10:	All methods are static.  Consider using a utility class instead. Alternatively, you could add a private constructor or make the class abstract to silence this warning.
+application/GameInit.java:16:	Parameter 'args' is not assigned and could be declared final
+controller/game/Controller.java:15:	Avoid modifiers which are implied by the context
+controller/game/Controller.java:20:	Avoid modifiers which are implied by the context
+controller/game/Controller.java:25:	Avoid modifiers which are implied by the context
+controller/game/Controller.java:30:	Avoid modifiers which are implied by the context
+controller/game/Controller.java:36:	Avoid modifiers which are implied by the context
+controller/scene/GameController.java:39:	Avoid unused method parameters such as 'event'.
+controller/scene/GameController.java:39:	Avoid unused private methods such as 'pressHighScore(ActionEvent)'.
+controller/scene/GameController.java:39:	Parameter 'event' is not assigned and could be declared final
+controller/scene/GameController.java:41:	Local variable 'root' could be declared final
+controller/scene/GameController.java:52:	Avoid unused method parameters such as 'event'.
+controller/scene/GameController.java:52:	Avoid unused private methods such as 'pressStartGame(ActionEvent)'.
+controller/scene/GameController.java:52:	Parameter 'event' is not assigned and could be declared final
+controller/scene/GameController.java:54:	Local variable 'root' could be declared final
+controller/scene/GameController.java:65:	Avoid unused method parameters such as 'event'.
+controller/scene/GameController.java:65:	Avoid unused private methods such as 'pressHowToPlay(ActionEvent)'.
+controller/scene/GameController.java:65:	Parameter 'event' is not assigned and could be declared final
+controller/scene/GameController.java:67:	Local variable 'root' could be declared final
+controller/scene/GameController.java:77:	Avoid unused method parameters such as 'event'.
+controller/scene/GameController.java:77:	Avoid unused private methods such as 'pressCloseBtn(ActionEvent)'.
+controller/scene/GameController.java:77:	Parameter 'event' is not assigned and could be declared final
+controller/scene/GameController.java:82:	Parameter 'arg0' is not assigned and could be declared final
+controller/scene/GameController.java:82:	Parameter 'arg1' is not assigned and could be declared final
+controller/scene/ModeController.java:56:	Avoid unused method parameters such as 'event'.
+controller/scene/ModeController.java:56:	Avoid unused private methods such as 'pressBack(ActionEvent)'.
+controller/scene/ModeController.java:56:	Parameter 'event' is not assigned and could be declared final
+controller/scene/ModeController.java:58:	Local variable 'root' could be declared final
+controller/scene/ModeController.java:68:	Avoid unused private methods such as 'pressClassic(ActionEvent)'.
+controller/scene/ModeController.java:68:	Parameter 'event' is not assigned and could be declared final
+controller/scene/ModeController.java:69:	Local variable 'btn' could be declared final
+controller/scene/ModeController.java:81:	Avoid unused private methods such as 'pressEasy(ActionEvent)'.
+controller/scene/ModeController.java:81:	Parameter 'event' is not assigned and could be declared final
+controller/scene/ModeController.java:83:	Local variable 'btn' could be declared final
+controller/scene/ModeController.java:94:	Avoid unused private methods such as 'pressMedium(ActionEvent)'.
+controller/scene/ModeController.java:94:	Parameter 'event' is not assigned and could be declared final
+controller/scene/ModeController.java:96:	Local variable 'btn' could be declared final
+controller/scene/ModeController.java:107:	Avoid unused private methods such as 'pressHard(ActionEvent)'.
+controller/scene/ModeController.java:107:	Parameter 'event' is not assigned and could be declared final
+controller/scene/ModeController.java:109:	Local variable 'btn' could be declared final
+controller/scene/SecondarySceneController.java:28:	Private field 'manager' could be made final; it is only initialized in the declaration or constructor.
+controller/scene/SecondarySceneController.java:37:	Avoid unused method parameters such as 'event'.
+controller/scene/SecondarySceneController.java:37:	Avoid unused private methods such as 'pressBack(ActionEvent)'.
+controller/scene/SecondarySceneController.java:37:	Parameter 'event' is not assigned and could be declared final
+controller/scene/SecondarySceneController.java:39:	Local variable 'root' could be declared final
+game/enemiesManager/Cactus.java:1:	Package name contains upper case characters
+game/enemiesManager/Cactus.java:35:	Private field 'image' could be made final; it is only initialized in the declaration or constructor.
+game/enemiesManager/Cactus.java:68:	Avoid unnecessary if..then..else statements when returning booleans
+game/enemiesManager/EnemiesManager.java:1:	Package name contains upper case characters
+game/enemiesManager/EnemiesManager.java:33:	Private field 'rand' could be made final; it is only initialized in the declaration or constructor.
+game/enemiesManager/EnemiesManager.java:37:	Private field 'enemies' could be made final; it is only initialized in the declaration or constructor.
+game/enemiesManager/EnemiesManager.java:41:	Private field 'mainCharacter' could be made final; it is only initialized in the declaration or constructor.
+game/enemiesManager/EnemiesManager.java:45:	Private field 'speed' could be made final; it is only initialized in the declaration or constructor.
+game/enemiesManager/EnemiesManager.java:75:	Local variable 'type' could be declared final
+game/enemiesManager/EnemiesManager.java:88:	Local variable 'e' could be declared final
+game/enemiesManager/EnemiesManager.java:108:	Local variable 'e' could be declared final
+game/enemiesManager/EnemiesManager.java:111:	Local variable 'enemy' could be declared final
+game/enemiesManager/EnemiesManager.java:123:	Local variable 'e' could be declared final
+game/enemiesManager/Enemy.java:1:	Package name contains upper case characters
+game/environment/Land.java:26:	Private field 'listOfAllLand' could be made final; it is only initialized in the declaration or constructor.
+game/environment/Land.java:42:	This final field could be made static
+game/environment/Land.java:59:	Local variable 'numberOfLand' could be declared final
+game/environment/Land.java:62:	Local variable 'imageLand' could be declared final
+game/environment/Land.java:74:	Local variable 'rand' could be declared final
+game/environment/Land.java:75:	Local variable 'landToChoose' could be declared final
+game/environment/Land.java:91:	Local variable 'type' could be declared final
+game/environment/Land.java:123:	Local variable 'itr' could be declared final
+game/environment/Land.java:128:	Local variable 'anotherLand' could be declared final
+game/environment/Land.java:142:	Local variable 'imgLand' could be declared final
+game/environment/Sky.java:22:	Private field 'listOfCloud' could be made final; it is only initialized in the declaration or constructor.
+game/environment/Sky.java:32:	Avoid unused constructor parameters such as 'width'.
+game/environment/Sky.java:74:	Private field 'positionY' could be made final; it is only initialized in the declaration or constructor.
+game/environment/Sky.java:79:	Local variable 'itr' could be declared final
+game/environment/Sky.java:95:	Local variable 'imgLand' could be declared final
+game/mainCharacter/MainCharacter.java:1:	Package name contains upper case characters
+game/mainCharacter/MainCharacterState.java:1:	Package name contains upper case characters
+game/mainCharacter/Trex.java:1:	Package name contains upper case characters
+game/mainCharacter/Trex.java:33:	Private field 'posX' could be made final; it is only initialized in the declaration or constructor.
+game/mainCharacter/Trex.java:35:	Private field 'rectBound' could be made final; it is only initialized in the declaration or constructor.
+game/mainCharacter/Trex.java:75:	Parameter 'g' is not assigned and could be declared final
+game/mainCharacter/Trex.java:120:	Parameter 'isDown' is not assigned and could be declared final
+game/mainCharacter/Trex.java:148:	Parameter 'isDeath' is not assigned and could be declared final
+game/score/MyScoreManager.java:15:	Use explicit scoping instead of the default package private level
+game/score/Ranking.java:15:	Avoid modifiers which are implied by the context
+game/score/Ranking.java:15:	Avoid using implementation types like 'ArrayList'; use the interface instead
+game/score/Ranking.java:21:	Avoid modifiers which are implied by the context
+game/score/Ranking.java:26:	Avoid modifiers which are implied by the context
+game/score/Ranking.java:33:	Avoid modifiers which are implied by the context
+game/score/Ranking.java:40:	Avoid modifiers which are implied by the context
+game/score/Ranking.java:45:	Avoid modifiers which are implied by the context
+game/score/Ranking.java:50:	Avoid modifiers which are implied by the context
+game/score/RankingManager.java:3:	No need to import a type that lives in the same package
+game/score/RankingManager.java:27:	Avoid using implementation types like 'ArrayList'; use the interface instead
+game/score/RankingManager.java:96:	The String literal "UTF-8" appears 4 times in this file; the first occurrence is on line 96
+game/score/RankingManager.java:100:	String.indexOf(char) is faster than String.indexOf(String).
+game/score/RankingManager.java:122:	String.indexOf(char) is faster than String.indexOf(String).
+game/score/RankingManager.java:138:	String.indexOf(char) is faster than String.indexOf(String).
+game/score/RankingManager.java:165:	String.indexOf(char) is faster than String.indexOf(String).
+game/score/ScoreManager.java:15:	Avoid modifiers which are implied by the context
+game/score/ScoreManager.java:20:	Avoid modifiers which are implied by the context
+game/score/ScoreManager.java:26:	Avoid modifiers which are implied by the context
+game/speed/FixedSpeed.java:14:	Private field 'speed' could be made final; it is only initialized in the declaration or constructor.
+game/speed/FixedSpeed.java:15:	Perhaps 'diff' could be replaced by a local variable.
+game/speed/ProgressiveSpeed.java:31:	Avoid unnecessary comparisons in boolean expressions
+game/speed/Run.java:54:	Use equals() to compare object references.
+game/speed/SpeedManager.java:13:	Avoid modifiers which are implied by the context
+game/speed/SpeedManager.java:18:	Avoid modifiers which are implied by the context
+test/GameDataTest.java:18:	Avoid using implementation types like 'ArrayList'; use the interface instead
+test/GameDataTest.java:19:	Use explicit scoping instead of the default package private level
+test/UploadImagesTest.java:32:	Local variable 'firstSpriteOfLand' could be declared final
+test/UploadImagesTest.java:33:	Local variable 'secondSpriteOfLand' could be declared final
+test/UploadImagesTest.java:34:	Local variable 'thirdSpriteOfLand' could be declared final
+test/UploadImagesTest.java:35:	Local variable 'cloud' could be declared final
+test/UploadImagesTest.java:36:	Local variable 'cactus1' could be declared final
+test/UploadImagesTest.java:37:	Local variable 'cactus2' could be declared final
+util/Animation.java:18:	Private field 'list' could be made final; it is only initialized in the declaration or constructor.
+util/Animation.java:23:	Private field 'deltaTime' could be made final; it is only initialized in the declaration or constructor.
+util/Animation.java:27:	Avoid using redundant field initializer for 'currentFrame'
+view/sceneLoader/FXMLPath.java:1:	Package name contains upper case characters
+view/sceneLoader/FXMLPath.java:19:	This final field could be made static
+view/sceneLoader/FXMLPath.java:20:	This final field could be made static
+view/sceneLoader/SceneLoader.java:1:	Package name contains upper case characters
+view/sceneLoader/SceneLoader.java:22:	Private field 'primaryStage' could be made final; it is only initialized in the declaration or constructor.
+view/sceneLoader/SceneLoader.java:38:	Local variable 'loader' could be declared final
+view/windows/GameWindow.java:56:	Parameter 'diff' is not assigned and could be declared final
